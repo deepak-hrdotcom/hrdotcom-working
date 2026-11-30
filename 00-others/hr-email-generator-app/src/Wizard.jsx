@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TEMPLATES, VARIANT_KEYS, PALETTES } from './templates';
 import { renderEmail, cleanUrl } from './render';
-import { buildEmailHtml, emailFields, CREDIT_OPTIONS } from './assemble';
+import { buildEmailHtml, emailFields, CREDIT_OPTIONS, baseVariant, applyTweaks, designParts } from './assemble';
 import { isHex, paletteFromBrand } from './brand';
 import BrandPicker from './BrandPicker';
 import DetailsEditor from './DetailsEditor';
@@ -13,6 +13,7 @@ const EVENT_TYPES = [
   { id: 'standalone', name: 'Standalone', hint: 'Single educational webcast' },
   { id: 'virtual', name: 'Virtual Event', hint: 'Session inside a virtual event' },
 ];
+const NO_TWEAKS = [];
 const HAS_VE = (t) => t === 'demo' || t === 'virtual';
 const STEPS = ['Event type', 'Series', 'Design', 'Details', 'Webcast', 'Review & save'];
 const FEELS = ['Urgency — act now', 'Visual treat — wow factor', 'Exclusive / premium', 'Warm & human', 'Bold & energetic', 'Calm & trustworthy', 'Insight-led — facts & data'];
@@ -110,11 +111,14 @@ export default function Wizard({ onHome }) {
   const [saveState, setSaveState] = useState({ busy: false, result: null, error: '' });
   const [designBusy, setDesignBusy] = useState(false); // review screen: change request / fresh design running
   const [designErr, setDesignErr] = useState('');
-  const [changeRequest, setChangeRequest] = useState('');
+  const [tweakText, setTweakText] = useState(''); // review screen: fine-tune request for this email only
+  const [tweakBusy, setTweakBusy] = useState(''); // 'apply' | 'suggest' | ''
+  const [tweakMsg, setTweakMsg] = useState({ err: '', warn: '' });
+  const [suggestions, setSuggestions] = useState([]);
   const [subjBusy, setSubjBusy] = useState(false); // review screen: writing a new set of subject lines
   const [subjErr, setSubjErr] = useState('');
   const [startedAt, setStartedAt] = useState(0);
-  const elapsed = useElapsed(busy || saveState.busy || designBusy || subjBusy, startedAt);
+  const elapsed = useElapsed(busy || saveState.busy || designBusy || subjBusy || !!tweakBusy, startedAt);
   const sessionPrev = useRef([]); // emails made in this session for the same series (no Drive lookup needed)
   const genCount = useRef(0); // bumps on every generation so the brand form reloads its values
 
@@ -130,6 +134,15 @@ export default function Wizard({ onHome }) {
     return i === -1 ? [...p, row] : p.map((x, j) => (j === i ? row : x));
   });
 
+  // Fine-tune edits belong to the design they were made on, so switching designs and back keeps them
+  const designKey = job ? (job.useCustom && job.custom ? 'custom' : `t${job.variantIndex}`) : '';
+  const tweaks = job?.tweaks?.[designKey] || NO_TWEAKS;
+  const setTweaks = (fn) => setJob((j) => ({ ...j, tweaks: { ...j.tweaks, [designKey]: fn(j.tweaks?.[designKey] || []) } }));
+  const tweakSkipped = useMemo(() => {
+    if (!job || !tweaks.length) return 0;
+    return applyTweaks(baseVariant({ eventType, variantIndex: job.variantIndex, brand: job.brand, custom: job.useCustom ? job.custom : null }), tweaks).skipped;
+  }, [job, tweaks, eventType]);
+
   const finalHtml = useMemo(() => {
     if (!job || !webcast) return '';
     const custom = job.useCustom ? job.custom : null;
@@ -138,6 +151,7 @@ export default function Wizard({ onHome }) {
       variantIndex: job.variantIndex,
       brand: job.brand,
       custom,
+      tweaks,
       fields: emailFields({ eventType, webcast, details, copy: job.copy, subjectLines: job.subjectLines }),
       recipe: {
         v: 1,
@@ -151,9 +165,10 @@ export default function Wizard({ onHome }) {
         copy: { preheader: job.copy.preheader, intro: job.copy.intro, learnings: job.copy.learnings },
         // Later emails in the series read these back, so their review screen can show them too
         ...(job.subjectSource === 'new' ? { subjectLines: job.subjectLines } : {}),
+        ...(tweaks.length ? { designTweaks: tweaks.map((t) => t.request) } : {}),
       },
     });
-  }, [job, webcast, eventType, details, series, design.clientUrl]);
+  }, [job, webcast, eventType, details, series, design.clientUrl, tweaks]);
 
   // ------------------------------------------------------------ generate
   async function generate({ keepDesign = false } = {}) {
@@ -257,6 +272,7 @@ export default function Wizard({ onHome }) {
         subjectSource,
         email1HasSubjects: fromEmail1.length > 0,
         previous,
+        tweaks: keepDesign && job ? job.tweaks || {} : {}, // per design: 'custom' or 't<index>'
         folderId,
         folderUrl,
       });
@@ -302,21 +318,71 @@ export default function Wizard({ onHome }) {
     }
   }
 
-  async function redesign({ fresh }) {
+  async function redesign() {
     setDesignBusy(true);
     setStartedAt(nowMs());
     setDesignErr('');
     try {
-      const d = await requestDesign({ brand: job.brand, previous: job.previous, changeRequest: fresh ? '' : changeRequest, current: fresh ? null : job.custom });
-      setJob((j) => ({ ...j, custom: d, useCustom: true }));
+      const d = await requestDesign({ brand: job.brand, previous: job.previous });
+      // Fine-tune edits were made on the old design and won't fit the new one
+      setJob((j) => ({ ...j, custom: d, useCustom: true, tweaks: { ...j.tweaks, custom: [] } }));
       setSaveState({ busy: false, result: null, error: '' });
-      if (!fresh) setChangeRequest('');
     } catch (e) {
       setDesignErr(e.message);
     } finally {
       setDesignBusy(false);
     }
   }
+
+  // ------------------------------------------------------------ fine-tune (this email only)
+  function tweakContent() {
+    return {
+      eventType,
+      title: webcast.title,
+      speakers: (webcast.hosts || []).filter((h) => h.name || h.image).length || 1,
+      dateTime: eventType === 'ondemand' ? '' : webcast.dateTime,
+      credits: !!details.credit,
+      brand: job.brand ? `${job.brand.brandName || 'client'} ${job.brand.primary}${job.brand.fontFamily ? `, font ${job.brand.fontFamily}` : ''}` : '',
+    };
+  }
+
+  async function askTweak() {
+    const request = tweakText.trim();
+    if (!request) return;
+    setTweakBusy('apply');
+    setStartedAt(nowMs());
+    setTweakMsg({ err: '', warn: '' });
+    try {
+      const custom = job.useCustom ? job.custom : null;
+      const { variant } = applyTweaks(baseVariant({ eventType, variantIndex: job.variantIndex, brand: job.brand, custom }), tweaks);
+      const r = await api('tweak', { parts: designParts(variant), request, content: tweakContent(), history: tweaks.map((t) => t.request) });
+      setTweaks((list) => [...list, { request, summary: r.summary, edits: r.edits }]);
+      setSaveState({ busy: false, result: null, error: '' });
+      setTweakText('');
+      setSuggestions((s) => s.filter((x) => !request.includes(x)));
+      if (r.warnings?.length) setTweakMsg({ err: '', warn: `Applied, but check the preview: ${r.warnings.join('; ')}. Use Undo if it looks wrong.` });
+    } catch (e) {
+      setTweakMsg({ err: e.message, warn: '' });
+    } finally {
+      setTweakBusy('');
+    }
+  }
+
+  async function askSuggestions() {
+    setTweakBusy('suggest');
+    setStartedAt(nowMs());
+    setTweakMsg({ err: '', warn: '' });
+    try {
+      const r = await api('tweak', { mode: 'suggest', html: finalHtml, content: tweakContent(), history: tweaks.map((t) => t.request) });
+      setSuggestions(r.suggestions || []);
+    } catch (e) {
+      setTweakMsg({ err: e.message, warn: '' });
+    } finally {
+      setTweakBusy('');
+    }
+  }
+
+  const addSuggestion = (s) => setTweakText((t) => (t.includes(s) ? t : (t.trim() ? `${t.trim()}\n${s}` : s)));
 
   // A new design has the palette's hex values written into it; swap them when the brand changes
   function recolor(custom, fromPalette, toPalette) {
@@ -651,14 +717,8 @@ export default function Wizard({ onHome }) {
                     {design.kind === 'custom' && (
                       <div className="wz-newdesign">
                         {job.custom && job.useCustom && <small className="wz-note">{job.custom.summary}</small>}
-                        {job.custom?.warnings?.length > 0 && job.useCustom && <p className="wz-warn">The design didn't pass every check: {job.custom.warnings.join('; ')}. Ask for a fix below, or make a fresh design.</p>}
-                        {job.custom && (
-                          <label className="wz-field">Ask for changes <small>Plain words, e.g. "make the hero lighter", "bigger speaker photos"</small>
-                            <textarea rows={2} value={changeRequest} onChange={(e) => setChangeRequest(e.target.value)} disabled={designBusy} />
-                          </label>
-                        )}
-                        {job.custom && <button className="wz-secondary" disabled={designBusy || !changeRequest.trim()} onClick={() => redesign({ fresh: false })}>{designBusy ? `Working… ${elapsed}s` : 'Apply changes'}</button>}
-                        <button className="wz-secondary" disabled={designBusy} onClick={() => redesign({ fresh: true })}>{designBusy ? `Designing… ${elapsed}s` : job.custom ? '✦ Fresh new design' : '✦ Try the new design again'}</button>
+                        {job.custom?.warnings?.length > 0 && job.useCustom && <p className="wz-warn">The design didn't pass every check: {job.custom.warnings.join('; ')}. Ask for a fix under Fine-tune below, or make a fresh design.</p>}
+                        <button className="wz-secondary" disabled={designBusy} onClick={() => redesign()}>{designBusy ? `Designing… ${elapsed}s` : job.custom ? '✦ Fresh new design' : '✦ Try the new design again'}</button>
                         {designErr && <p className="wz-err">{designErr}</p>}
                       </div>
                     )}
@@ -693,6 +753,35 @@ export default function Wizard({ onHome }) {
                           }}
                         />
                       </>
+                    )}
+                  </div>
+
+                  <div className="wz-box">
+                    <h3>Fine-tune the design <small>(this email only, the template stays as it is)</small></h3>
+                    <label className="wz-field">What should change? <small>Plain words, one or more changes</small>
+                      <textarea rows={3} value={tweakText} onChange={(e) => setTweakText(e.target.value)} disabled={!!tweakBusy}
+                        placeholder={'e.g. The title is too big, make it smaller.\nMake the presenter photos bigger.'} />
+                    </label>
+                    <button className="wz-secondary" disabled={!!tweakBusy || !tweakText.trim()} onClick={askTweak}>{tweakBusy === 'apply' ? `Applying… ${elapsed}s` : 'Apply to this email'}</button>
+                    <button className="wz-secondary" disabled={!!tweakBusy} onClick={askSuggestions}>{tweakBusy === 'suggest' ? `Reviewing… ${elapsed}s` : '💡 Suggest improvements'}</button>
+                    {suggestions.length > 0 && (
+                      <div className="wz-suggest">
+                        <small className="wz-note">Click a suggestion to add it to the box, then Apply.</small>
+                        {suggestions.map((s) => (
+                          <button key={s} type="button" className={tweakText.includes(s) ? 'on' : ''} onClick={() => addSuggestion(s)} disabled={!!tweakBusy}>{s}</button>
+                        ))}
+                      </div>
+                    )}
+                    {tweakMsg.err && <p className="wz-err">{tweakMsg.err}</p>}
+                    {tweakMsg.warn && <p className="wz-warn">{tweakMsg.warn}</p>}
+                    {tweaks.length > 0 && (
+                      <div className="wz-tweaks">
+                        <small className="wz-note">Changes made to this email:</small>
+                        <ol>{tweaks.map((t, i) => <li key={i}>{t.request}{t.summary && <small>{t.summary}</small>}</li>)}</ol>
+                        {tweakSkipped > 0 && <p className="wz-warn">{tweakSkipped} edit(s) no longer fit the design (for example after a branding change). Ask again if something reverted.</p>}
+                        <button className="wz-secondary" disabled={!!tweakBusy} onClick={() => setTweaks((l) => l.slice(0, -1))}>↶ Undo last</button>
+                        <button className="wz-secondary" disabled={!!tweakBusy} onClick={() => { if (window.confirm('Remove all fine-tune changes from this email?')) setTweaks(() => []); }}>Reset to original design</button>
+                      </div>
                     )}
                   </div>
 
@@ -848,6 +937,14 @@ const CSS = `
 .wz-brief { max-width: 720px; margin-top: 8px; }
 .wz-brief .wz-chips button { text-transform: none; }
 .wz-newdesign { margin-top: 6px; }
+.wz-suggest { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.wz-suggest button { font: inherit; font-size: 13px; text-align: left; line-height: 1.4; background: #F8FAFC; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.wz-suggest button:hover { border-color: #93C5FD; }
+.wz-suggest button.on { background: #EFF6FF; border-color: #02588E; }
+.wz-tweaks { margin-top: 12px; }
+.wz-tweaks ol { margin: 6px 0 0 18px; padding: 0; font-size: 13px; }
+.wz-tweaks li { margin-bottom: 4px; }
+.wz-tweaks li small { display: block; color: #64748B; font-size: 12px; }
 .wz-colorrow { display: flex; gap: 8px; align-items: center; }
 .wz-colorrow input:first-child { flex: 1; }
 .wz-colorrow input[type=color] { width: 46px; height: 38px; padding: 2px; flex: none; }

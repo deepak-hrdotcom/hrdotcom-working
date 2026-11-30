@@ -1,0 +1,713 @@
+<!--
+  ADVERTISE HUB - Marketing with HR.com
+  This file has three parts. Only PART B goes into this page story ($desc_long).
+  PART A and PART C are the new shared template pieces; they move into the template later.
+  PART A  template top     sub navigation        wrapper ard-tpl-nav
+  PART B  page body        desc_long content     wrapper ard-page
+  PART C  template bottom  customers and contact  wrapper ard-tpl-foot
+-->
+
+<!-- PART A START template top -->
+<div class="ard-tpl-nav">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap');
+
+  .ard-tpl-nav { display: block; width: 100%; background: #FFFFFF; border-bottom: 1px solid #DCE1EA; }
+  .ard-tpl-nav, .ard-tpl-nav *, .ard-tpl-nav *::before, .ard-tpl-nav *::after { box-sizing: border-box; }
+  .ard-tpl-nav .ard-subnav__inner { max-width: 1240px; margin: 0 auto; padding: 0 8px; }
+  .ard-tpl-nav .ard-subnav__list {
+    display: flex; gap: 2px; margin: 0; padding: 0; list-style: none;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 32px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 32px), transparent 100%);
+  }
+  .ard-tpl-nav .ard-subnav__list::-webkit-scrollbar { display: none; }
+  .ard-tpl-nav .ard-subnav__list li { margin: 0; padding: 0; list-style: none; flex: 0 0 auto; }
+  .ard-tpl-nav .ard-subnav__list li::before { display: none; content: none; }
+  .ard-tpl-nav .ard-subnav__link {
+    position: relative; display: flex; align-items: center; height: 56px; padding: 0 14px;
+    font-family: 'Roboto Flex', 'Roboto', Arial, sans-serif !important;
+    font-size: 14px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0 !important;
+    color: #556074 !important; text-decoration: none !important; white-space: nowrap;
+    transition: color .2s ease;
+  }
+  .ard-tpl-nav .ard-subnav__link::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+    background: #DCE1EA; transform: scaleX(0); transform-origin: left center; transition: transform .25s ease;
+  }
+  .ard-tpl-nav .ard-subnav__link:hover { color: #1A2233 !important; }
+  .ard-tpl-nav .ard-subnav__link:hover::after { transform: scaleX(1); }
+  .ard-tpl-nav .ard-subnav__link[aria-current="page"] { color: #1A2233 !important; font-weight: 650 !important; }
+  .ard-tpl-nav .ard-subnav__link[aria-current="page"]::after {
+    transform: scaleX(1);
+    background: linear-gradient(90deg, #EF4A3D 0 25%, #FDB414 25% 50%, #94C83D 50% 75%, #4AC4D6 75% 100%);
+  }
+  .ard-tpl-nav .ard-subnav__link:focus-visible { outline: 3px solid #2680EB; outline-offset: -6px; border-radius: 10px; }
+  @media (min-width: 1024px) {
+    .ard-tpl-nav .ard-subnav__inner { padding: 0 20px; }
+    .ard-tpl-nav .ard-subnav__list { justify-content: center; -webkit-mask-image: none; mask-image: none; }
+    .ard-tpl-nav .ard-subnav__link { font-size: 15px !important; padding: 0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ard-tpl-nav .ard-subnav__link, .ard-tpl-nav .ard-subnav__link::after { transition: none; }
+  }
+</style>
+
+<nav class="ard-subnav" aria-label="Marketing with HR.com">
+  <div class="ard-subnav__inner">
+    <ul class="ard-subnav__list">
+      <li><a class="ard-subnav__link" data-tab="overview" href="/en/about_us/advertise">Overview</a></li>
+      <li><a class="ard-subnav__link" data-tab="in-person" href="/en/about_us/advertise/live-events_kw1p7ucq.html">In Person Events</a></li>
+      <li><a class="ard-subnav__link" data-tab="webcasts" href="/en/about_us/advertise/webcast-and-events_joerdg5d.html">Webcasts &amp; Virtual Events</a></li>
+      <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
+      <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
+      <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  (function () {
+    function markActive() {
+      var nav = document.querySelector('.ard-tpl-nav');
+      if (!nav) return;
+      var links = nav.querySelectorAll('.ard-subnav__link');
+      var page = document.querySelector('[data-ard-tab]');
+      var tab = page ? page.getAttribute('data-ard-tab') : '';
+      var path = window.location.pathname.replace(/\/$/, '');
+      var active = null;
+      for (var i = 0; i < links.length; i++) {
+        var l = links[i];
+        var match = tab ? l.getAttribute('data-tab') === tab : l.getAttribute('href') === path;
+        if (match) { active = l; l.setAttribute('aria-current', 'page'); }
+      }
+      if (active) {
+        var list = active.closest('.ard-subnav__list');
+        list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markActive);
+    else markActive();
+  })();
+</script>
+</div>
+<!-- PART A END -->
+
+
+<!-- PART B START page body desc_long -->
+<div class="ard-page" data-ard-tab="overview">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap');
+
+  /* Tokens */
+  .ard-page {
+    --ink: #1A2233;
+    --indigo: #18224B;
+    --indigo-soft: #2B3870;
+    --paper: #FFFFFF;
+    --mist: #F1F3F8;
+    --line: #DCE1EA;
+    --muted: #556074;
+    --marker: #FDB414;
+    --focus: #2680EB;
+    --cta: linear-gradient(90deg, #E51069 0%, #EF4A3D 100%);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    display: block; width: 100%; margin: 0; padding: 0;
+    background: var(--paper); color: var(--ink);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  /* Reset scoped to wrapper */
+  .ard-page, .ard-page *, .ard-page *::before, .ard-page *::after { box-sizing: border-box; }
+  .ard-page h1, .ard-page h2, .ard-page h3, .ard-page h4, .ard-page p, .ard-page a, .ard-page li,
+  .ard-page span, .ard-page div, .ard-page button, .ard-page strong, .ard-page small {
+    font-family: 'Roboto Flex', 'Roboto', Arial, sans-serif !important;
+  }
+  .ard-page h1, .ard-page h2, .ard-page h3, .ard-page h4, .ard-page p { margin: 0; padding: 0; text-transform: none !important; }
+  .ard-page ul, .ard-page ol { margin: 0; padding: 0; list-style: none; }
+  .ard-page li { margin: 0; padding: 0; }
+  .ard-page li::before { content: none; }
+  .ard-page a { text-decoration: none !important; color: inherit; }
+  .ard-page img { display: block; max-width: 100%; max-height: 100%; height: auto; border: 0; margin: 0; padding: 0; }
+  .ard-page button { margin: 0; border: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .ard-page :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Layout */
+  .ard-page .ard-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .ard-page .ard-wrap { padding: 0 32px; } }
+  @media (min-width: 1920px) { .ard-page .ard-wrap { max-width: 1400px; } }
+
+  /* Type scale, px only. Mobile first, then tablet, desktop, desktop medium, desktop large, desktop xlarge */
+  .ard-page .ard-t-display { font-size: 38px !important; line-height: 42px !important; font-weight: 720 !important; font-stretch: 112%; letter-spacing: -0.5px !important; }
+  .ard-page .ard-t-h2      { font-size: 28px !important; line-height: 34px !important; font-weight: 660 !important; font-stretch: 108%; letter-spacing: -0.3px !important; }
+  .ard-page .ard-t-h3      { font-size: 20px !important; line-height: 26px !important; font-weight: 620 !important; font-stretch: 104%; letter-spacing: 0 !important; }
+  .ard-page .ard-t-body-l  { font-size: 18px !important; line-height: 28px !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-body    { font-size: 16px !important; line-height: 25px !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-small   { font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-caption { font-size: 12px !important; line-height: 16px !important; font-weight: 500 !important; letter-spacing: 0.2px !important; }
+  @media (min-width: 768px) {
+    .ard-page .ard-t-display { font-size: 52px !important; line-height: 56px !important; letter-spacing: -1px !important; }
+    .ard-page .ard-t-h2      { font-size: 34px !important; line-height: 40px !important; }
+    .ard-page .ard-t-h3      { font-size: 22px !important; line-height: 28px !important; }
+  }
+  @media (min-width: 1024px) {
+    .ard-page .ard-t-display { font-size: 58px !important; line-height: 62px !important; }
+    .ard-page .ard-t-h2      { font-size: 38px !important; line-height: 44px !important; }
+  }
+  @media (min-width: 1280px) {
+    .ard-page .ard-t-display { font-size: 64px !important; line-height: 68px !important; letter-spacing: -1.5px !important; }
+    .ard-page .ard-t-h2      { font-size: 40px !important; line-height: 46px !important; }
+    .ard-page .ard-t-h3      { font-size: 24px !important; line-height: 30px !important; }
+  }
+  @media (min-width: 1440px) {
+    .ard-page .ard-t-display { font-size: 70px !important; line-height: 74px !important; }
+    .ard-page .ard-t-h2      { font-size: 44px !important; line-height: 50px !important; }
+    .ard-page .ard-t-body-l  { font-size: 19px !important; line-height: 30px !important; }
+  }
+  @media (min-width: 1920px) {
+    .ard-page .ard-t-display { font-size: 80px !important; line-height: 84px !important; letter-spacing: -2px !important; }
+    .ard-page .ard-t-h2      { font-size: 48px !important; line-height: 54px !important; }
+    .ard-page .ard-t-h3      { font-size: 26px !important; line-height: 32px !important; }
+    .ard-page .ard-t-body-l  { font-size: 20px !important; line-height: 32px !important; }
+  }
+
+  /* Buttons, pill shape per CMS rules */
+  .ard-page .ard-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 50px; padding: 0 26px; border-radius: 999px; white-space: nowrap;
+    font-size: 16px !important; line-height: 1 !important; font-weight: 600 !important; letter-spacing: 0 !important;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s ease, color .2s ease;
+  }
+  .ard-page .ard-btn--lg { height: 60px; padding: 0 32px; }
+  .ard-page .ard-btn svg { flex: 0 0 auto; }
+  .ard-page .ard-btn--cta { background: var(--cta); color: #FFFFFF !important; box-shadow: 0 10px 24px -12px rgba(229, 16, 105, .8); }
+  .ard-page .ard-btn--cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(229, 16, 105, .9); }
+  .ard-page .ard-btn--ghost-dark { background: transparent; color: #FFFFFF !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+  .ard-page .ard-btn--ghost-dark:hover { background: #FFFFFF; color: var(--indigo) !important; box-shadow: inset 0 0 0 2px #FFFFFF; }
+
+  /* Hero */
+  .ard-page .ard-hero { position: relative; background: var(--indigo); color: #FFFFFF; padding: 48px 0 120px; }
+  .ard-page .ard-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+  .ard-page .ard-hero__kicker { display: inline-flex; align-items: center; gap: 12px; color: rgba(255, 255, 255, .8) !important; margin-bottom: 22px; }
+  .ard-page .ard-dots { display: inline-flex; gap: 5px; }
+  .ard-page .ard-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+  .ard-page .ard-dots i:nth-child(1) { background: #EF4A3D; }
+  .ard-page .ard-dots i:nth-child(2) { background: #FDB414; }
+  .ard-page .ard-dots i:nth-child(3) { background: #94C83D; }
+  .ard-page .ard-dots i:nth-child(4) { background: #4AC4D6; }
+  .ard-page .ard-hero__title { color: #FFFFFF !important; max-width: 11em; text-wrap: balance; }
+  .ard-page .ard-hero__sub { color: rgba(255, 255, 255, .82) !important; margin-top: 18px; }
+  .ard-page .ard-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  /* Video facade, loads YouTube only on click */
+  .ard-page .ard-video {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0;
+    border-radius: 18px; overflow: hidden; background: #0E1533; color: #FFFFFF; text-align: left;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08);
+  }
+  .ard-page .ard-video img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .6s var(--ease), opacity .3s ease; }
+  .ard-page .ard-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 21, 51, 0) 45%, rgba(14, 21, 51, .85) 100%); }
+  .ard-page .ard-video__play {
+    position: absolute; left: 50%; top: 50%; z-index: 2; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    background: #FFFFFF; color: var(--indigo); box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .5);
+    transition: transform .3s var(--ease);
+  }
+  .ard-page .ard-video__caption { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 2; color: #FFFFFF !important; display: none; }
+  @media (min-width: 768px) { .ard-page .ard-video__caption { display: block; } }
+  .ard-page .ard-video:hover img { transform: scale(1.03); }
+  .ard-page .ard-video:hover .ard-video__play { transform: scale(1.08); }
+  .ard-page .ard-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Hero entrance, only when JS is running */
+  .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
+  .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(2) { transition-delay: .08s; }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(3) { transition-delay: .16s; }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(4) { transition-delay: .24s; }
+  .ard-page.ard-js.is-ready .ard-hero__media.ard-rise { transition-delay: .2s; }
+
+  /* Goal picker */
+  .ard-page .ard-goals { position: relative; z-index: 2; margin-top: -72px; }
+  .ard-page .ard-goals__panel {
+    background: #FFFFFF; border-radius: 20px; padding: 22px 20px;
+    box-shadow: 0 0 0 1px var(--line), 0 28px 50px -30px rgba(24, 34, 75, .45);
+  }
+  .ard-page .ard-goals__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; }
+  .ard-page .ard-goals__label { color: var(--ink) !important; font-weight: 650 !important; }
+  .ard-page .ard-goals__status { color: var(--muted) !important; }
+  .ard-page .ard-goals__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ard-page .ard-chip {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+    background: var(--mist); color: var(--ink) !important; white-space: nowrap;
+    font-size: 15px !important; line-height: 1 !important; font-weight: 500 !important; letter-spacing: 0 !important;
+    transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .ard-page .ard-chip:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .ard-page .ard-chip:active { transform: scale(.97); }
+  .ard-page .ard-chip[aria-pressed="true"] { background: var(--marker); box-shadow: none; font-weight: 650 !important; }
+  .ard-page .ard-chip--all[aria-pressed="true"] { background: var(--ink); color: #FFFFFF !important; }
+
+  /* Intro */
+  .ard-page .ard-intro { padding: 64px 0 28px; }
+  .ard-page .ard-intro__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ard-page .ard-intro__title { color: var(--ink) !important; max-width: 16em; }
+  .ard-page .ard-intro__text { color: var(--muted) !important; max-width: 38em; }
+
+  /* Channel index */
+  .ard-page .ard-index { padding: 8px 0 88px; }
+  .ard-page .ard-index__list { border-top: 1px solid var(--line); }
+  .ard-page .ard-row {
+    position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas: "media title" "media desc"; column-gap: 16px; row-gap: 4px; align-content: center;
+    padding: 18px 0; border-bottom: 1px solid var(--line);
+    transition: opacity .35s ease, transform .55s var(--ease);
+  }
+  .ard-page .ard-row__media { grid-area: media; align-self: center; position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--mist); }
+  .ard-page .ard-row__media img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .5s var(--ease), filter .35s ease; }
+  .ard-page .ard-row__title { grid-area: title; align-self: end; color: var(--ink) !important; }
+  .ard-page .ard-row__title a {
+    color: inherit !important;
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-repeat: no-repeat; background-position: 0 88%; background-size: 0% 38%;
+    transition: background-size .45s var(--ease);
+  }
+  .ard-page .ard-row__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .ard-page .ard-row__title a:focus-visible { outline: none; }
+  .ard-page .ard-row:focus-within { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 12px; }
+  .ard-page .ard-row__desc { grid-area: desc; align-self: start; color: var(--muted) !important; }
+  .ard-page .ard-row__cta {
+    grid-area: cta; align-self: center; display: none; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 999px;
+    color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line);
+    transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .3s var(--ease);
+  }
+  .ard-page .ard-row:hover .ard-row__media img { transform: scale(1.06); }
+  .ard-page .ard-row:hover .ard-row__cta { background: var(--ink); color: #FFFFFF; box-shadow: none; transform: translateX(4px); }
+
+  /* Goal states */
+  .ard-page .ard-row.is-match .ard-row__title a { background-size: 100% 38%; }
+  .ard-page .ard-row.is-dim { opacity: .38; }
+  .ard-page .ard-row.is-dim .ard-row__media img { filter: grayscale(1); }
+  .ard-page .ard-row.is-dim:hover { opacity: .75; }
+
+  @media (min-width: 768px) {
+    .ard-page .ard-hero { padding: 64px 0 128px; }
+    .ard-page .ard-goals__panel { padding: 26px 28px; }
+    .ard-page .ard-intro { padding: 88px 0 36px; }
+    .ard-page .ard-row { grid-template-columns: 200px minmax(0, 1fr) auto; grid-template-areas: "media title cta" "media desc cta"; column-gap: 28px; row-gap: 6px; padding: 22px 0; }
+    .ard-page .ard-row__media { aspect-ratio: 16 / 10; }
+    .ard-page .ard-row__cta { display: inline-flex; }
+  }
+  @media (min-width: 1024px) {
+    .ard-page .ard-hero { padding: 72px 0 136px; }
+    .ard-page .ard-hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; }
+    .ard-page .ard-intro__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: end; }
+    .ard-page .ard-index { padding-bottom: 112px; }
+    .ard-page .ard-row { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "media title desc cta"; column-gap: 40px; padding: 20px 0; }
+    .ard-page .ard-row__title, .ard-page .ard-row__desc { align-self: center; }
+    .ard-page .ard-row__desc { max-width: 34em; }
+  }
+  @media (min-width: 1440px) {
+    .ard-page .ard-hero { padding: 88px 0 148px; }
+    .ard-page .ard-hero__grid { gap: 80px; }
+    .ard-page .ard-row { grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr) auto; column-gap: 48px; }
+  }
+  @media (max-width: 767px) {
+    .ard-page .ard-goals__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 2px; }
+    .ard-page .ard-goals__chips::-webkit-scrollbar { display: none; }
+    .ard-page .ard-hero__actions .ard-btn { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ard-page *, .ard-page *::before, .ard-page *::after { transition: none !important; animation: none !important; }
+    .ard-page.ard-js .ard-rise { opacity: 1; transform: none; }
+  }
+</style>
+
+<!-- Hero -->
+<section class="ard-hero" aria-labelledby="ard-hero-title">
+  <div class="ard-wrap ard-hero__grid">
+    <div class="ard-hero__copy">
+      <p class="ard-hero__kicker ard-t-small ard-rise"><span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Marketing with HR.com</p>
+      <h1 id="ard-hero-title" class="ard-hero__title ard-t-display ard-rise">Make your HR marketing dollars go further!</h1>
+      <h2 class="ard-hero__sub ard-t-body-l ard-rise">Marketing solutions that target HR buyers</h2>
+      <div class="ard-hero__actions ard-rise">
+        <button class="ard-btn ard-btn--lg ard-btn--cta" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')" type="button">
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download media planner
+        </button>
+        <a class="ard-btn ard-btn--lg ard-btn--ghost-dark" href="mailto:sales@hr.com">Talk to us</a>
+      </div>
+    </div>
+    <div class="ard-hero__media ard-rise">
+      <button class="ard-video" type="button" data-yt="D9m4G1e6Jxk" data-title="Why choose HR.com when marketing to HR Professionals?" aria-label="Play video: Why choose HR.com when marketing to HR Professionals?">
+        <img src="https://i.ytimg.com/vi/D9m4G1e6Jxk/maxresdefault.jpg" alt="" width="1280" height="720" />
+        <span class="ard-video__play" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 3 2.5z" fill="currentColor"/></svg></span>
+        <span class="ard-video__caption ard-t-small">Why choose HR.com when marketing to HR professionals?</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Goal picker, filters the channel index below -->
+<div class="ard-goals">
+  <div class="ard-wrap">
+    <div class="ard-goals__panel" role="group" aria-labelledby="ard-goals-label">
+      <div class="ard-goals__head">
+        <p id="ard-goals-label" class="ard-goals__label ard-t-body">What do you want from your HR marketing?</p>
+        <p class="ard-goals__status ard-t-small" aria-live="polite">Showing all 9 channels</p>
+      </div>
+      <div class="ard-goals__chips">
+        <button class="ard-chip ard-chip--all" type="button" data-goal="all" aria-pressed="true">All channels</button>
+        <button class="ard-chip" type="button" data-goal="leads" aria-pressed="false">HR Leads</button>
+        <button class="ard-chip" type="button" data-goal="thought" aria-pressed="false">HR Thought Leadership</button>
+        <button class="ard-chip" type="button" data-goal="brand" aria-pressed="false">HR Brand Exposure</button>
+        <button class="ard-chip" type="button" data-goal="pipeline" aria-pressed="false">HR Pipeline</button>
+        <button class="ard-chip" type="button" data-goal="sponsor" aria-pressed="false">HR Sponsorship</button>
+        <button class="ard-chip" type="button" data-goal="intent" aria-pressed="false">HR Buyer Intent</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Intro -->
+<section class="ard-intro" aria-labelledby="ard-intro-title">
+  <div class="ard-wrap ard-intro__grid">
+    <h2 id="ard-intro-title" class="ard-intro__title ard-t-h2">Reach the world&#39;s largest community of HR decision makers</h2>
+    <p class="ard-intro__text ard-t-body-l">We&#39;ve fine-tuned a variety of targeted marketing opportunities, especially for solution providers in the Human Capital space. These strategies can help you not just reach our community of HR professionals, but make a significant impact on your lead generation with effective marketing solutions. (How&#39;s that for awesome?)</p>
+  </div>
+</section>
+
+<!-- Channel index. data-goals maps each channel to the goal picker -->
+<section class="ard-index" aria-label="Marketing channels">
+  <div class="ard-wrap">
+    <ul class="ard-index__list">
+      <li class="ard-row" data-goals="leads thought brand pipeline">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_01.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/webcast-and-events_joerdg5d.html">Webcasts and Virtual Events</a></h3>
+        <p class="ard-row__desc ard-t-body">Showcase your thought leadership and generate hundreds of leads</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="leads thought brand sponsor">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_02.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/live-events_kw1p7ucq.html">In Person Events</a></h3>
+        <p class="ard-row__desc ard-t-body">Enabling HR transformation through networking, collaboration, &amp; learning</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="leads thought brand sponsor">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_03.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/custom-research_joermj8f.html">State of Industry Research &amp; Virtual Events</a></h3>
+        <p class="ard-row__desc ard-t-body">Build your content marketing strategies by aligning with exclusive HR.com Research</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="leads thought pipeline">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_04.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/custom-research_joermj8f.html">Custom Research</a></h3>
+        <p class="ard-row__desc ard-t-body">Showcase your expertise on a topic of your choice and acquire high-quality leads</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="leads pipeline intent">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_05.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation Program</a></h3>
+        <p class="ard-row__desc ard-t-body">Email marketing, buyer intent, &amp; retargeting</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="brand intent">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_06.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/online-advertising_joer9swu.html">Display &amp; Retargeting Advertising</a></h3>
+        <p class="ard-row__desc ard-t-body">Get noticed by the right people</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="brand thought sponsor">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_07.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></h3>
+        <p class="ard-row__desc ard-t-body">Reach HR decision-makers weekly with targeted, high-impact newsletter placements.</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="leads brand pipeline sponsor">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_09.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/webcast-and-events_joerdg5d.html">Custom Virtual Event Platform</a></h3>
+        <p class="ard-row__desc ard-t-body">Looking to host your own Custom Virtual Event? We have a fully customizable turnkey solution with the option to connect with our HR audience.</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      <li class="ard-row" data-goals="brand pipeline intent">
+        <div class="ard-row__media"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/HRdirectory-bg.jpg" alt="" loading="lazy" /></div>
+        <h3 class="ard-row__title ard-t-h3"><a href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></h3>
+        <p class="ard-row__desc ard-t-body">The HR Directory you want to be listed in. It&#39;s the first step to connect with our community of HR buyers.</p>
+        <span class="ard-row__cta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var page = document.querySelector('.ard-page[data-ard-tab="overview"]');
+    if (!page) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Hero entrance */
+    page.classList.add('ard-js');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
+
+    /* Video facade */
+    var videos = page.querySelectorAll('.ard-video[data-yt]');
+    for (var v = 0; v < videos.length; v++) {
+      videos[v].addEventListener('click', function () {
+        var btn = this;
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        frame.title = btn.getAttribute('data-title') || 'Video';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.setAttribute('allowfullscreen', '');
+        btn.innerHTML = '';
+        btn.appendChild(frame);
+        btn.removeAttribute('aria-label');
+        btn.setAttribute('tabindex', '-1');
+        frame.focus();
+      }, { once: true });
+    }
+
+    /* Goal picker */
+    var chips = page.querySelectorAll('.ard-chip');
+    var rows = page.querySelectorAll('.ard-row');
+    var status = page.querySelector('.ard-goals__status');
+    var list = page.querySelector('.ard-index__list');
+    function apply(goal, label) {
+      var count = 0, hits = [], misses = [];
+      var before = [];
+      for (var b = 0; b < rows.length; b++) before.push(rows[b].getBoundingClientRect().top);
+      for (var r = 0; r < rows.length; r++) {
+        var goals = (rows[r].getAttribute('data-goals') || '').split(' ');
+        var hit = goal === 'all' || goals.indexOf(goal) > -1;
+        if (hit) { count++; hits.push(rows[r]); } else { misses.push(rows[r]); }
+        rows[r].classList.toggle('is-dim', !hit);
+        rows[r].classList.toggle('is-match', hit && goal !== 'all');
+      }
+      /* Matches move to the top, original order kept within each group */
+      var order = hits.concat(misses);
+      for (var o = 0; o < order.length; o++) list.appendChild(order[o]);
+      if (!reduce) {
+        for (var f = 0; f < rows.length; f++) {
+          var dy = before[f] - rows[f].getBoundingClientRect().top;
+          if (!dy) continue;
+          rows[f].style.transition = 'none';
+          rows[f].style.transform = 'translateY(' + dy + 'px)';
+        }
+        list.offsetHeight;
+        for (var g = 0; g < rows.length; g++) {
+          rows[g].style.transition = '';
+          rows[g].style.transform = '';
+        }
+      }
+      status.textContent = goal === 'all'
+        ? 'Showing all ' + rows.length + ' channels'
+        : count + ' of ' + rows.length + ' channels deliver ' + label;
+    }
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].addEventListener('click', function () {
+        var chip = this;
+        var goal = chip.getAttribute('data-goal');
+        if (chip.getAttribute('aria-pressed') === 'true' && goal !== 'all') {
+          chip = page.querySelector('.ard-chip--all');
+          goal = 'all';
+        }
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', chips[i] === chip ? 'true' : 'false');
+        apply(goal, chip.textContent.trim());
+      });
+    }
+  })();
+</script>
+</div>
+<!-- PART B END -->
+
+
+<!-- PART C START template bottom -->
+<div class="ard-tpl-foot">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap');
+
+  .ard-tpl-foot { display: block; width: 100%; color: #1A2233; -webkit-font-smoothing: antialiased; }
+  .ard-tpl-foot, .ard-tpl-foot *, .ard-tpl-foot *::before, .ard-tpl-foot *::after { box-sizing: border-box; }
+  .ard-tpl-foot h2, .ard-tpl-foot p, .ard-tpl-foot a, .ard-tpl-foot span, .ard-tpl-foot div, .ard-tpl-foot button, .ard-tpl-foot small {
+    font-family: 'Roboto Flex', 'Roboto', Arial, sans-serif !important;
+  }
+  .ard-tpl-foot h2, .ard-tpl-foot p { margin: 0; padding: 0; text-transform: none !important; }
+  .ard-tpl-foot a { text-decoration: none !important; }
+  .ard-tpl-foot img { display: block; max-width: 100%; max-height: 100%; height: auto; border: 0; margin: 0; padding: 0; }
+  .ard-tpl-foot button { margin: 0; border: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .ard-tpl-foot :focus-visible { outline: 3px solid #FDB414; outline-offset: 3px; }
+  .ard-tpl-foot .ard-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .ard-tpl-foot .ard-wrap { padding: 0 32px; } }
+  @media (min-width: 1920px) { .ard-tpl-foot .ard-wrap { max-width: 1400px; } }
+
+  /* Customers */
+  .ard-tpl-foot .ard-cust { background: #F1F3F8; padding: 56px 0 60px; }
+  .ard-tpl-foot .ard-cust__title {
+    text-align: center; color: #556074 !important;
+    font-size: 16px !important; line-height: 24px !important; font-weight: 500 !important; letter-spacing: 0 !important;
+    margin-bottom: 32px;
+  }
+  .ard-tpl-foot .ard-marquee {
+    position: relative; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  }
+  .ard-tpl-foot .ard-marquee__track { display: flex; width: max-content; animation: ard-marquee 110s linear infinite; }
+  .ard-tpl-foot .ard-marquee:hover .ard-marquee__track,
+  .ard-tpl-foot .ard-marquee:focus-within .ard-marquee__track { animation-play-state: paused; }
+  .ard-tpl-foot .ard-marquee__set { display: flex; align-items: center; gap: 12px; padding-right: 12px; }
+  .ard-tpl-foot .ard-logo {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    width: 168px; height: 84px; padding: 16px 22px; border-radius: 14px; background: #FFFFFF;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .ard-tpl-foot .ard-logo img { width: auto; height: auto; max-width: 100%; max-height: 48px; object-fit: contain; }
+  .ard-tpl-foot .ard-logo:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -16px rgba(24, 34, 75, .45); }
+  @keyframes ard-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Contact */
+  .ard-tpl-foot .ard-contact { background: #18224B; color: #FFFFFF; padding: 64px 0; }
+  .ard-tpl-foot .ard-contact__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+  .ard-tpl-foot .ard-contact__who { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .ard-tpl-foot .ard-contact__avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(255, 255, 255, .16); }
+  .ard-tpl-foot .ard-contact__avatar img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  .ard-tpl-foot .ard-dots { display: inline-flex; gap: 5px; }
+  .ard-tpl-foot .ard-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+  .ard-tpl-foot .ard-dots i:nth-child(1) { background: #EF4A3D; }
+  .ard-tpl-foot .ard-dots i:nth-child(2) { background: #FDB414; }
+  .ard-tpl-foot .ard-dots i:nth-child(3) { background: #94C83D; }
+  .ard-tpl-foot .ard-dots i:nth-child(4) { background: #4AC4D6; }
+  .ard-tpl-foot .ard-contact__title {
+    color: #FFFFFF !important; font-size: 30px !important; line-height: 36px !important; font-weight: 680 !important;
+    font-stretch: 110%; letter-spacing: -0.3px !important;
+  }
+  .ard-tpl-foot .ard-contact__text {
+    color: rgba(255, 255, 255, .8) !important; margin-top: 14px; max-width: 30em;
+    font-size: 17px !important; line-height: 27px !important; font-weight: 400 !important; letter-spacing: 0 !important;
+  }
+  .ard-tpl-foot .ard-contact__card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; padding: 8px 24px 24px; }
+  .ard-tpl-foot .ard-contact__line {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); color: #FFFFFF !important;
+  }
+  .ard-tpl-foot .ard-contact__k { color: rgba(255, 255, 255, .7) !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+  .ard-tpl-foot .ard-contact__v {
+    color: #FFFFFF !important; font-size: 22px !important; line-height: 28px !important; font-weight: 620 !important;
+    font-stretch: 106%; letter-spacing: 0 !important; transition: color .2s ease;
+  }
+  .ard-tpl-foot .ard-contact__line:hover .ard-contact__v { color: #FDB414 !important; }
+  .ard-tpl-foot .ard-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    height: 60px; padding: 0 28px; margin-top: 22px; border-radius: 999px;
+    background: linear-gradient(90deg, #E51069 0%, #EF4A3D 100%); color: #FFFFFF !important;
+    font-size: 16px !important; line-height: 1 !important; font-weight: 600 !important; letter-spacing: 0 !important;
+    box-shadow: 0 12px 28px -14px rgba(229, 16, 105, .9);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .ard-tpl-foot .ard-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -14px rgba(229, 16, 105, 1); }
+
+  @media (min-width: 768px) {
+    .ard-tpl-foot .ard-cust { padding: 72px 0 76px; }
+    .ard-tpl-foot .ard-contact { padding: 88px 0; }
+    .ard-tpl-foot .ard-contact__title { font-size: 38px !important; line-height: 44px !important; }
+  }
+  @media (min-width: 1024px) {
+    .ard-tpl-foot .ard-contact__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; }
+  }
+  @media (min-width: 1440px) {
+    .ard-tpl-foot .ard-contact__title { font-size: 44px !important; line-height: 50px !important; }
+    .ard-tpl-foot .ard-contact__v { font-size: 24px !important; line-height: 30px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ard-tpl-foot .ard-marquee { overflow-x: auto; }
+    .ard-tpl-foot .ard-marquee__track { animation: none; }
+    .ard-tpl-foot .ard-marquee__set[aria-hidden="true"] { display: none; }
+    .ard-tpl-foot * { transition: none !important; }
+  }
+</style>
+
+<section class="ard-cust" aria-labelledby="ard-cust-title">
+  <div class="ard-wrap">
+    <h2 id="ard-cust-title" class="ard-cust__title">Our happy customers</h2>
+    <div class="ard-marquee">
+      <div class="ard-marquee__track">
+        <div class="ard-marquee__set">
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Safeguard Global" src="$public/Page/SponsorLogos/Safeguard-global-logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Hibob" src="$public/Page/SponsorLogos/hibob.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Workhuman" src="$public/Page/SponsorLogos/Workhuman_Logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Paychex" src="$public/Page/SponsorLogos/Paychex_Logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Alight Solutions" src="$public/Page/SponsorLogos/AlightSolutions_Logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Pymetrics" src="$public/Page/SponsorLogos/PymetricsLogo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Infor" src="$public/Page/SponsorLogos/Infor_logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="InSync" src="$public/Page/SponsorLogos/InSync.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Verified Credentials" src="$public/Page/SponsorLogos/verified_credentials_logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Culture Amp" src="$public/Page/SponsorLogos/Culture_Amp_Logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="BambooHR" src="$public/Page/SponsorLogos/bamboo-hr_logo.png" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="SAP" src="$public/Page/SponsorLogos/sap.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Accurate Background" src="$public/Page/SponsorLogos/accurate.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="G-P" src="$public/Page/SponsorLogos/gp.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="University of Phoenix" src="$public/Page/SponsorLogos/university-of-phoenix.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Criteria" src="$public/Page/SponsorLogos/criteria.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Paycom" src="$public/Page/SponsorLogos/paycom.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="PageUp" src="$public/Page/SponsorLogos/pageup.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="SHRM" src="$public/Page/SponsorLogos/shrm.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Eightfold" src="$public/Page/SponsorLogos/eightfold.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Georgetown University" src="$public/Page/SponsorLogos/gu-logo.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Motivosity" src="$public/Page/SponsorLogos/motivosity.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Stream" src="$public/Page/SponsorLogos/stream.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Software Advice" src="$public/Page/SponsorLogos/software-advice.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Mercer" src="$public/Page/SponsorLogos/mercer.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Matchr" src="$public/Page/SponsorLogos/matchr.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Awardco" src="$public/Page/SponsorLogos/awardco.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Cornerstone OnDemand" src="$public/Page/SponsorLogos/cornerstone.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Truven by Merative" src="$public/Page/SponsorLogos/truven-merative.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Benepass" src="$public/Page/SponsorLogos/benepass.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="BLR" src="$public/Page/SponsorLogos/blr.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Darwinbox" src="$public/Page/SponsorLogos/darwinbox.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="UKG" src="$public/Page/SponsorLogos/ukg.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Dayforce" src="$public/Page/SponsorLogos/dayforce.webp" loading="lazy" /></div>
+          <div class="ard-logo" data-feathr-click-track="true"><img alt="Insperity" src="$public/Page/SponsorLogos/insperity.webp" loading="lazy" /></div>
+        </div>
+        <!-- Second set is filled in by script for a seamless loop -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ard-contact" aria-labelledby="ard-contact-title">
+  <div class="ard-wrap ard-contact__grid">
+    <div>
+      <div class="ard-contact__who">
+        <div class="ard-contact__avatar"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_talk.png" alt="" /></div>
+        <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <h2 id="ard-contact-title" class="ard-contact__title">We would love to help you</h2>
+      <p class="ard-contact__text">Contact our sales team today to discuss how partnering with HR.com can benefit your marketing efforts.</p>
+    </div>
+    <div class="ard-contact__card">
+      <a class="ard-contact__line" href="tel:18774726648"><span class="ard-contact__k">Call</span><span class="ard-contact__v">1-877-472-6648</span></a>
+      <a class="ard-contact__line" href="mailto:sales@hr.com"><span class="ard-contact__k">Email</span><span class="ard-contact__v">sales@hr.com</span></a>
+      <button type="button" class="ard-btn" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')">
+        <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download our full media planner
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var set = document.querySelector('.ard-tpl-foot .ard-marquee__set');
+    if (!set) return;
+    var copy = set.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    var imgs = copy.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) imgs[i].setAttribute('alt', '');
+    set.parentNode.appendChild(copy);
+  })();
+</script>
+</div>
+<!-- PART C END -->

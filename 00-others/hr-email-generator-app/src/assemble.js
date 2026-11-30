@@ -1,8 +1,8 @@
 // Builds the final email HTML for the wizard: template (or client-branded variant),
 // filled fields, client font, and a recipe comment that later series emails read back.
 
-import { TEMPLATES, buildVariant, assembleCustom } from './templates';
-import { renderEmail } from './render';
+import { TEMPLATES, buildVariant, assembleCustom, HOST_CARD, CREDIT_HTML_BLOCK } from './templates';
+import { renderEmail, DEFAULT_INTRO_CSS } from './render';
 import { paletteFromBrand, applyBrandFont } from './brand';
 
 export const CREDIT_OPTIONS = ['0.5 HR Credit', '1 HR Credit', '1 BUSINESS Credit', '1 GLOBAL Credit'];
@@ -38,12 +38,61 @@ export function emailFields({ eventType, webcast, details, copy, subjectLines })
   };
 }
 
-// recipe: plain object saved inside the email so the next email in the series can avoid repeating it
-// custom: a brand-new design from Claude ({ middle, css, hostCard }); used instead of the template
-export function buildEmailHtml({ eventType, variantIndex, brand, custom, fields, recipe }) {
-  const variant = custom
+// The design an email is built from: the template (in client colors if any) or a new design
+export function baseVariant({ eventType, variantIndex, brand, custom }) {
+  return custom
     ? assembleCustom(eventType, brand ? paletteFromBrand(brand) : undefined, custom.middle, custom.hostCard, custom.css)
     : variantFor(eventType, variantIndex, brand);
+}
+
+// ---------------------------------------------------------------- design tweaks
+// Fine-tuning asked for on the review screen ("smaller title", "bigger speaker photos") is kept as
+// find/replace edits on this email's copy of the design. Templates never change. Edits are re-applied
+// in order on every render, so copy and detail edits still flow in; an edit whose text is no longer
+// there (for example after a branding change) is skipped and counted.
+
+// The editable pieces of a design. Intro paragraph styles live outside the HTML (render.js builds them).
+export function designParts(variant) {
+  const parts = {
+    html: variant.html,
+    hostCard: variant.hostCard || HOST_CARD,
+    creditHtml: variant.creditHtml || CREDIT_HTML_BLOCK,
+    introBody: variant.introStyle?.body || DEFAULT_INTRO_CSS,
+  };
+  if (variant.introStyle?.lead) parts.introLead = variant.introStyle.lead;
+  if (variant.introStyle?.dropCap) parts.introDropCap = variant.introStyle.dropCap;
+  return parts;
+}
+
+export function applyEdits(parts, edits) {
+  const out = { ...parts };
+  let skipped = 0;
+  for (const e of edits || []) {
+    if (typeof out[e.part] !== 'string' || !e.find || !out[e.part].includes(e.find)) { skipped += 1; continue; }
+    out[e.part] = out[e.part].replaceAll(e.find, e.replace);
+  }
+  return { parts: out, skipped };
+}
+
+// tweaks: [{ request, summary, edits: [{ part, find, replace }] }]
+export function applyTweaks(variant, tweaks) {
+  if (!tweaks?.length) return { variant, skipped: 0 };
+  const base = designParts(variant);
+  const { parts, skipped } = applyEdits(base, tweaks.flatMap((t) => t.edits));
+  let { introStyle } = variant;
+  if (['introBody', 'introLead', 'introDropCap'].some((k) => parts[k] !== base[k])) {
+    introStyle = { ...(introStyle || {}), body: parts.introBody };
+    if (parts.introLead) introStyle.lead = parts.introLead;
+    if (parts.introDropCap) introStyle.dropCap = parts.introDropCap;
+  }
+  return { variant: { ...variant, html: parts.html, hostCard: parts.hostCard, creditHtml: parts.creditHtml, introStyle }, skipped };
+}
+
+// recipe: plain object saved inside the email so the next email in the series can avoid repeating it
+// custom: a brand-new design from Claude ({ middle, css, hostCard }); used instead of the template
+// tweaks: this email's own design edits (see applyTweaks)
+export function buildEmailHtml({ eventType, variantIndex, brand, custom, tweaks, fields, recipe }) {
+  const { variant } = applyTweaks(baseVariant({ eventType, variantIndex, brand, custom }), tweaks);
   let html = renderEmail(variant, fields);
   if (brand) html = applyBrandFont(html, { family: brand.fontFamily, serif: brand.serif, cssUrl: brand.googleFontsUrl });
   if (recipe) {

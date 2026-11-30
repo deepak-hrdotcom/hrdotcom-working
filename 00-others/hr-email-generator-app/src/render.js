@@ -48,7 +48,10 @@ export const cleanUrl = (val) => {
   return str;
 };
 
-export const renderIntroHtml = (introText, style = null) => {
+// Intro paragraph style for designs without their own `introStyle`
+export const DEFAULT_INTRO_CSS = "margin:0 0 16px 0;font-family:'Roboto',Arial,Helvetica,sans-serif;font-size:16px;font-weight:400;color:#4A5568;text-align:left;line-height:28px;";
+
+export const renderIntroHtml =(introText, style = null) => {
   const defaultPara1 = "Despite rapid advancements in technology, global workforce productivity and employee engagement continue to slump across industries. Organizations struggle to pinpoint the root causes of this systemic decline, impacting retention and workplace culture.";
   const defaultPara2 = "Based on recent studies, this session reveals key organizational drivers, leadership practices, and technology tools that measurably revitalize team output.";
 
@@ -86,7 +89,7 @@ export const renderIntroHtml = (introText, style = null) => {
   return paragraphs.map((para, idx) => {
     const isLast = idx === paragraphs.length - 1;
     const marginBottom = isLast ? '0' : '16px';
-    return `<p class="body-copy-p" style="margin:0 0 ${marginBottom} 0;font-family:'Roboto',Arial,Helvetica,sans-serif;font-size:16px;font-weight:400;color:#4A5568;text-align:left;line-height:28px;">${para}</p>`;
+    return `<p class="body-copy-p" style="margin:0 0 ${marginBottom} 0;${DEFAULT_INTRO_CSS.replace('margin:0 0 16px 0;', '')}">${para}</p>`;
   }).join('\n                            ');
 };
 

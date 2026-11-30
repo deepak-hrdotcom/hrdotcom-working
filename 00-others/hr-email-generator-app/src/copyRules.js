@@ -22,7 +22,7 @@ Best Practices & Rules for the 10 Subject Line Options:
    - You MUST base these points strictly on the "Raw Takeaways/Learnings" provided above.
    - If the raw data has 1 point, expand/derive exactly 4 distinct, punchy takeaway sentences from it.
    - Frame these as feature demonstrations or walkthrough highlights (e.g., "See a detailed walkthrough of...", "Learn how to easily automate...", "Explore key features for...").
-   - Each point must be a short, single sentence of 6-10 words max.
+   - Each point is ONE sentence, as long as it needs to be to keep its full meaning (up to 25 words). See the FIDELITY rule below.
    - Start with an action verb. Focus on driving registrations by creating curiosity.`,
 
   ondemand: `Copywriting Guidelines for ON-DEMAND Webcast (Immediate convenient access focus):
@@ -46,7 +46,7 @@ Best Practices & Rules for the 10 Subject Line Options:
    - You MUST base these points strictly on the "Raw Takeaways/Learnings" provided above.
    - If the raw data has 1 point, expand/derive exactly 4 distinct, punchy takeaway sentences from it.
    - Frame these as "What you will discover:" or "Key takeaways you will unlock:".
-   - Each point must be a short, single sentence of 6-10 words max.
+   - Each point is ONE sentence, as long as it needs to be to keep its full meaning (up to 25 words). See the FIDELITY rule below.
    - Start with an action verb or active noun. Focus on driving registrations by creating high curiosity.`,
 
   standalone: `Copywriting Guidelines for STANDALONE Webcast (Educational event focus):
@@ -69,7 +69,7 @@ Best Practices & Rules for the 10 Subject Line Options:
 4. KEY LEARNINGS (Exactly 4 points):
    - You MUST base these points strictly on the "Raw Takeaways/Learnings" provided above.
    - If the raw data has 1 point, expand/derive exactly 4 distinct, punchy takeaway sentences from it.
-   - Each point must be a short, single sentence of 6-10 words max.
+   - Each point is ONE sentence, as long as it needs to be to keep its full meaning (up to 25 words). See the FIDELITY rule below.
    - Start with an action verb or active noun. Focus on driving registrations by creating curiosity.`,
 
   virtual: `Copywriting Guidelines for VIRTUAL EVENT Webcast (Full-day pass & broader event context):
@@ -93,12 +93,22 @@ Best Practices & Rules for the 10 Subject Line Options:
    - You MUST base these points strictly on the "Raw Takeaways/Learnings" provided above.
    - If the raw data has 1 point, expand/derive exactly 4 distinct, punchy takeaway sentences from it.
    - Frame these as "Key session highlights you'll experience:".
-   - Each point must be a short, single sentence of 6-10 words max.
+   - Each point is ONE sentence, as long as it needs to be to keep its full meaning (up to 25 words). See the FIDELITY rule below.
    - Start with an action verb or active noun. Focus on driving registrations by creating excitement for the whole virtual event.`
 };
 
 // Applies to every event type and every piece of copy
 const NO_LIVE = '\n\nWORD RULE (subject lines, preheader, intro and learnings): never use the word "live" or any form of it (livestream, live session, join live, go live). Describe the session without it.';
 
-export const COPY_RULES = Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, v + NO_LIVE]));
+// The learnings must say what the webcast page says. A word cap used to make Claude drop list items
+// ("urgency, capability gaps, cost, and delivery risk" became "urgency and cost").
+const FIDELITY = `
+
+FIDELITY RULE (key learnings, overrides any length or framing rule above):
+- When the page gives 4 key learnings, write exactly one learning per page point, in the page's order.
+- Each learning keeps EVERY idea of its page point: every list item (all of "build, buy, borrow, and bot"), every criterion, measure, qualifier and outcome. Reword for flow if you like, but never drop, merge away or generalize any part. When in doubt, stay close to the page's wording.
+- If a page point starts with a label (for example "What work must change:"), leave the label out and keep the full sentence after it.
+- When the page gives more than 4 points, combine them into 4 so that no idea is lost. Only when it gives fewer than 4 may you derive extra points, strictly from the page's description.`;
+
+export const COPY_RULES = Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, v + FIDELITY + NO_LIVE]));
 

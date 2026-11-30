@@ -7,6 +7,7 @@ import { runClaude, extractJson, newJob, downloadedSince, resolveDownload, MODEL
 import { scanSite, summarizeCss } from './siteScan.js';
 import { COPY_RULES } from '../src/copyRules.js';
 import { variantParts, PALETTES } from '../src/templates.js';
+import { applyEdits } from '../src/assemble.js';
 
 // Google Drive "webcast-emailers" folder and its per-event subfolders
 const DRIVE_FOLDERS = {
@@ -179,7 +180,7 @@ ${COPY_RULES[eventType]}
 ${wantSubjects ? '' : '\n(Ignore the subject line rules above: this email reuses the subject lines written for email 1.)\n'}
 ALWAYS: never use the word "live" (or livestream, live session, etc.) anywhere: preheader, subject lines, intro or learnings. Never use "free" in the intro or learnings. Plain text only, no HTML or markdown.
 ${prev ? `
-SERIES RULE: earlier emails for this same webcast already used the copy below. Your copy must keep the same meaning and the same facts but read clearly different: a different opening hook, different sentence structures and different verbs. Never repeat a phrase of 5 or more words from the earlier emails. The 4 learnings cover the same ideas, reworded.
+SERIES RULE: earlier emails for this same webcast already used the copy below. Your copy must keep the same meaning and the same facts but read clearly different: a different opening hook, different sentence structures and different verbs. Never repeat a phrase of 5 or more words from the earlier emails. The 4 learnings cover the same ideas, reworded, and still follow the FIDELITY rule: every idea of each page point stays in.
 
 ${prev}
 ` : ''}
@@ -333,6 +334,126 @@ OUTPUT exactly these four parts and nothing else:
   return { ...d, warnings: errs };
 }
 
+// ---------------------------------------------------------------- design tweaks
+// Review-screen fine-tuning for ONE email (any template or new design). Claude returns small
+// find/replace edits on the design pieces; the template itself never changes (see assemble.js).
+
+const PART_NOTES = {
+  html: 'the whole email with placeholders: <head> CSS (mobile @media rules, dark mode), header, all sections, credits, footer',
+  hostCard: 'one presenter card, repeated for each presenter (photo, name, title)',
+  creditHtml: 'the HR credits block (shown when the webcast has credits)',
+  introBody: 'inline CSS of the intro paragraphs',
+  introLead: 'inline CSS of the first (lead) intro paragraph',
+  introDropCap: 'inline CSS of the intro drop cap letter',
+};
+
+const tokenList = (s) => (s.match(TOKEN_RE) || []).sort().join(' ');
+const hrefs = (s) => [...s.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).sort().join(' ');
+
+// Claude sometimes re-indents the FIND text: match it ignoring whitespace runs, then use the real text
+function locate(haystack, find) {
+  if (haystack.includes(find)) return find;
+  const words = find.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!words[0]) return null;
+  const m = haystack.match(new RegExp(words.join('\\s+')));
+  return m ? m[0] : null;
+}
+
+function parseEdits(text, parts) {
+  const edits = [];
+  const errs = [];
+  for (const m of text.matchAll(/===EDIT (\w+)===\s*FIND:\s*<<<\r?\n?([\s\S]*?)\r?\n?>>>\s*REPLACE:\s*<<<\r?\n?([\s\S]*?)\r?\n?>>>/g)) {
+    const [, part, find, replace] = m;
+    if (typeof parts[part] !== 'string') { errs.push(`unknown part "${part}"`); continue; }
+    const real = find && locate(parts[part], find);
+    if (!real) { errs.push(`FIND text not found in ${part}: "${find.slice(0, 120)}"`); continue; }
+    edits.push({ part, find: real, replace });
+  }
+  const summary = (text.match(/===SUMMARY===\s*([\s\S]*?)(?====|$)/) || [])[1]?.trim() || '';
+  return { edits, errs, summary };
+}
+
+function checkTweak(before, after) {
+  const errs = [];
+  for (const k of Object.keys(before)) {
+    if (tokenList(before[k]) !== tokenList(after[k])) errs.push(`placeholders in ${k} changed: keep every {{...}} and __...__ exactly as many times as before`);
+  }
+  if (hrefs(before.html) !== hrefs(after.html)) errs.push('links (href values) must not change, be added or removed');
+  const cta = (s) => (s.match(/data-cta="1"/g) || []).length;
+  if (cta(before.html) !== cta(after.html)) errs.push('tracking attributes data-cta="1" data-captcha="1" must stay on every link that had them');
+  for (const c of [HOSTS_OPEN, HOSTS_CLOSE]) if (before.html.includes(c) && !after.html.includes(c)) errs.push(`keep this Outlook comment exactly: ${c}`);
+  const rgb = (s) => (s.match(/rgba?\(|hsla?\(/gi) || []).length;
+  if (Object.keys(before).some((k) => rgb(after[k]) > rgb(before[k]))) errs.push('use solid hex colors only (no rgb/rgba/hsl), for Outlook');
+  const text = normText(visibleText(after.html));
+  for (const p of fixedPhrases(before.html)) if (!text.includes(normText(p))) errs.push(`fixed text missing or changed: "${p}"`);
+  if (/<script|<form|<input|<video/i.test(after.html + after.hostCard)) errs.push('no scripts, forms or video');
+  return errs;
+}
+
+async function tweak({ mode = 'apply', parts, request = '', html = '', content = {}, history = [] }) {
+  const facts = `Email facts: ${EVENT_NAMES[content.eventType] || 'webcast'} promo; title "${content.title || ''}" (${String(content.title || '').length} characters); ${content.speakers || 1} presenter(s); ${content.dateTime ? `date line "${content.dateTime}"` : 'no date line'}; ${content.credits ? 'credits block shown' : 'no credits block'}${content.brand ? `; client branding: ${content.brand}` : ''}.`;
+
+  if (mode === 'suggest') {
+    const prompt = `You are a senior email designer reviewing one finished HR.com webcast promo email before it is sent. Suggest design improvements for THIS email: type sizes, spacing, photo sizes, balance, hierarchy, readability on phones, contrast. ${facts}
+Rules for suggestions: design only. Never suggest changing the wording, the headline text, links, adding images or new sections. Never suggest removing the speakers, credits or footer. Each suggestion is one short, specific, actionable sentence a person could paste as an instruction (for example "Reduce the headline from 44px to 34px so it fits on three lines"). Order them by impact. Give 4 to 6.
+${history.length ? `Already applied to this email: ${history.map((h) => `"${h}"`).join('; ')}. Do not repeat those.\n` : ''}
+THE EMAIL HTML:
+${html}
+
+Reply with ONLY this JSON: {"suggestions":["",""]}`;
+    const { text } = await runClaude(prompt, MODELS.writer);
+    const s = extractJson(text);
+    return { suggestions: (s.suggestions || []).map((x) => String(x).trim()).filter(Boolean).slice(0, 6) };
+  }
+
+  if (!request.trim()) throw new Error('Describe the change first.');
+  const listing = Object.entries(parts).map(([k, v]) => `===PART ${k}=== (${PART_NOTES[k] || k})\n${v}`).join('\n\n');
+  const prompt = `You are a senior HTML email developer. Make a small design change to ONE HR.com webcast promo email. Change only what the request asks for; keep everything else exactly as is.
+${facts}
+
+CHANGE REQUEST: "${request}"
+${history.length ? `Changes already made to this email (keep them): ${history.map((h) => `"${h}"`).join('; ')}\n` : ''}
+The design is given in parts below. Placeholders like {{TITLE}}, {{HOSTS_SECTION}}, {{H_IMG}} and __SECONDARY_CTA__ are filled in by the app later.
+
+HOW TO CHANGE IT
+- Inline styles, attributes (width, height, font-size, line-height, padding) and the <style> rules in the head are all fair game. Where a size is set in more than one place (inline style, width/height attribute, a mobile @media rule, an Outlook mso style), change every one so desktop, phone and Outlook stay consistent. Mobile @media rules may need a proportional change too.
+- Keep every placeholder, every href, every data-cta/data-captcha attribute, every Outlook <!--[if mso]> comment and all visible text exactly. No new images, links or copy.
+- Outlook-safe: tables for layout, solid hex colors only (no rgb/rgba/hsl). Keep dark-mode classes; if you add a new color, also add its dark-mode version where the head CSS has dark-mode rules for similar elements.
+- Every occurrence of a FIND text in its part is replaced, so include enough surrounding text to hit only what you mean, and copy FIND character for character from the part (same spaces and line breaks).
+- Use as few, as small edits as possible.
+
+${listing}
+
+OUTPUT: one block per edit, then a summary, and nothing else:
+===EDIT <part name>===
+FIND:
+<<<
+exact text from that part
+>>>
+REPLACE:
+<<<
+the new text
+>>>
+===SUMMARY===
+(one short sentence saying what you changed, for example "Headline 44px → 34px on desktop, 30px → 26px on phones")`;
+
+  const run = async (p) => {
+    const { text } = await runClaude(p, MODELS.writer);
+    const r = parseEdits(text, parts);
+    const { parts: after, skipped } = applyEdits(parts, r.edits);
+    if (skipped) r.errs.push(`${skipped} edit(s) did not apply because an earlier edit changed their text; combine overlapping edits into one`);
+    if (!r.edits.length && !r.errs.length) r.errs.push('no ===EDIT=== blocks in the reply');
+    return { ...r, errs: [...r.errs, ...(r.edits.length ? checkTweak(parts, after) : [])], text };
+  };
+  let r = await run(prompt);
+  if (r.errs.length) {
+    const r2 = await run(`${prompt}\n\nYOUR PREVIOUS ANSWER FAILED THESE CHECKS. Return the full corrected set of edits (all blocks plus the summary), fixing every one:\n- ${r.errs.join('\n- ')}\n\nPREVIOUS ANSWER:\n${r.text}`);
+    if (r2.edits.length) r = r2;
+  }
+  if (!r.edits.length) throw new Error(`Claude could not make that change${r.errs.length ? `: ${r.errs[0]}` : ''}. Try wording it differently.`);
+  return { edits: r.edits, summary: r.summary, warnings: r.errs };
+}
+
 // ---------------------------------------------------------------- save
 const saving = new Map(); // folder name → running save, so a double click can't create two folders
 
@@ -392,7 +513,7 @@ Reply with ONLY this JSON: {"folderId":"","fileId":"","fileName":"","docId":${ha
 }
 
 // ---------------------------------------------------------------- plumbing
-const ROUTES = { '/brand': brand, '/lookup': lookup, '/copy': copy, '/subjects': subjects, '/design': design, '/save': save };
+const ROUTES = { '/brand': brand, '/lookup': lookup, '/copy': copy, '/subjects': subjects, '/design': design, '/tweak': tweak, '/save': save };
 
 export function emailApi() {
   return {

@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Direction C2 - Balanced</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#16133A;width:1280px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.d1{background:#EF4A3D}.d2{background:#FDB414}.d3{background:#94C83D}.d4{background:#4AC4D6}
+/* hero, light by default */
+.hero{--fg:#16133A;--sub:#4B4768;position:relative;overflow:hidden;color:var(--fg);padding:68px 0 0;background:
+ radial-gradient(560px 380px at 92% 8%,#FFE1EA 0,transparent 70%),
+ radial-gradient(520px 360px at 4% 96%,#FFF1CF 0,transparent 70%),
+ linear-gradient(180deg,#FFFFFF,#F6F3FC)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(22,19,58,.07) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,#000 0,transparent 55%)}
+.dark .hero{--fg:#fff;--sub:#C9C6E4;background:
+ radial-gradient(560px 380px at 92% 8%,rgba(229,16,105,.32) 0,transparent 70%),
+ radial-gradient(520px 360px at 4% 96%,rgba(74,196,214,.18) 0,transparent 70%),
+ linear-gradient(180deg,#17153B,#1F1C4A)}
+.dark .hero:before{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%}
+h1{font-size:62px;line-height:1.04;font-weight:800;letter-spacing:-.025em;margin:20px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#E51069,#EF4A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark h1 em{background-image:linear-gradient(90deg,#FF5C9A,#FDB414)}
+.h2{font-size:22px;font-weight:600;color:var(--sub)}
+.ctas{display:flex;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn.p{background:linear-gradient(90deg,#E51069,#EF4A3D);color:#fff;box-shadow:0 10px 24px -10px rgba(229,16,105,.8)}
+.btn.s{border:2px solid var(--fg);color:var(--fg)}
+.vid{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 30px 60px -28px rgba(22,19,58,.55);border:6px solid #fff}
+.dark .vid{border-color:rgba(255,255,255,.14)}
+.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.3)}
+.play:before{content:"";border-left:24px solid #E51069;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vcap{margin-top:14px;font-size:14px;font-weight:600;color:var(--sub);display:flex;gap:8px;align-items:center}
+/* people strip, straight, natural color */
+.strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px;padding-bottom:64px}
+.fr{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -20px rgba(22,19,58,.5)}
+.dark .fr{background:#2A2760}
+.fr .im{height:130px;border-top:5px solid var(--c)}
+.fr b{display:block;padding:10px 14px 12px;font-size:13px;font-weight:700;color:var(--fg)}
+.fr b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px}
+/* goals with icons */
+.goals{position:relative;z-index:2;margin-top:-30px}
+.gl{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-radius:20px;box-shadow:0 20px 50px -24px rgba(22,19,58,.35);border:1px solid #ECEAF3;overflow:hidden}
+.gl div{padding:20px 16px;font-size:15px;font-weight:700;line-height:1.25;display:flex;gap:12px;align-items:center;border-right:1px solid #ECEAF3}
+.gl div:last-child{border:0}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--t);color:var(--c)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* channels */
+.ch{padding:80px 0 100px}
+.chead{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:30px}
+.chead h2{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.chead h2 u{text-decoration:none;color:#E51069}
+.chead p{color:#4E4A66;font-size:17px;line-height:1.6}
+.filter{display:flex;gap:8px;margin-bottom:30px}
+.filter span{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;background:#F2F0F8;color:#16133A}
+.filter span.on{background:#16133A;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card{grid-column:span 2;--c:#6D3BF5;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -26px rgba(22,19,58,.4);display:flex;flex-direction:column;border:1px solid #ECEAF3}
+.ph{position:relative;height:190px;overflow:hidden;flex:none}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--c) 75%,transparent) 0,transparent 55%)}
+.num{position:absolute;z-index:2;left:20px;bottom:12px;font-size:15px;font-weight:800;color:#fff;letter-spacing:.06em}
+.body{padding:20px 24px 24px;border-top:5px solid var(--c);display:flex;flex-direction:column;flex:1}
+.lab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.card h3{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:6px 0 6px}
+.card p{font-size:15px;line-height:1.5;color:#4E4A66}
+.go{margin-top:auto;padding-top:16px;font-weight:700;color:var(--c);font-size:15px;display:flex;align-items:center;gap:8px}
+.go:after{content:"\2192";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:15px}
+.f{grid-column:span 3}.f .ph{height:230px}.f h3{font-size:28px}
+.wide{grid-column:span 4;flex-direction:row}.wide .ph{width:48%;height:auto}.wide .ph img{position:absolute;inset:0}.wide .body{border-top:0;border-left:5px solid var(--c);justify-content:center}
+</style></head><body>
+<script>if(location.search.indexOf('dark')>-1)document.body.className='dark'</script>
+<section class="hero"><div class="wrap">
+ <div class="hgrid">
+  <div>
+   <span class="eyebrow"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></span>Marketing with HR.com</span>
+   <h1>Make your HR Marketing Dollars <em>Go Further!</em></h1>
+   <p class="h2">Marketing Solutions that Target HR Buyers</p>
+   <div class="ctas"><a class="btn p" href="#">&#8595;&nbsp; Download Media Planner</a><a class="btn s" href="#">Talk to Us</a></div>
+  </div>
+  <div><div class="vid"><img src="https://i.ytimg.com/vi/D9m4G1e6Jxk/maxresdefault.jpg" alt=""><span class="play"></span></div><p class="vcap">&#9654; Why choose HR.com when marketing to HR professionals</p></div>
+ </div>
+ <div class="strip">
+  <div class="fr" style="--c:#6D3BF5"><div class="im"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_01.jpg" alt=""></div><b>Webcasts</b></div>
+  <div class="fr" style="--c:#EF4A3D"><div class="im"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_02.jpg" alt=""></div><b>In Person Events</b></div>
+  <div class="fr" style="--c:#0B8C99"><div class="im"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_04.jpg" alt=""></div><b>Research</b></div>
+  <div class="fr" style="--c:#E08600"><div class="im"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_05.jpg" alt="" style="object-position:85% center"></div><b>Buyer Activation</b></div>
+  <div class="fr" style="--c:#D10F60"><div class="im"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_06.jpg" alt=""></div><b>Display Advertising</b></div>
+ </div>
+</div></section>
+<section class="goals"><div class="wrap"><div class="gl">
+ <div><span class="ic" style="--c:#EF4A3D;--t:#FDECEA"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>HR Leads</div>
+ <div><span class="ic" style="--c:#C98A00;--t:#FFF4DA"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>HR Thought Leadership</div>
+ <div><span class="ic" style="--c:#5E9A1F;--t:#EEF7E1"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 5V5L7 10zM18 8a5 5 0 0 1 0 8"/></svg></span>HR Brand Exposure</div>
+ <div><span class="ic" style="--c:#1A93A6;--t:#E3F6F9"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9M15 7h5v5"/></svg></span>HR Pipeline</div>
+ <div><span class="ic" style="--c:#E51069;--t:#FDE7F0"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span>HR Sponsorship</div>
+ <div><span class="ic" style="--c:#6D3BF5;--t:#EFE9FE"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>HR Buyer Intent</div>
+</div></div></section>
+
+<section class="ch"><div class="wrap">
+ <div class="chead"><h2>Reach the world's largest community of <u>HR decision makers</u></h2><p>We've fine-tuned a variety of targeted marketing opportunities, especially for solution providers in the Human Capital space. These strategies can help you not just reach our community of HR professionals, but make a significant impact on your lead generation. (How's that for awesome?)</p></div>
+ <div class="filter"><span class="on">All channels</span><span>HR Leads</span><span>HR Thought Leadership</span><span>HR Brand Exposure</span><span>HR Pipeline</span><span>HR Sponsorship</span><span>HR Buyer Intent</span></div>
+ <div class="grid">
+  <a class="card f" style="--c:#6D3BF5"><div class="ph"><span class="num">01</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_01.jpg" alt=""></div><div class="body"><span class="lab">Webcasts</span><h3>Webcasts and Virtual Events</h3><p>Showcase Your Thought Leadership and Generate Hundreds of Leads</p><span class="go">Learn more</span></div></a>
+  <a class="card f" style="--c:#EF4A3D"><div class="ph"><span class="num">02</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_02.jpg" alt=""></div><div class="body"><span class="lab">Events</span><h3>In Person Events</h3><p>Enabling HR transformation through networking, collaboration, and learning</p><span class="go">Learn more</span></div></a>
+  <a class="card" style="--c:#0B8C99"><div class="ph"><span class="num">03</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_03.jpg" alt=""></div><div class="body"><span class="lab">Research</span><h3>State of Industry Research and Virtual Events</h3><p>Build your content marketing strategies by aligning with exclusive HR.com Research</p><span class="go">Learn more</span></div></a>
+  <a class="card" style="--c:#0A6FB0"><div class="ph"><span class="num">04</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_04.jpg" alt=""></div><div class="body"><span class="lab">Research</span><h3>Custom Research</h3><p>Showcase your expertise on a topic of your choice and acquire high-quality leads</p><span class="go">Learn more</span></div></a>
+  <a class="card" style="--c:#D27A00"><div class="ph"><span class="num">05</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_05.jpg" alt=""></div><div class="body"><span class="lab">Activation</span><h3>Buyer Activation Program</h3><p>Email Marketing, Buyer Intent, and Retargeting</p><span class="go">Learn more</span></div></a>
+  <a class="card" style="--c:#D10F60"><div class="ph"><span class="num">06</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_06.jpg" alt=""></div><div class="body"><span class="lab">Display</span><h3>Display and Retargeting Advertising</h3><p>Get Noticed by the Right People</p><span class="go">Learn more</span></div></a>
+  <a class="card wide" style="--c:#3E8E2E"><div class="ph"><span class="num">07</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_07.jpg" alt=""></div><div class="body"><span class="lab">Newsletters</span><h3>HR Excellence Newsletters</h3><p>Reach HR decision-makers weekly with targeted, high-impact newsletter placements.</p><span class="go">Learn more</span></div></a>
+  <a class="card" style="--c:#2156D9"><div class="ph"><span class="num">08</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/HRdirectory-bg.jpg" alt=""></div><div class="body"><span class="lab">Directory</span><h3>HR Directory</h3><p>The HR Directory you want to be listed in. It's the first step to connect with our community of HR buyers.</p><span class="go">Learn more</span></div></a>
+  <a class="card wide" style="--c:#6D3BF5"><div class="ph"><span class="num">09</span><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_banner_img_09.jpg" alt="" style="object-position:center 25%"></div><div class="body"><span class="lab">Virtual platform</span><h3>Custom Virtual Event Platform</h3><p>Looking to host your own Custom Virtual Event? We have a fully customizable turnkey solution with the option to connect with our HR audience.</p><span class="go">Learn more</span></div></a>
+ </div>
+</div></section>
+</body></html>
