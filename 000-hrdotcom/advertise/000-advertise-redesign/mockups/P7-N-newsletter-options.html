@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page 7 newsletter section options</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16133A;--navy:#17153B;--muted:#4E4A66;--line:#E6E5EE;--mist:#F4F2FA;--c:#367F28;--cb:#94C83D;--tint:#EEF7E1;--grad:linear-gradient(135deg,#D3EDA4 0%,#94C83D 100%);--shadow:0 0 0 1px #E6E3F0,0 24px 50px -32px rgba(22,19,58,.42)}
+body{background:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);width:1280px}
+img{display:block;max-width:100%}
+ul{list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.dots{display:inline-flex;gap:4px}.dots i{display:block;width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:#EF4A3D}.dots i:nth-child(2){background:#FDB414}.dots i:nth-child(3){background:#94C83D}.dots i:nth-child(4){background:#4AC4D6}
+.h2{margin-top:14px;font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.8px}
+.opt{position:absolute;left:12px;top:12px;z-index:9;padding:6px 12px;border-radius:8px;background:#FFF4DA;color:#7A4A00;font:700 14px/18px Arial}
+section{position:relative;padding:96px 0 104px;background:var(--mist)}
+section+section{border-top:8px solid #fff}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.arrows{display:flex;gap:10px}.arrows span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 20px -14px rgba(22,19,58,.5)}
+
+/* 1 cover rack: each newsletter is a portrait cover, photo fills it, title as masthead, description at the foot */
+.rack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px) / 4.3);gap:24px;margin:40px -48px 0;padding:10px 48px 30px;overflow:hidden}
+.cov{position:relative;aspect-ratio:3/4.6;border-radius:22px;overflow:hidden;background:var(--navy);box-shadow:0 30px 50px -28px rgba(22,19,58,.7)}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cov:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,21,59,.96) 0%,rgba(23,21,59,.75) 22%,rgba(23,21,59,0) 40%,rgba(23,21,59,0) 48%,rgba(23,21,59,.9) 68%,rgba(23,21,59,.97) 100%)}
+.cov__mast{position:absolute;z-index:2;left:0;right:0;top:0;padding:20px 22px 0;color:#fff}
+.cov__mast .dots i{width:7px;height:7px}
+.cov__mast h3{margin-top:10px;font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.4px}
+.cov__foot{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 22px 22px;color:#E4E1F5;font-size:14px;line-height:21px}
+.cov__foot:before{content:"";display:block;width:44px;height:4px;margin-bottom:12px;border-radius:4px;background:var(--cb)}
+
+/* 2 photo mosaic: mixed sizes, text set on the photo, no card boxes */
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:310px;gap:14px;margin-top:40px;grid-template-areas:"a a b c" "a a d d" "e f g g"}
+.tile{position:relative;overflow:hidden;border-radius:20px;background:var(--navy)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,21,59,0) 22%,rgba(23,21,59,.7) 55%,rgba(23,21,59,.96) 100%)}
+.tile__t{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px 22px;color:#fff}
+.tile__t:before{content:"";display:block;width:36px;height:4px;margin-bottom:10px;border-radius:4px;background:var(--cb)}
+.tile h3{font-size:18px;line-height:23px;font-weight:800}
+.tile p{margin-top:6px;color:#DCD8F2;font-size:13.5px;line-height:20px}
+.tile--a h3{font-size:30px;line-height:36px;letter-spacing:-.6px}.tile--a p{font-size:16px;line-height:25px;max-width:30em}.tile--a .tile__t{padding:30px 32px}
+.tile--a{grid-area:a}.tile--b{grid-area:b}.tile--c{grid-area:c}.tile--d{grid-area:d}.tile--e{grid-area:e}.tile--f{grid-area:f}.tile--g{grid-area:g}
+
+/* 3 audience map: heading in a hub, the seven newsletters around it as portraits joined by dashed lines */
+.map{position:relative;display:grid;grid-template-columns:1fr 380px 1fr;grid-template-rows:repeat(3,auto) auto;gap:34px 40px;margin-top:20px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hub{grid-column:2;grid-row:1 / span 3;align-self:center;position:relative;z-index:1;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2A2A5A 0,#17153B 70%);box-shadow:0 0 0 14px rgba(148,200,61,.18),0 0 0 28px rgba(148,200,61,.08),0 40px 70px -30px rgba(22,19,58,.8);color:#fff;text-align:center;padding:50px}
+.hub .h2{font-size:32px;line-height:38px;letter-spacing:-.6px}
+.aud{position:relative;z-index:1;display:flex;align-items:center;gap:18px}
+.aud__img{flex:0 0 auto;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--cb),0 20px 30px -16px rgba(22,19,58,.6)}
+.aud__img img{width:100%;height:100%;object-fit:cover}
+.aud h3{font-size:18px;line-height:23px;font-weight:800}
+.aud p{margin-top:6px;color:var(--muted);font-size:14px;line-height:21px}
+.aud--l{grid-column:1;flex-direction:row-reverse;text-align:right}
+.aud--r{grid-column:3}
+.aud--b{grid-column:1 / -1;justify-self:center;max-width:520px;flex-direction:column;text-align:center;margin-top:10px}
+</style></head><body>
+
+<section id="o1"><span class="opt">Option 1 - Cover rack</span><div class="wrap">
+  <div class="head"><div><span class="dots"><i></i><i></i><i></i><i></i></span><h2 class="h2">HR.com Weekly Community Newsletters</h2></div>
+  <div class="arrows"><span>&larr;</span><span>&rarr;</span></div></div>
+  <div class="rack">
+    <article class="cov"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/24/m9v4j1ck/og.gif" alt="" style="object-position:38% 50%"><div class="cov__mast"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>CHRO Excellence</h3></div><p class="cov__foot">The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></article>
+    <article class="cov"><img src="https://media-cdn.hr.com/Newsletter/employee-benefits-and-wellness-newsletter.jpg" alt="" style="object-position:55% 50%"><div class="cov__mast"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Employee Benefits &amp; Wellness Excellence</h3></div><p class="cov__foot">Covering the programs, policies, and trends that help organizations support employee health, financial security, and overall well-being.</p></article>
+    <article class="cov"><img src="https://media-cdn.hr.com/Newsletter/human-experience-newsletter.jpg" alt=""><div class="cov__mast"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Human Experience Excellence</h3></div><p class="cov__foot">Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></article>
+    <article class="cov"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/28/ma12wb8a/og.gif" alt="" style="object-position:72% 50%"><div class="cov__mast"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Leadership &amp; Employee Development Excellence</h3></div><p class="cov__foot">Where learning meets business impact&mdash;covering reskilling, coaching, and workforce readiness for L&amp;D leaders and corporate trainers.</p></article>
+    <article class="cov"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/5/5/mab9z0yr/og.gif" alt=""><div class="cov__mast"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Payroll, HRIS &amp; Workforce Management Excellence</h3></div><p class="cov__foot">More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></article>
+  </div>
+</div></section>
+
+<section id="o2"><span class="opt">Option 2 - Photo mosaic</span><div class="wrap">
+  <span class="dots"><i></i><i></i><i></i><i></i></span><h2 class="h2">HR.com Weekly Community Newsletters</h2>
+  <div class="mos">
+    <article class="tile tile--a"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/24/m9v4j1ck/og.gif" alt=""><div class="tile__t"><h3>CHRO Excellence</h3><p>The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></div></article>
+    <article class="tile tile--b"><img src="https://media-cdn.hr.com/Newsletter/employee-benefits-and-wellness-newsletter.jpg" alt=""><div class="tile__t"><h3>Employee Benefits &amp; Wellness Excellence</h3><p>Covering the programs, policies, and trends that help organizations support employee health, financial security, and overall well-being.</p></div></article>
+    <article class="tile tile--c"><img src="https://media-cdn.hr.com/Newsletter/human-experience-newsletter.jpg" alt=""><div class="tile__t"><h3>Human Experience Excellence</h3><p>Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></div></article>
+    <article class="tile tile--d"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/28/ma12wb8a/og.gif" alt=""><div class="tile__t"><h3>Leadership &amp; Employee Development Excellence</h3><p>Where learning meets business impact&mdash;covering reskilling, coaching, and workforce readiness for L&amp;D leaders and corporate trainers.</p></div></article>
+    <article class="tile tile--e"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/5/5/mab9z0yr/og.gif" alt=""><div class="tile__t"><h3>Payroll, HRIS &amp; Workforce Management Excellence</h3><p>More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></div></article>
+    <article class="tile tile--f"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/3/28/m8stoili/og.jpg" alt=""><div class="tile__t"><h3>Talent Acquisition Excellence</h3><p>Your front-row seat to hiring evolution&mdash;from employer branding to AI-driven recruiting&mdash;keeping TA leaders competitive.</p></div></article>
+    <article class="tile tile--g"><img src="https://media-cdn.hr.com/Emails/small_business_hr.jpg" alt=""><div class="tile__t"><h3>HR.com&#39;s HR for Small Business Excellence</h3><p>Practical HR guidance for small businesses to build effective practices, support employees, and make informed people decisions.</p></div></article>
+  </div>
+</div></section>
+
+<section id="o3"><span class="opt">Option 3 - Audience map</span><div class="wrap">
+  <div class="map">
+    <svg aria-hidden="true"><g fill="none" stroke="#94C83D" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"></g></svg>
+    <div class="hub"><div><span class="dots"><i></i><i></i><i></i><i></i></span><h2 class="h2">HR.com Weekly Community Newsletters</h2></div></div>
+    <article class="aud aud--l" style="grid-row:1"><div class="aud__img"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/24/m9v4j1ck/og.gif" alt="" style="object-position:38% 50%"></div><div><h3>CHRO Excellence</h3><p>The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></div></article>
+    <article class="aud aud--l" style="grid-row:2"><div class="aud__img"><img src="https://media-cdn.hr.com/Newsletter/employee-benefits-and-wellness-newsletter.jpg" alt=""></div><div><h3>Employee Benefits &amp; Wellness Excellence</h3><p>Covering the programs, policies, and trends that help organizations support employee health, financial security, and overall well-being.</p></div></article>
+    <article class="aud aud--l" style="grid-row:3"><div class="aud__img"><img src="https://media-cdn.hr.com/Newsletter/human-experience-newsletter.jpg" alt=""></div><div><h3>Human Experience Excellence</h3><p>Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></div></article>
+    <article class="aud aud--r" style="grid-row:1"><div class="aud__img"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/28/ma12wb8a/og.gif" alt="" style="object-position:72% 50%"></div><div><h3>Leadership &amp; Employee Development Excellence</h3><p>Where learning meets business impact&mdash;covering reskilling, coaching, and workforce readiness for L&amp;D leaders and corporate trainers.</p></div></article>
+    <article class="aud aud--r" style="grid-row:2"><div class="aud__img"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/5/5/mab9z0yr/og.gif" alt="" style="object-position:75% 50%"></div><div><h3>Payroll, HRIS &amp; Workforce Management Excellence</h3><p>More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></div></article>
+    <article class="aud aud--r" style="grid-row:3"><div class="aud__img"><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/3/28/m8stoili/og.jpg" alt=""></div><div><h3>Talent Acquisition Excellence</h3><p>Your front-row seat to hiring evolution&mdash;from employer branding to AI-driven recruiting&mdash;keeping TA leaders competitive.</p></div></article>
+    <article class="aud aud--b" style="grid-row:4"><div class="aud__img"><img src="https://media-cdn.hr.com/Emails/small_business_hr.jpg" alt=""></div><div><h3>HR.com&#39;s HR for Small Business Excellence</h3><p>Practical HR guidance for small businesses to build effective practices, support employees, and make informed people decisions.</p></div></article>
+  </div>
+</div></section>
+<script>
+(function(){var m=document.querySelector(".map"),g=m.querySelector("svg g"),r=m.getBoundingClientRect(),h=m.querySelector(".hub").getBoundingClientRect(),hx=h.left+h.width/2-r.left,hy=h.top+h.height/2-r.top;
+m.querySelectorAll(".aud__img").forEach(function(a){var b=a.getBoundingClientRect(),x=b.left+b.width/2-r.left,y=b.top+b.height/2-r.top,p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M"+hx+" "+hy+" Q "+((hx+x)/2)+" "+y+" "+x+" "+y);g.appendChild(p);});})();
+</script>
+</body></html>

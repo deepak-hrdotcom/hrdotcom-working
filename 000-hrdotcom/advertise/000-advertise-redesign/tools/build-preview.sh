@@ -14,7 +14,7 @@ out="$dir/preview/$name.preview.html"
   echo '<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head><body>'
   echo '<script>function loadPopup(id){alert("CMS lead form popup: "+id)}</script>'
   awk -v page="$src" '/\$desc_long/ { while ((getline line < page) > 0) print line; next } { print }' "$tpl" \
-    | sed -e 's#\$public#https://public-cdn.hr.com#g' -e 's#\$designAttribute:[A-Za-z_]*##g' -e 's#\$storyToolBar##g' -e 's#\$vendorLeadForm##g'
+    | sed -e 's#\$public#https://public-cdn.hr.com#g' -e 's#\$designAttribute:[A-Za-z0-9_]*##g' -e 's#\$storyToolBar##g' -e 's#\$vendorLeadForm##g'
   echo '<script>window.addEventListener("load",function(){var m=location.hash.match(/goal=([a-z]+)/);if(m){var b=document.querySelector("[data-goal="+m[1]+"]");if(b)b.click();}})</script></body></html>'
 } > "$out"
 echo "$out"

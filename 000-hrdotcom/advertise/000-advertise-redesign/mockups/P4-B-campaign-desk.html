@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page 4 Direction B - Campaign Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#16133A;width:1280px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+ul,ol{list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:#EF4A3D}.dots i:nth-child(2){background:#FDB414}.dots i:nth-child(3){background:#94C83D}.dots i:nth-child(4){background:#4AC4D6}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(90deg,#E51069,#EF4A3D);box-shadow:0 12px 26px -12px rgba(229,16,105,.9);text-decoration:none}
+
+/* hero, centered copy, wide video theater that drops into the light band */
+.hero{position:relative;color:#fff;padding:60px 0 0;text-align:center;background:
+ radial-gradient(900px 420px at 50% 100%,rgba(253,180,20,.34) 0,transparent 70%),
+ linear-gradient(180deg,#17153B 0%,#241B3C 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 60%);mask-image:linear-gradient(180deg,#000 0,transparent 60%)}
+.crumb{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;font-weight:600;color:#C9C6E4}
+.crumb a{color:#FFD27A;text-decoration:none}.crumb svg{opacity:.6}
+.h1{position:relative;margin-top:26px;font-size:66px;line-height:70px;font-weight:800;letter-spacing:-1.8px}
+.h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#FFE08A,#FDB414 55%,#FF8A3D);-webkit-background-clip:text;background-clip:text}
+.sub{position:relative;margin:20px auto 0;font-size:19px;line-height:30px;font-weight:500;color:#DCD8F2;max-width:32em}
+.act{position:relative;margin-top:32px;display:flex;justify-content:center;gap:12px}
+.theater{position:relative;margin:56px auto -150px;max-width:1040px}
+.theater__frame{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1280/566;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 60px 100px -50px rgba(0,0,0,.9)}
+.theater__frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(23,21,59,.75) 100%)}
+.play{position:absolute;z-index:1;left:50%;top:46%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:#FDB414;display:grid;place-items:center;color:#17153B;box-shadow:0 0 0 14px rgba(253,180,20,.28),0 16px 30px -10px rgba(0,0,0,.6)}
+.cap{position:absolute;z-index:1;left:28px;right:28px;bottom:24px;display:flex;align-items:center;justify-content:space-between;text-align:left}
+.cap strong{font-size:20px;line-height:26px;font-weight:800}
+.cap span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.after{height:150px;background:#fff}
+
+/* steps: sticky intro left, step cards with vignettes right */
+.steps{padding:64px 0 100px;background:linear-gradient(180deg,#fff 0,#FFF8E8 100%)}
+.sgrid{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:start}
+.side{position:sticky;top:40px}
+.lab{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#A85A00}
+.h2{margin-top:12px;font-size:42px;line-height:48px;font-weight:800;letter-spacing:-.9px}
+.prog{display:flex;align-items:center;gap:14px;margin-top:28px}
+.prog b{font-size:44px;line-height:1;font-weight:800;color:#A85A00;letter-spacing:-1px}
+.prog span{flex:1;height:8px;border-radius:8px;background:#F1E3BF;overflow:hidden}
+.prog span i{display:block;height:100%;width:50%;border-radius:8px;background:linear-gradient(90deg,#FDB414,#FF8A3D)}
+.prog em{font-style:normal;font-size:14px;font-weight:800;color:#7A6E86}
+.side p.t{margin-top:18px;font-size:15px;line-height:24px;color:#4E4A66}
+.list{position:relative;display:grid;gap:18px}
+.list:before{content:"";position:absolute;left:-33px;top:30px;bottom:30px;width:3px;border-radius:3px;background:#F1E3BF}
+.sc{position:relative;display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;padding:16px 26px 16px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #EFE9DA,0 24px 50px -36px rgba(22,19,58,.5)}
+.sc:before{content:attr(data-n);position:absolute;left:-50px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#fff;color:#A85A00;box-shadow:inset 0 0 0 3px #FDB414}
+.sc.on:before{background:#FDB414;color:#17153B;box-shadow:0 0 0 6px rgba(253,180,20,.22)}
+.sc.on{box-shadow:0 0 0 2px #FDB414,0 30px 60px -34px rgba(168,90,0,.55)}
+.sc__n{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#A85A00}
+.sc h3{margin-top:4px;font-size:19px;line-height:24px;font-weight:800;letter-spacing:-.2px}
+.sc p{margin-top:6px;font-size:15px;line-height:23px;color:#4E4A66}
+/* vignettes */
+.vg{height:150px;border-radius:16px;background:#FFF4DA;padding:14px;position:relative;overflow:hidden;font-size:11px;font-weight:800;color:#16133A}
+.vg .k{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#7A5A1A}
+.chat{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.av{flex:0 0 auto;width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff}
+.bub{background:#fff;border-radius:4px 12px 12px 12px;padding:8px 10px;font-size:11px;line-height:15px;font-weight:700}
+.bub+.bub{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips i{font-style:normal;padding:5px 9px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #F1E3BF}
+.chips i.y{background:#17153B;color:#FDB414;box-shadow:none}
+.ck{display:flex;align-items:center;gap:8px;margin-top:8px;background:#fff;border-radius:8px;padding:6px 8px}
+.ck:before{content:"";width:14px;height:14px;border-radius:50%;background:#FDB414 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.5' fill='none' stroke='%2317153B' stroke-width='2'/%3E%3C/svg%3E") center/10px no-repeat}
+.big{position:absolute;right:12px;top:10px;font-size:26px;letter-spacing:-.5px;color:#A85A00}
+.ab{display:flex;align-items:center;gap:8px;margin-top:10px}
+.ab b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:#fff}
+.ab span{flex:1;height:12px;border-radius:12px;background:#fff;overflow:hidden}
+.ab span i{display:block;height:100%;border-radius:12px;background:#E9C77A}
+.ab.win b{background:#17153B;color:#FDB414}.ab.win span i{background:#FDB414}
+.win-tag{position:absolute;right:12px;bottom:12px;padding:4px 8px;border-radius:999px;background:#17153B;color:#FDB414;font-size:10px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:76px;margin-top:10px;padding:0 6px}
+.bars span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:#FDB414}
+.bars em{font-style:normal;font-size:9px;color:#7A5A1A}
+.chip{position:absolute;right:12px;top:10px;padding:3px 8px;border-radius:999px;background:#fff;color:#A85A00;font-size:10px}
+.lead{margin-top:10px;background:#fff;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+.lead .i{width:30px;height:30px;border-radius:50%;background:#FDB414;display:grid;place-items:center;font-size:10px}
+.lead .l{flex:1;display:grid;gap:5px}.lead .l b{display:block;height:6px;border-radius:6px;background:#EEE6D3}
+.crm{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;border-radius:999px;background:#17153B;color:#fff}
+.crm:before{content:"";width:7px;height:7px;border-radius:50%;background:#94C83D}
+</style></head><body>
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumb"><span class="dots"><i></i><i></i><i></i><i></i></span><a href="#">Marketing with HR.com</a><svg width="8" height="12" viewBox="0 0 8 12"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Buyer Activation</nav>
+    <h1 class="h1"><em>Buyer Activation</em> Program</h1>
+    <p class="sub">Reach HR Leaders with a fully managed email solution with the industry's most impactful and effective lead nurturing program.</p>
+    <div class="act"><a class="btn" href="#"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Media Planner</a></div>
+    <div class="theater"><div class="theater__frame"><img src="../images/adv-activation-poster-wide.jpg" alt="">
+      <span class="play"><svg width="26" height="28" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span>
+      <span class="cap"><strong>HR Solution Providers: Buyer Activation Program</strong><span>Watch the video</span></span></div></div>
+  </div>
+</section>
+<div class="after"></div>
+
+<section class="steps">
+  <div class="wrap sgrid">
+    <div class="side">
+      <p class="lab"><span class="dots"><i></i><i></i><i></i><i></i></span>Steps for success</p>
+      <h2 class="h2">The Buyer Activation Program Steps for Success</h2>
+      <div class="prog"><b>03</b><span><i></i></span><em>of 06</em></div>
+      <p class="t">(Progress fills as the visitor scrolls the steps. Offer section sits between the hero and here.)</p>
+    </div>
+    <ol class="list">
+      <li class="sc" data-n="1"><div class="vg"><span class="k">Your account</span>
+        <div class="chat"><span class="av"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_talk.png" alt=""></span><div><div class="bub">Hi, I am your HR.com expert.</div><div class="bub">Let us plan your first send.</div></div></div></div>
+        <div><p class="sc__n">Step 01</p><h3>Meet Your New Marketing Guru and Team Member</h3><p>A dedicated HR.com expert is assigned to your account to ensure your success, every step of the way.</p></div></li>
+      <li class="sc" data-n="2"><div class="vg"><span class="k">Audience</span>
+        <div class="chips"><i class="y">Opted-in</i><i>Decision makers</i><i>Demographics</i><i class="y">HR space</i><i>Global</i></div></div>
+        <div><p class="sc__n">Step 02</p><h3>Choose Your Target Audience</h3><p>Lists of opted-in users in your target audience, targeting specific demographics and decision makers in the HR space.</p></div></li>
+      <li class="sc on" data-n="3"><div class="vg"><span class="k">Pre-send checks</span><b class="big">27</b>
+        <div class="ck">Subject line testing</div><div class="ck">Spam compliance</div><div class="ck">Mobile optimization</div></div>
+        <div><p class="sc__n">Step 03</p><h3>Our 27-Step Process Ensures Emails are Personalized, Impactful, and Get Delivered</h3><p>Provide us with your email HTML, and allow us to cater to your branding needs.</p></div></li>
+      <li class="sc" data-n="4"><div class="vg"><span class="k">Subject line test</span>
+        <div class="ab"><b>A</b><span><i style="width:48%"></i></span></div><div class="ab win"><b>B</b><span><i style="width:78%"></i></span></div><span class="win-tag">Best message</span></div>
+        <div><p class="sc__n">Step 04</p><h3>A/B Testing</h3><p>We can test different versions to specific lists to see which message resonates the best.</p></div></li>
+      <li class="sc" data-n="5"><div class="vg"><span class="k">Campaign report</span><span class="chip">24-72 hrs</span>
+        <div class="bars"><span><i style="height:70%"></i><em>Opens</em></span><span><i style="height:45%"></i><em>Clicks</em></span><span><i style="height:88%;background:#17153B"></i><em>Leads</em></span></div></div>
+        <div><p class="sc__n">Step 05</p><h3>Analytic Campaign Reporting</h3><p>Open Rate, Click-through rates and a list of leads within 24-72 hours after delivery.</p></div></li>
+      <li class="sc" data-n="6"><div class="vg"><span class="k">New lead</span>
+        <div class="lead"><span class="i">JM</span><span class="l"><b style="width:70%"></b><b style="width:90%"></b></span></div><span class="crm">Added to CRM</span></div>
+        <div><p class="sc__n">Step 06</p><h3>Enable Your Sales Team, and Drive Success</h3><p>Full contact information you can add to your CRM as sales qualified leads.</p></div></li>
+    </ol>
+  </div>
+</section>
+</body></html>

@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page 7 Direction B - Newsstand</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16133A;--navy:#17153B;--muted:#4E4A66;--line:#E6E5EE;--mist:#F4F2FA;--c:#367F28;--cb:#94C83D;--tint:#EEF7E1;--grad:linear-gradient(135deg,#D3EDA4 0%,#94C83D 100%);--stripe:repeating-linear-gradient(135deg,#EEF7E1 0 10px,#FFFFFF 10px 20px);--shadow:0 0 0 1px #E6E3F0,0 24px 50px -32px rgba(22,19,58,.42)}
+body{background:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);width:1280px}
+img{display:block;max-width:100%}
+ul{list-style:none}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.dots{display:inline-flex;gap:4px}.dots i{display:block;width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:#EF4A3D}.dots i:nth-child(2){background:#FDB414}.dots i:nth-child(3){background:#94C83D}.dots i:nth-child(4){background:#4AC4D6}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(90deg,#E51069,#EF4A3D);box-shadow:0 12px 26px -12px rgba(229,16,105,.9)}
+.disc{display:grid;place-items:center;border-radius:50%;background:var(--grad);color:var(--navy);flex:0 0 auto;font-weight:800}
+.h2{margin-top:14px;font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.8px}
+.cap{display:block;font-size:12px;line-height:16px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+
+/* hero: navy washed with green, copy left, a fanned stack of drawn issues right */
+.hero{position:relative;overflow:hidden;color:#fff;padding:72px 0 96px;background:radial-gradient(560px 420px at 0% 100%,rgba(84,160,40,.26) 0,rgba(84,160,40,0) 70%),radial-gradient(640px 460px at 82% 40%,rgba(148,200,61,.22) 0,rgba(148,200,61,0) 70%),linear-gradient(160deg,#17153B 0%,#1B2142 60%,#1E2E3E 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(120deg,#000 0,transparent 45%);mask-image:linear-gradient(120deg,#000 0,transparent 45%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.crumb{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;font-weight:600;color:#C9C6E4}
+.crumb a{color:#CBEA94}
+h1{margin-top:24px;font-size:62px;line-height:66px;font-weight:800;letter-spacing:-1.6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#E4F5C4 0%,#94C83D 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:16px;max-width:20em;font-size:24px;line-height:31px;font-weight:700}
+.sub{margin-top:14px;max-width:30em;color:#DCD8F2;font-size:18px;line-height:28px;font-weight:500}
+.hero .btn{margin-top:30px}
+.stack{position:relative;height:500px}
+.stack:before{content:"";position:absolute;left:4%;top:6%;width:80%;height:86%;border:2px dashed rgba(148,200,61,.6);border-radius:28px}
+.sheet{position:absolute;width:330px;border-radius:18px;background:#fff;box-shadow:0 40px 70px -30px rgba(0,0,0,.75);overflow:hidden}
+.sheet__top{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;background:var(--navy)}
+.sheet__top b{display:block;height:8px;width:48%;border-radius:8px;background:rgba(255,255,255,.28)}
+.sheet__body{padding:16px 18px 20px}
+.sheet i{display:block;height:8px;margin-top:10px;border-radius:8px;background:#EEECF4}
+.sheet i:nth-of-type(2n){width:72%}
+.sheet--b1{left:2%;top:12%;transform:rotate(-8deg);opacity:.92}
+.sheet--b1 .sheet__top{background:#2C5E22}
+.sheet--b2{right:0;top:4%;transform:rotate(7deg);opacity:.92}
+.sheet--b2 .sheet__top{background:#367F28}
+.sheet--b1 .blk,.sheet--b2 .blk{height:120px;border-radius:10px;background:var(--grad)}
+.sheet--f{left:19%;top:9%;width:360px;z-index:2}
+.sheet--f .ad{height:54px;border-radius:10px;background:var(--stripe);box-shadow:inset 0 0 0 2px var(--cb)}
+.sheet--f img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:14px;border-radius:10px}
+
+/* General Ebulletin on white: tablet photo on an offset green panel left, copy and the two formats right */
+.eb{padding:104px 0 112px}
+.eb .wrap{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+.ph{position:relative;padding:0 36px 36px 0}
+.ph:before{content:"";position:absolute;left:36px;top:36px;right:0;bottom:0;border-radius:28px;background:var(--tint)}
+.ph:after{content:"";position:absolute;right:-18px;top:-20px;width:46%;height:48px;border:2px dashed rgba(148,200,61,.8);border-radius:14px}
+.ph img{position:relative;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
+.eb__h3{margin-top:22px;font-size:21px;line-height:27px;font-weight:800;color:var(--c)}
+.eb__p{margin-top:10px;color:var(--muted);font-size:16px;line-height:26px}
+.eb .cap{margin-top:30px}
+.fr{margin-top:14px}
+.fr li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.fr li:last-child{border-bottom:1px solid var(--line)}
+.fr .num{font-size:56px;line-height:52px;font-weight:800;letter-spacing:-2px;color:transparent;-webkit-text-stroke:2px var(--cb)}
+.fr strong{display:block;font-size:19px;line-height:24px;font-weight:800}
+.fr p{margin-top:6px;color:var(--muted);font-size:15px;line-height:24px}
+
+/* Community newsletters on mist: the seven issues stand on two shelves, the formats card ends the lower shelf */
+.nl{padding:104px 0 112px;background:var(--mist)}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:end;margin-top:48px;padding:0 18px 26px}
+.shelf:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:8px;background:linear-gradient(#FFFFFF,#E2DFEE);box-shadow:0 14px 24px -12px rgba(22,19,58,.35)}
+.shelf+.shelf{margin-top:44px}
+.cv{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E6E3F0,0 30px 40px -28px rgba(22,19,58,.55);overflow:hidden;transition:transform .3s}
+.cv:hover{transform:translateY(-8px)}
+.cv__top{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:104px;padding:16px 18px 14px;background:var(--navy);color:#fff}
+.cv__top h3{font-size:17px;line-height:22px;font-weight:800;letter-spacing:-.2px}
+.cv img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.cv p{padding:16px 18px 20px;color:var(--muted);font-size:14px;line-height:21px;border-top:4px solid var(--cb)}
+.cv--fmt{background:#fff;padding:22px 20px;justify-content:center}
+.cv--fmt li{display:flex;gap:12px}
+.cv--fmt li+li{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.cv--fmt .disc{width:30px;height:30px;font-size:13px}
+.cv--fmt strong{display:block;font-size:16px;line-height:21px;font-weight:800}
+.cv--fmt p{padding:0;border:0;margin-top:4px}
+.cv--fmt .cap{color:var(--c);margin-bottom:16px}
+</style></head><body>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="crumb"><span class="dots"><i></i><i></i><i></i><i></i></span><a href="#">Marketing with HR.com</a> &rsaquo; HR Excellence Newsletters</span>
+    <h1><em>Newsletters</em> by HR.com</h1>
+    <h2 class="lead">Reach thousands of HR Leaders. Drive Meaningful Engagement.</h2>
+    <p class="sub">Weekly, targeted newsletters connect you with HR decision-makers specifically seeking talent, leadership, and compliance strategies.</p>
+    <a class="btn" href="#"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Media Planner</a>
+  </div>
+  <div class="stack">
+    <div class="sheet sheet--b1"><div class="sheet__top"><span class="dots"><i></i><i></i><i></i><i></i></span><b></b></div><div class="sheet__body"><div class="blk"></div><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="sheet sheet--b2"><div class="sheet__top"><span class="dots"><i></i><i></i><i></i><i></i></span><b></b></div><div class="sheet__body"><div class="blk"></div><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="sheet sheet--f"><div class="sheet__top"><span class="dots"><i></i><i></i><i></i><i></i></span><b></b></div><div class="sheet__body"><div class="ad"></div><img src="../images/adv-newsletters-hero.jpg" alt=""><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</div></section>
+
+<section class="eb"><div class="wrap">
+  <div class="ph"><img src="https://media-cdn.hr.com/media.hr.com/marketing-solutions/ebulletin-newsletter-graphic.webp" alt=""></div>
+  <div>
+    <span class="dots"><i></i><i></i><i></i><i></i></span>
+    <h2 class="h2">HR.com Weekly General Ebulletin</h2>
+    <h3 class="eb__h3">Maximize your footprint</h3>
+    <p class="eb__p">Connect with thousands of HR decision-makers through this comprehensive weekly General Ebulletin and showcase your brand, products, and services to the full spectrum of HR professionals across all disciplines and areas of expertise.</p>
+    <span class="cap">Advertising Formats Available</span>
+    <ul class="fr">
+      <li><span class="num">1</span><div><strong>Premium Ad</strong><p>Position your message at the top of the newsletter, ensuring maximum visibility and engagement from the moment readers open the edition.</p></div></li>
+      <li><span class="num">2</span><div><strong>Featured Article</strong><p>Showcase your expertise and content to build credibility, increase brand visibility, and help HR leaders make smarter workforce decisions.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="nl"><div class="wrap">
+  <span class="dots"><i></i><i></i><i></i><i></i></span>
+  <h2 class="h2">HR.com Weekly Community Newsletters</h2>
+  <div class="shelf">
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>CHRO Excellence</h3></div><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/24/m9v4j1ck/og.gif" alt=""><p>The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></article>
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Employee Benefits &amp; Wellness Excellence</h3></div><img src="https://media-cdn.hr.com/Newsletter/employee-benefits-and-wellness-newsletter.jpg" alt=""><p>Covering the programs, policies, and trends that help organizations support employee health, financial security, and overall well-being.</p></article>
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Human Experience Excellence</h3></div><img src="https://media-cdn.hr.com/Newsletter/human-experience-newsletter.jpg" alt=""><p>Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></article>
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Leadership &amp; Employee Development Excellence</h3></div><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/4/28/ma12wb8a/og.gif" alt=""><p>Where learning meets business impact&mdash;covering reskilling, coaching, and workforce readiness for L&amp;D leaders and corporate trainers.</p></article>
+  </div>
+  <div class="shelf">
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Payroll, HRIS &amp; Workforce Management Excellence</h3></div><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/5/5/mab9z0yr/og.gif" alt=""><p>More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></article>
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>Talent Acquisition Excellence</h3></div><img src="https://public-cdn.mypeople001.com/system/app/media/rs/2025/3/28/m8stoili/og.jpg" alt=""><p>Your front-row seat to hiring evolution&mdash;from employer branding to AI-driven recruiting&mdash;keeping TA leaders competitive.</p></article>
+    <article class="cv"><div class="cv__top"><span class="dots"><i></i><i></i><i></i><i></i></span><h3>HR.com&#39;s HR for Small Business Excellence</h3></div><img src="https://media-cdn.hr.com/Emails/small_business_hr.jpg" alt=""><p>Practical HR guidance for small businesses to build effective practices, support employees, and make informed people decisions.</p></article>
+    <div class="cv cv--fmt"><span class="cap">Advertising Formats Available</span><ul>
+      <li><span class="disc">1</span><div><strong>Premium Ad</strong><p>Position your message at the top of the newsletter, ensuring maximum visibility and engagement from the moment readers open the edition.</p></div></li>
+      <li><span class="disc">2</span><div><strong>Featured Article</strong><p>Showcase your expertise and content to build credibility, increase brand visibility, and help HR leaders make smarter workforce decisions.</p></div></li>
+    </ul></div>
+  </div>
+</div></section>
+</body></html>

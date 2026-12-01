@@ -1,0 +1,496 @@
+<!--
+  HR DIRECTORY - Marketing with HR.com (page 8, directory blue)
+  Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
+  template/000-template-Advertise_2026.html.
+  Channel color: directory. Text tone 2156D9 is safe on white (AA), bright tone 5B8CFF is decor only.
+  New images: upload images/adv-directory-hero.jpg and adv-directory-team.jpg (graded copies of the two old
+  directory photos) to https://media-cdn.hr.com/2026/ first.
+  All copy is taken word for word from the backup. Content notes for sales:
+  1. The two section titles were H3 on the live page, they are H2 here so the page outline reads correctly.
+  2. The old page used two photos with near identical names: HRdirectory-bg.jpg (laptop, hero) and
+     HR-directory-bg.jpg (team at a table, peek section). Both are kept, graded to match the other pages.
+  3. The team photo keeps its old alt text "HR Directories", which does not describe the photo. Sales may want a better one.
+  4. The drawings in the hero, the intro and the steps are decorative. The only words in them are taken from the step text next to them.
+  5. The old script that marked the 9th tab active is not needed, the template does it.
+-->
+<!-- PART B START page body desc_long -->
+<div class="ard-page" data-ard-tab="directory">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap');
+
+  /* Tokens */
+  .ard-page {
+    --ink: #16133A;
+    --navy: #17153B;
+    --navy-2: #201C45;
+    --paper: #FFFFFF;
+    --soft: #F6F6F9;
+    --line: #E6E5EE;
+    --muted: #4E4A66;
+    --on-navy: #C9C6E4;
+    --focus: #2680EB;
+    --c: #2156D9;
+    --cb: #5B8CFF;
+    --tint: #EAF1FF;
+    --mist: #F4F2FA;
+    --grad: linear-gradient(135deg, #CFDDFF 0%, #5B8CFF 100%);
+    --shadow: 0 0 0 1px #E6E3F0, 0 24px 50px -32px rgba(22, 19, 58, .42);
+    --cta: linear-gradient(90deg, #E51069 0%, #EF4A3D 100%);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    display: block; width: 100%; margin: 0; padding: 0;
+    background: var(--paper); color: var(--ink);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+  @supports (overflow: clip) {
+    .ard-page { overflow: clip; }
+  }
+
+  /* Reset scoped to wrapper */
+  .ard-page, .ard-page *, .ard-page *::before, .ard-page *::after { box-sizing: border-box; }
+  .ard-page h1, .ard-page h2, .ard-page h3, .ard-page h4, .ard-page p, .ard-page a, .ard-page li,
+  .ard-page span, .ard-page div, .ard-page button, .ard-page strong, .ard-page small, .ard-page em {
+    font-family: 'Plus Jakarta Sans', 'Roboto', Arial, sans-serif !important;
+  }
+  .ard-page h1, .ard-page h2, .ard-page h3, .ard-page h4, .ard-page p { margin: 0; padding: 0; text-transform: none !important; }
+  .ard-page ul, .ard-page ol { margin: 0; padding: 0; list-style: none; }
+  .ard-page li { margin: 0; padding: 0; }
+  .ard-page li::before { content: none; }
+  .ard-page a { text-decoration: none !important; color: inherit; }
+  .ard-page img { display: block; max-width: 100%; max-height: 100%; height: auto; border: 0; margin: 0; padding: 0; }
+  .ard-page button { margin: 0; border: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; color: inherit; text-align: left; }
+  .ard-page :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Layout, 1280px max container */
+  .ard-page .ard-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .ard-page .ard-wrap { padding: 0 32px; } }
+  @media (min-width: 1280px) { .ard-page .ard-wrap { padding: 0 48px; } }
+
+  /* Type scale, px only. Mobile first, then tablet, desktop, desktop medium, desktop large, desktop xlarge */
+  .ard-page .ard-t-display { font-size: 40px !important; line-height: 44px !important; font-weight: 800 !important; letter-spacing: -0.8px !important; }
+  .ard-page .ard-t-h2      { font-size: 28px !important; line-height: 34px !important; font-weight: 800 !important; letter-spacing: -0.5px !important; }
+  .ard-page .ard-t-h3      { font-size: 18px !important; line-height: 23px !important; font-weight: 800 !important; letter-spacing: -0.2px !important; }
+  .ard-page .ard-t-body-l  { font-size: 18px !important; line-height: 28px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-body    { font-size: 15px !important; line-height: 23px !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-small   { font-size: 14px !important; line-height: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-caption { font-size: 12px !important; line-height: 16px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; text-transform: uppercase !important; }
+  @media (min-width: 768px) {
+    .ard-page .ard-t-display { font-size: 52px !important; line-height: 56px !important; letter-spacing: -1.2px !important; }
+    .ard-page .ard-t-h2      { font-size: 34px !important; line-height: 40px !important; }
+  }
+  @media (min-width: 1024px) {
+    .ard-page .ard-t-display { font-size: 54px !important; line-height: 58px !important; }
+    .ard-page .ard-t-h2      { font-size: 38px !important; line-height: 44px !important; }
+  }
+  @media (min-width: 1280px) {
+    .ard-page .ard-t-display { font-size: 62px !important; line-height: 66px !important; letter-spacing: -1.6px !important; }
+    .ard-page .ard-t-h2      { font-size: 40px !important; line-height: 46px !important; letter-spacing: -0.8px !important; }
+    .ard-page .ard-t-h3      { font-size: 19px !important; line-height: 24px !important; }
+    .ard-page .ard-t-body    { font-size: 15px !important; line-height: 24px !important; }
+  }
+  @media (min-width: 1440px) {
+    .ard-page .ard-t-display { font-size: 66px !important; line-height: 70px !important; }
+    .ard-page .ard-t-body-l  { font-size: 19px !important; line-height: 30px !important; }
+  }
+  @media (min-width: 1920px) {
+    .ard-page .ard-t-display { font-size: 72px !important; line-height: 76px !important; letter-spacing: -2px !important; }
+    .ard-page .ard-t-h2      { font-size: 46px !important; line-height: 52px !important; }
+    .ard-page .ard-t-h3      { font-size: 20px !important; line-height: 26px !important; }
+    .ard-page .ard-t-body-l  { font-size: 20px !important; line-height: 32px !important; }
+  }
+
+  /* Buttons, pill shape per CMS rules */
+  .ard-page .ard-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 26px; border-radius: 999px; text-align: center;
+    font-size: 16px !important; line-height: 20px !important; font-weight: 700 !important; letter-spacing: 0 !important;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s ease, color .2s ease;
+  }
+  .ard-page .ard-btn svg { flex: 0 0 auto; }
+  .ard-page .ard-btn--cta { background: var(--cta); color: #FFFFFF !important; box-shadow: 0 12px 26px -12px rgba(229, 16, 105, .9); }
+  .ard-page .ard-btn--cta:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -14px rgba(229, 16, 105, 1); }
+  .ard-page .ard-btn--ghost { color: #FFFFFF !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+  .ard-page .ard-btn--ghost:hover { background-color: #FFFFFF; color: var(--navy) !important; box-shadow: inset 0 0 0 2px #FFFFFF; transform: translateY(-2px); }
+
+  /* HR.com four dots, shown above each heading as on the original page */
+  .ard-page .ard-dots { display: inline-flex; gap: 4px; flex: 0 0 auto; }
+  .ard-page .ard-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; }
+  .ard-page .ard-dots i:nth-child(1) { background: #EF4A3D; }
+  .ard-page .ard-dots i:nth-child(2) { background: #FDB414; }
+  .ard-page .ard-dots i:nth-child(3) { background: #94C83D; }
+  .ard-page .ard-dots i:nth-child(4) { background: #4AC4D6; }
+  .ard-page .ard-h2 { margin-top: 14px !important; color: var(--ink) !important; text-wrap: balance; }
+
+  /* Shared system, same as pages 4 to 7: bands alternate white and lavender, every number sits on a blue disc with navy ink */
+  .ard-page .ard-band { background: var(--mist); }
+  .ard-page .ard-disc { flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--grad); color: var(--navy) !important; font-weight: 800 !important; }
+
+  /* Drawn listing parts, used in the hero, the intro and the steps. Text free bars, a logo tile and five stars */
+  .ard-page .ard-ln { display: block; height: 7px; border-radius: 7px; background: #E9E7F1; }
+  .ard-page .ard-stars { display: inline-flex; flex: 0 0 auto; gap: 3px; }
+  .ard-page .ard-stars i { display: block; width: 11px; height: 11px; background: #FDB414; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .ard-page .ard-lc { position: relative; padding: 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0, 0 24px 40px -24px rgba(22, 19, 58, .5); }
+  .ard-page .ard-lc__hd { display: flex; align-items: center; gap: 10px; }
+  .ard-page .ard-lc__logo { flex: 0 0 auto; display: block; width: 40px; height: 40px; border-radius: 10px; background: var(--grad); }
+  .ard-page .ard-lc__name { flex: 1 1 auto; display: grid; gap: 6px; }
+  .ard-page .ard-lc__name .ard-ln:first-child { width: 80%; height: 8px; background: #D5D1E3; }
+  .ard-page .ard-lc__name .ard-ln:last-child { width: 55%; }
+  .ard-page .ard-lc > .ard-ln { margin-top: 8px; }
+  .ard-page .ard-lc > .ard-ln:nth-of-type(2) { width: 72%; }
+  .ard-page .ard-lc__ft { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .ard-page .ard-lc__chip { display: block; width: 38px; height: 18px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--cb); }
+  .ard-page .ard-lab {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; white-space: nowrap;
+    box-shadow: 0 0 0 1.5px var(--cb), 0 8px 16px -10px rgba(33, 86, 217, .6); color: var(--c) !important;
+    font-size: 11px !important; line-height: 14px !important; font-weight: 800 !important; letter-spacing: .4px !important;
+  }
+
+  /* Hero, two columns: copy left, the directory on a laptop right with a dashed outline behind it and a small listing card over its corner */
+  .ard-page .ard-hero {
+    position: relative; overflow: hidden; color: #FFFFFF; padding: 40px 0 120px;
+    background:
+      radial-gradient(560px 420px at 0% 100%, rgba(33, 86, 217, .34) 0, rgba(33, 86, 217, 0) 70%),
+      radial-gradient(640px 460px at 82% 40%, rgba(91, 140, 255, .26) 0, rgba(91, 140, 255, 0) 70%),
+      linear-gradient(160deg, var(--navy) 0%, #19204A 60%, #18295A 100%);
+  }
+  .ard-page .ard-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px); background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(120deg, #000 0, transparent 45%); mask-image: linear-gradient(120deg, #000 0, transparent 45%);
+  }
+  /* Hero photo under a navy wash in the channel color, same build as the hub and the webcasts page */
+  .ard-page .ard-hero__bg { position: absolute; inset: 0; }
+  .ard-page .ard-hero__bg img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 40%; }
+  .ard-page .ard-hero__bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(560px 420px at 0% 100%, rgba(33, 86, 217, .34) 0, rgba(33, 86, 217, 0) 70%),
+      radial-gradient(640px 460px at 82% 40%, rgba(91, 140, 255, .26) 0, rgba(91, 140, 255, 0) 70%),
+      linear-gradient(160deg, rgba(23, 21, 59, .9) 0%, rgba(25, 32, 74, .8) 60%, rgba(24, 41, 90, .74) 100%);
+  }
+  .ard-page .ard-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+  .ard-page .ard-crumb { display: inline-flex; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+  .ard-page .ard-crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--on-navy) !important; }
+  .ard-page .ard-crumb li { display: inline-flex; align-items: center; gap: 10px; color: var(--on-navy) !important; }
+  .ard-page .ard-crumb a { color: #B9CEFF !important; }
+  .ard-page .ard-crumb a:hover { color: #FFFFFF !important; text-decoration: underline !important; }
+  .ard-page .ard-crumb svg { opacity: .6; }
+  .ard-page .ard-hero__title { margin-top: 24px !important; color: #FFFFFF !important; }
+  .ard-page .ard-hero__title em {
+    font-style: normal; color: transparent !important; -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(90deg, #DCE6FF 0%, #7FA6FF 70%); -webkit-background-clip: text; background-clip: text;
+  }
+  .ard-page .ard-hero__lead { margin-top: 16px !important; max-width: 21em; color: #FFFFFF !important; font-size: 21px !important; line-height: 28px !important; font-weight: 700 !important; letter-spacing: -0.2px !important; }
+  .ard-page .ard-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  .ard-page .ard-ph { position: relative; margin: 24px 0 0; }
+  .ard-page .ard-ph::before { content: ""; position: absolute; right: -12px; top: -18px; width: 58%; height: 62%; border: 2px dashed rgba(91, 140, 255, .75); border-radius: 24px; pointer-events: none; }
+  .ard-page .ard-ph__img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 24px; background: var(--navy); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .8); }
+  .ard-page .ard-ph__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
+  .ard-page .ard-ph:hover .ard-ph__img img { transform: scale(1.03); }
+  .ard-page .ard-ph .ard-lc { position: absolute; z-index: 2; left: -10px; bottom: -28px; width: 40%; max-width: 214px; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .65); }
+
+  /* Hero entrance, only when JS is running */
+  .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
+  .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(2) { transition-delay: .06s; }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(3) { transition-delay: .12s; }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(4) { transition-delay: .18s; }
+  .ard-page.ard-js.is-ready .ard-ph.ard-rise { transition-delay: .2s; }
+
+  /* Intro, one white card overlapping the hero: the paragraph left, a drawn list with the top row lifted right */
+  .ard-page .ard-intro { display: flow-root; padding: 0 0 72px; }
+  .ard-page .ard-intro__card {
+    position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; margin-top: -72px; padding: 30px 22px;
+    border-radius: 24px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0, 0 30px 60px -30px rgba(22, 19, 58, .45);
+  }
+  .ard-page .ard-intro__text { margin-top: 16px !important; color: var(--ink) !important; }
+  .ard-page .ard-rank { display: grid; gap: 10px; padding: 22px 18px; border-radius: 20px; background: var(--mist); }
+  .ard-page .ard-rank__row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0; opacity: .6; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .ard-page .ard-rank__row .ard-lc__logo { width: 34px; height: 34px; border-radius: 9px; background: #E3E1EC; }
+  .ard-page .ard-rank__row .ard-lc__name .ard-ln:first-child { width: 70%; }
+  .ard-page .ard-rank__row .ard-lc__name .ard-ln:last-child { width: 45%; }
+  .ard-page .ard-rank__row--top { opacity: 1; transform: scale(1.04) translateY(-2px); box-shadow: 0 0 0 2px var(--cb), 0 20px 36px -20px rgba(33, 86, 217, .6); }
+  .ard-page .ard-rank__row--top .ard-lc__logo { background: var(--grad); }
+  .ard-page .ard-intro__card:hover .ard-rank__row--top { transform: scale(1.06) translateY(-4px); }
+
+  /* The process is so easy, on lavender: the listing takes shape across the three steps, a drawing per step above a dashed rail */
+  .ard-page .ard-steps { padding: 64px 0 72px; }
+  .ard-page .ard-rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+  .ard-page .ard-step { display: flex; flex-direction: column; }
+  .ard-page .ard-step__art { position: relative; display: grid; place-items: center; height: 240px; overflow: hidden; border-radius: 24px; background: #FFFFFF; box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .ard-page .ard-step:hover .ard-step__art { transform: translateY(-4px); box-shadow: 0 0 0 1px #E6E3F0, 0 30px 56px -30px rgba(22, 19, 58, .5); }
+  .ard-page .ard-step__node { display: flex; align-items: center; margin: 24px 0 16px; }
+  .ard-page .ard-step__node::after { content: ""; flex: 1 1 auto; height: 2px; margin-left: 12px; background: repeating-linear-gradient(90deg, var(--cb) 0 8px, transparent 8px 14px); }
+  .ard-page .ard-step:last-child .ard-step__node::after { background: none; }
+  .ard-page .ard-step__node .ard-disc { width: 46px; height: 46px; font-size: 18px !important; line-height: 1 !important; box-shadow: 0 0 0 6px var(--mist); transition: transform .3s var(--ease); }
+  .ard-page .ard-step:hover .ard-step__node .ard-disc { transform: scale(1.1); }
+  .ard-page .ard-step__text { max-width: 26em; color: var(--muted) !important; font-size: 16px !important; line-height: 26px !important; }
+  .ard-page .ard-step__text a { color: var(--c) !important; font-weight: 700 !important; text-decoration: underline !important; text-underline-offset: 3px; }
+  .ard-page .ard-step__text a:hover { color: var(--navy) !important; }
+
+  /* Step 1, a request goes out and the listing is still an empty outline */
+  .ard-page .ard-empty { position: relative; display: grid; place-items: center; width: 200px; height: 144px; border: 2px dashed #C4C1D6; border-radius: 16px; }
+  .ard-page .ard-empty::before { content: ""; width: 44px; height: 44px; border: 2px dashed #C4C1D6; border-radius: 12px; }
+  .ard-page .ard-empty .ard-lab { right: -26px; bottom: -12px; }
+  .ard-page .ard-env { position: absolute; left: -38px; top: -24px; width: 92px; height: 62px; border-radius: 10px; background: var(--grad); box-shadow: 0 18px 30px -16px rgba(33, 86, 217, .7); transform: rotate(-8deg); transition: transform .8s var(--ease), opacity .8s var(--ease); }
+  .ard-page .ard-env::before { content: ""; position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(155deg, transparent 49%, rgba(255, 255, 255, .75) 50%, transparent 53%), linear-gradient(205deg, transparent 49%, rgba(255, 255, 255, .75) 50%, transparent 53%); }
+  /* Step 2, approved, the owner fills in the listing */
+  .ard-page .ard-step--2 .ard-lc { width: 224px; padding: 18px; }
+  .ard-page .ard-step--2 .ard-lc__logo { width: 46px; height: 46px; }
+  .ard-page .ard-step--2 .ard-lc > .ard-ln { margin-top: 9px; background: #D6E3FF; transform-origin: left center; transition: transform .6s var(--ease); }
+  .ard-page .ard-step--2 .ard-lc > .ard-ln:nth-of-type(3) { width: 64%; }
+  .ard-page .ard-step--2 .ard-lc .ard-lab { left: 16px; top: -12px; }
+  .ard-page .ard-pen { position: absolute; right: -14px; top: 50px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); }
+  .ard-page .ard-pen::before { content: ""; width: 14px; height: 4px; border-radius: 2px; background: #FFFFFF; transform: rotate(-45deg); }
+  /* Step 3, leads come back from the listing */
+  .ard-page .ard-leads { display: flex; align-items: center; justify-content: center; }
+  .ard-page .ard-step--3 .ard-lc { flex: 0 0 auto; width: 150px; padding: 14px; }
+  .ard-page .ard-step--3 .ard-lc__logo { width: 34px; height: 34px; }
+  .ard-page .ard-chips { position: relative; z-index: 2; display: grid; gap: 8px; margin-left: -22px; }
+  .ard-page .ard-chips span {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; background: var(--tint); white-space: nowrap;
+    box-shadow: 0 0 0 2px #FFFFFF; color: var(--c) !important; font-size: 12px !important; line-height: 14px !important; font-weight: 700 !important;
+    transition: transform .5s var(--ease), opacity .5s var(--ease);
+  }
+  .ard-page .ard-chips span::before { content: ""; flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: var(--grad); }
+  .ard-page .ard-chips span:nth-child(2) { transition-delay: .1s; }
+  .ard-page .ard-chips span:nth-child(3) { transition-delay: .2s; }
+  .ard-page .ard-chips span:nth-child(4) { transition-delay: .3s; }
+  /* Drawings play once when the steps come into view, only when JS is running */
+  .ard-page.ard-js .ard-rail:not(.is-in) .ard-env { opacity: 0; transform: translate(-30px, -20px) rotate(-20deg); }
+  .ard-page.ard-js .ard-rail:not(.is-in) .ard-step--2 .ard-lc > .ard-ln { transform: scaleX(0); }
+  .ard-page.ard-js .ard-rail:not(.is-in) .ard-chips span { opacity: 0; transform: translateX(16px); }
+  .ard-page .ard-step--2 .ard-lc > .ard-ln:nth-of-type(2) { transition-delay: .15s; }
+  .ard-page .ard-step--2 .ard-lc > .ard-ln:nth-of-type(3) { transition-delay: .3s; }
+
+  /* Take a peek inside the HR Directory! On white: heading and link, then the team photo with the hero motif beside the 24 hours note */
+  .ard-page .ard-peek { padding: 64px 0 72px; background: #FFFFFF; }
+  .ard-page .ard-peek__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+  .ard-page .ard-peek__link {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--tint);
+    color: var(--c) !important; font-size: 17px !important; line-height: 22px !important; font-weight: 800 !important;
+    transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
+  }
+  .ard-page .ard-peek__link svg { transition: transform .2s var(--ease); }
+  .ard-page .ard-peek__link:hover { background: var(--c); color: #FFFFFF !important; transform: translateY(-2px); }
+  .ard-page .ard-peek__link:hover svg { transform: translateX(3px); }
+  .ard-page .ard-peek__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 36px; }
+  .ard-page .ard-pic { position: relative; margin: 0 10px 28px 0; }
+  .ard-page .ard-pic::before { content: ""; position: absolute; right: -10px; top: -14px; width: 52%; height: 56%; border: 2px dashed rgba(91, 140, 255, .75); border-radius: 24px; pointer-events: none; }
+  .ard-page .ard-pic__img { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 24px; background: var(--mist); box-shadow: var(--shadow); }
+  .ard-page .ard-pic__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
+  .ard-page .ard-pic:hover .ard-pic__img img { transform: scale(1.03); }
+  .ard-page .ard-pic .ard-lc { position: absolute; z-index: 2; right: -6px; bottom: -28px; width: 40%; max-width: 200px; }
+  .ard-page .ard-peek__title { color: var(--ink) !important; font-size: 24px !important; line-height: 30px !important; letter-spacing: -0.4px !important; }
+  .ard-page .ard-peek__text { margin-top: 12px !important; color: var(--muted) !important; }
+  .ard-page .ard-peek__copy::before { content: ""; display: block; width: 56px; height: 5px; margin-bottom: 22px; border-radius: 5px; background: var(--grad); }
+
+  @media (min-width: 640px) {
+    .ard-page .ard-step { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 28px; align-items: center; }
+    .ard-page .ard-step__art { grid-row: span 2; }
+    .ard-page .ard-step__node { margin: 0 0 14px; align-self: end; }
+    .ard-page .ard-step__text { align-self: start; }
+  }
+  @media (min-width: 768px) {
+    .ard-page .ard-hero { padding: 56px 0 136px; }
+    .ard-page .ard-intro { padding-bottom: 96px; }
+    .ard-page .ard-intro__card { padding: 40px 40px; }
+    .ard-page .ard-steps, .ard-page .ard-peek { padding: 88px 0 96px; }
+    .ard-page .ard-peek__row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; }
+    .ard-page .ard-pic { margin: 0 20px 30px 0; }
+    .ard-page .ard-pic::before { right: -20px; top: -20px; }
+    .ard-page .ard-pic .ard-lc { right: -20px; bottom: -30px; }
+  }
+  @media (min-width: 1024px) {
+    .ard-page .ard-hero { padding: 72px 0 152px; }
+    .ard-page .ard-hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; }
+    .ard-page .ard-hero__lead { font-size: 24px !important; line-height: 32px !important; }
+    .ard-page .ard-ph { margin: 30px 30px 40px 50px; }
+    .ard-page .ard-ph::before { right: -26px; top: -26px; }
+    .ard-page .ard-ph .ard-lc { left: -50px; bottom: -40px; }
+    .ard-page .ard-intro { padding-bottom: 104px; }
+    .ard-page .ard-intro__card { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; margin-top: -88px; padding: 48px 52px; }
+    .ard-page .ard-intro__text { font-size: 20px !important; line-height: 32px !important; }
+    .ard-page .ard-rank { padding: 26px; }
+    .ard-page .ard-steps, .ard-page .ard-peek { padding: 104px 0 112px; }
+    .ard-page .ard-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
+    .ard-page .ard-step { display: flex; align-items: stretch; }
+    .ard-page .ard-step__art { height: 250px; }
+    .ard-page .ard-step__node { margin: 26px 0 18px; align-self: stretch; }
+    .ard-page .ard-step__text { align-self: auto; }
+    .ard-page .ard-peek__row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 80px; margin-top: 60px; }
+    .ard-page .ard-pic { margin: 0 30px 40px 0; }
+    .ard-page .ard-pic::before { right: -30px; top: -26px; }
+    .ard-page .ard-pic .ard-lc { right: -30px; bottom: -40px; }
+    .ard-page .ard-peek__title { font-size: 28px !important; line-height: 34px !important; letter-spacing: -0.6px !important; }
+    .ard-page .ard-peek__text { font-size: 17px !important; line-height: 28px !important; }
+  }
+  @media (min-width: 1280px) {
+    .ard-page .ard-hero { padding: 72px 0 160px; }
+  }
+  @media (max-width: 479px) {
+    .ard-page .ard-crumb { padding: 8px 14px; }
+    .ard-page .ard-crumb .ard-dots { display: none; }
+    .ard-page .ard-ph .ard-lc { width: 46%; left: -6px; bottom: -22px; padding: 12px; }
+    .ard-page .ard-ph .ard-lc__logo { width: 30px; height: 30px; }
+    .ard-page .ard-pic .ard-lc { padding: 12px; }
+  }
+  @media (max-width: 767px) {
+    .ard-page .ard-hero__actions .ard-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ard-page *, .ard-page *::before, .ard-page *::after { transition: none !important; animation: none !important; }
+    .ard-page.ard-js .ard-rise { opacity: 1; transform: none; }
+    .ard-page.ard-js .ard-rail:not(.is-in) .ard-env { opacity: 1; transform: rotate(-8deg); }
+    .ard-page.ard-js .ard-rail:not(.is-in) .ard-step--2 .ard-lc > .ard-ln { transform: none; }
+    .ard-page.ard-js .ard-rail:not(.is-in) .ard-chips span { opacity: 1; transform: none; }
+  }
+</style>
+
+<!-- Hero, copy left and the directory on a laptop right with a small listing card over its corner -->
+<section class="ard-hero" aria-labelledby="ard-hero-title">
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-directory-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-wrap ard-hero__grid">
+    <div class="ard-hero__copy">
+      <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
+        <ol>
+          <li><span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><a href="/en/about_us/advertise">Marketing with HR.com</a></li>
+          <li aria-current="page"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>HR Directory</li>
+        </ol>
+      </nav>
+      <h1 id="ard-hero-title" class="ard-hero__title ard-t-display ard-rise">HR <em>Directory</em></h1>
+      <h2 class="ard-hero__lead ard-rise">The HR Directory you want to be listed in. It&#39;s the first step to connect with our community of HR buyers.</h2>
+      <div class="ard-hero__actions ard-rise">
+        <button class="ard-btn ard-btn--cta" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')" type="button">
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download Media Planner
+        </button>
+        <a class="ard-btn ard-btn--ghost" href="https://www.hr.com/directory" target="_blank" rel="noopener">View your Company Listing</a>
+      </div>
+    </div>
+    <div class="ard-ph ard-rise">
+      <div class="ard-ph__img"><img src="https://media-cdn.hr.com/2026/adv-directory-hero.jpg" alt="" width="1120" height="700" /></div>
+      <div class="ard-lc" aria-hidden="true">
+        <div class="ard-lc__hd"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span></div>
+        <i class="ard-ln"></i><i class="ard-ln"></i>
+        <div class="ard-lc__ft"><span class="ard-stars"><i></i><i></i><i></i><i></i><i></i></span><b class="ard-lc__chip"></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Intro, a white card overlapping the hero -->
+<section class="ard-intro" aria-label="HR Directory listing">
+  <div class="ard-wrap">
+    <div class="ard-intro__card">
+      <div>
+        <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <p class="ard-intro__text ard-t-body-l">Put your company at the top of the list and become one of the foremost suppliers that HR professionals and decision-makers trust! Your HR Directory listing is the first step toward connecting with the largest online HR community and showcasing your products and services.</p>
+      </div>
+      <div class="ard-rank" aria-hidden="true">
+        <div class="ard-rank__row ard-rank__row--top"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span><span class="ard-stars"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="ard-rank__row"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span></div>
+        <div class="ard-rank__row"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The process is so easy, three steps on lavender, a drawing per step shows the listing taking shape -->
+<section class="ard-steps ard-band" aria-labelledby="ard-steps-title">
+  <div class="ard-wrap">
+    <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <h2 id="ard-steps-title" class="ard-h2 ard-t-h2">The process is so easy</h2>
+    <ol class="ard-rail">
+      <li class="ard-step ard-step--1">
+        <div class="ard-step__art" aria-hidden="true"><div class="ard-empty"><span class="ard-env"></span><span class="ard-lab">sales@hr.com</span></div></div>
+        <div class="ard-step__node"><span class="ard-disc" aria-hidden="true">1</span></div>
+        <p class="ard-step__text">Your HR.com Account Partner will submit a request to have your company listed in our HR Directory. Connect with us at <a href="mailto:sales@hr.com?subject=Yes, please add my company to the HR Directory" target="_blank">sales@hr.com</a> to get started.</p>
+      </li>
+      <li class="ard-step ard-step--2">
+        <div class="ard-step__art" aria-hidden="true">
+          <div class="ard-lc">
+            <span class="ard-lab">Company Admin Owner</span>
+            <div class="ard-lc__hd"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span></div>
+            <i class="ard-ln"></i><i class="ard-ln"></i><i class="ard-ln"></i>
+            <div class="ard-lc__ft"><span class="ard-stars"><i></i><i></i><i></i><i></i><i></i></span><b class="ard-lc__chip"></b></div>
+            <span class="ard-pen"></span>
+          </div>
+        </div>
+        <div class="ard-step__node"><span class="ard-disc" aria-hidden="true">2</span></div>
+        <p class="ard-step__text">Once your company has been approved, you will be granted Company Admin Owner access. Use the HR Directory company profile link provided to enter your product details and share the ratings link. Easy!</p>
+      </li>
+      <li class="ard-step ard-step--3">
+        <div class="ard-step__art" aria-hidden="true">
+          <div class="ard-leads">
+            <div class="ard-lc">
+              <div class="ard-lc__hd"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span></div>
+              <i class="ard-ln"></i>
+              <div class="ard-lc__ft"><span class="ard-stars"><i></i><i></i><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="ard-chips"><span>product reviews</span><span>ratings</span><span>business cards</span><span>downloaded media</span></div>
+          </div>
+        </div>
+        <div class="ard-step__node"><span class="ard-disc" aria-hidden="true">3</span></div>
+        <p class="ard-step__text">Interested in gaining access to leads from members who have left product reviews, provided ratings, attached business cards, or downloaded media? Contact us at <a href="mailto:sales@hr.com?subject=Yes, I would like to increase my HR Directory access level" target="_blank">sales@hr.com</a> to increase your level of access.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Take a peek inside the HR Directory! Heading and link, then the team photo beside the 24 hours note -->
+<section class="ard-peek" aria-labelledby="ard-peek-title">
+  <div class="ard-wrap">
+    <div class="ard-peek__head">
+      <div>
+        <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h2 id="ard-peek-title" class="ard-h2 ard-t-h2">Take a peek inside the HR Directory!</h2>
+      </div>
+      <a class="ard-peek__link" href="https://www.hr.com/hrdirectory">hr.com/hrdirectory<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ard-peek__row">
+      <div class="ard-pic">
+        <div class="ard-pic__img"><img src="https://media-cdn.hr.com/2026/adv-directory-team.jpg" alt="HR Directories" width="960" height="720" loading="lazy" /></div>
+        <div class="ard-lc" aria-hidden="true">
+          <div class="ard-lc__hd"><b class="ard-lc__logo"></b><span class="ard-lc__name"><i class="ard-ln"></i><i class="ard-ln"></i></span></div>
+          <i class="ard-ln"></i>
+          <div class="ard-lc__ft"><span class="ard-stars"><i></i><i></i><i></i><i></i><i></i></span><b class="ard-lc__chip"></b></div>
+        </div>
+      </div>
+      <div class="ard-peek__copy">
+        <h3 class="ard-peek__title ard-t-h3">Within 24 hours, your listing is live!</h3>
+        <p class="ard-peek__text ard-t-body">Visit your HR Directory listing page frequently to keep your company information up-to-date, especially as new products and services are added. This way, our community of HR decision-makers has access to the latest information on your offerings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var page = document.querySelector('.ard-page[data-ard-tab="directory"]');
+    if (!page) return;
+
+    /* Hero entrance */
+    page.classList.add('ard-js');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
+
+    /* Steps, the drawings play once when the rail comes into view */
+    var rail = page.querySelector('.ard-rail');
+    if (rail) {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            if (entries[e].isIntersecting) { rail.classList.add('is-in'); io.disconnect(); }
+          }
+        }, { threshold: 0.25 });
+        io.observe(rail);
+      } else {
+        rail.classList.add('is-in');
+      }
+    }
+  })();
+</script>
+</div>
+<!-- PART B END -->
+$designAttribute:helpdesk $designAttribute:Tracking_Code_AdRoll $designAttribute:quick_login_m1

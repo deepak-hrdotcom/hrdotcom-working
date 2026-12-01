@@ -1,0 +1,781 @@
+<!--
+  BUYER ACTIVATION - Marketing with HR.com (page 4, activation amber)
+  Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
+  template/000-template-Advertise_2026.html.
+  Channel color: activation. Text tone A85A00 is safe on white (AA), bright tone FDB414 is decor only.
+  New image: upload images/adv-activation-poster.jpg to https://media-cdn.hr.com/2026/ first (graded frame from the video).
+  All copy is taken word for word from the backup. Content notes for sales:
+  1. The six Steps for Success are shown in the order a campaign runs (guru, audience, 27 step process, A/B test, reporting, sales).
+     The old page listed them as guru, reporting, A/B test, audience, 27 step process, sales.
+  2. Typo kept as in the original, step 6 reads "which can be add to your CRM". Suggest "added".
+  3. Jenny Watkins (Terryberry) testimonial talks about webcasts, not email campaigns, and its photo file is Monica.jpg.
+     The same quote is flagged on page 2. Please confirm.
+  4. The old three slide carousel is now one stacked section so no content is hidden behind arrows.
+     All three slider photos are kept: ba_slider_img_02 sits in the hero collage, 01 and 03 in the offer section.
+-->
+<!-- PART B START page body desc_long -->
+<div class="ard-page" data-ard-tab="buyer-activation">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap');
+
+  /* Tokens */
+  .ard-page {
+    --ink: #16133A;
+    --navy: #17153B;
+    --navy-2: #201C45;
+    --paper: #FFFFFF;
+    --soft: #F6F6F9;
+    --line: #E6E5EE;
+    --muted: #4E4A66;
+    --on-navy: #C9C6E4;
+    --focus: #2680EB;
+    --c: #A85A00;
+    --cb: #FDB414;
+    --tint: #FFF4DA;
+    --mist: #F4F2FA;
+    --grad: linear-gradient(135deg, #FDB414 0%, #FF9A3D 100%);
+    --shadow: 0 0 0 1px #E6E3F0, 0 24px 50px -32px rgba(22, 19, 58, .42);
+    --cta: linear-gradient(90deg, #E51069 0%, #EF4A3D 100%);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    display: block; width: 100%; margin: 0; padding: 0;
+    background: var(--paper); color: var(--ink);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+  @supports (overflow: clip) {
+    .ard-page { overflow: clip; }
+  }
+
+  /* Reset scoped to wrapper */
+  .ard-page, .ard-page *, .ard-page *::before, .ard-page *::after { box-sizing: border-box; }
+  .ard-page h1, .ard-page h2, .ard-page h3, .ard-page h4, .ard-page p, .ard-page a, .ard-page li,
+  .ard-page span, .ard-page div, .ard-page button, .ard-page strong, .ard-page small, .ard-page em, .ard-page blockquote {
+    font-family: 'Plus Jakarta Sans', 'Roboto', Arial, sans-serif !important;
+  }
+  .ard-page h1, .ard-page h2, .ard-page h3, .ard-page h4, .ard-page p, .ard-page blockquote { margin: 0; padding: 0; text-transform: none !important; }
+  .ard-page ul, .ard-page ol { margin: 0; padding: 0; list-style: none; }
+  .ard-page li { margin: 0; padding: 0; }
+  .ard-page li::before { content: none; }
+  .ard-page a { text-decoration: none !important; color: inherit; }
+  .ard-page img { display: block; max-width: 100%; max-height: 100%; height: auto; border: 0; margin: 0; padding: 0; }
+  .ard-page button { margin: 0; border: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; color: inherit; text-align: left; }
+  .ard-page :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Layout, 1280px max container */
+  .ard-page .ard-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .ard-page .ard-wrap { padding: 0 32px; } }
+  @media (min-width: 1280px) { .ard-page .ard-wrap { padding: 0 48px; } }
+
+  /* Type scale, px only. Mobile first, then tablet, desktop, desktop medium, desktop large, desktop xlarge */
+  .ard-page .ard-t-display { font-size: 40px !important; line-height: 44px !important; font-weight: 800 !important; letter-spacing: -0.8px !important; }
+  .ard-page .ard-t-h2      { font-size: 28px !important; line-height: 34px !important; font-weight: 800 !important; letter-spacing: -0.5px !important; }
+  .ard-page .ard-t-h3      { font-size: 18px !important; line-height: 23px !important; font-weight: 800 !important; letter-spacing: -0.2px !important; }
+  .ard-page .ard-t-body-l  { font-size: 18px !important; line-height: 28px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-body    { font-size: 15px !important; line-height: 23px !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-small   { font-size: 14px !important; line-height: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+  .ard-page .ard-t-caption { font-size: 12px !important; line-height: 16px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; text-transform: uppercase !important; }
+  @media (min-width: 768px) {
+    .ard-page .ard-t-display { font-size: 52px !important; line-height: 56px !important; letter-spacing: -1.2px !important; }
+    .ard-page .ard-t-h2      { font-size: 34px !important; line-height: 40px !important; }
+  }
+  @media (min-width: 1024px) {
+    .ard-page .ard-t-display { font-size: 54px !important; line-height: 58px !important; }
+    .ard-page .ard-t-h2      { font-size: 38px !important; line-height: 44px !important; }
+  }
+  @media (min-width: 1280px) {
+    .ard-page .ard-t-display { font-size: 62px !important; line-height: 66px !important; letter-spacing: -1.6px !important; }
+    .ard-page .ard-t-h2      { font-size: 40px !important; line-height: 46px !important; letter-spacing: -0.8px !important; }
+    .ard-page .ard-t-h3      { font-size: 19px !important; line-height: 24px !important; }
+    .ard-page .ard-t-body    { font-size: 15px !important; line-height: 24px !important; }
+  }
+  @media (min-width: 1440px) {
+    .ard-page .ard-t-display { font-size: 66px !important; line-height: 70px !important; }
+    .ard-page .ard-t-body-l  { font-size: 19px !important; line-height: 30px !important; }
+  }
+  @media (min-width: 1920px) {
+    .ard-page .ard-t-display { font-size: 72px !important; line-height: 76px !important; letter-spacing: -2px !important; }
+    .ard-page .ard-t-h2      { font-size: 46px !important; line-height: 52px !important; }
+    .ard-page .ard-t-h3      { font-size: 20px !important; line-height: 26px !important; }
+    .ard-page .ard-t-body-l  { font-size: 20px !important; line-height: 32px !important; }
+  }
+
+  /* Buttons, pill shape per CMS rules */
+  .ard-page .ard-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 26px; border-radius: 999px; text-align: center;
+    font-size: 16px !important; line-height: 20px !important; font-weight: 700 !important; letter-spacing: 0 !important;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .ard-page .ard-btn svg { flex: 0 0 auto; }
+  .ard-page .ard-btn--cta { background: var(--cta); color: #FFFFFF !important; box-shadow: 0 12px 26px -12px rgba(229, 16, 105, .9); }
+  .ard-page .ard-btn--cta:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -14px rgba(229, 16, 105, 1); }
+
+  /* HR.com four dots, shown above each heading as on the original page */
+  .ard-page .ard-dots { display: inline-flex; gap: 4px; flex: 0 0 auto; }
+  .ard-page .ard-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; }
+  .ard-page .ard-dots i:nth-child(1) { background: #EF4A3D; }
+  .ard-page .ard-dots i:nth-child(2) { background: #FDB414; }
+  .ard-page .ard-dots i:nth-child(3) { background: #94C83D; }
+  .ard-page .ard-dots i:nth-child(4) { background: #4AC4D6; }
+  .ard-page .ard-h2 { margin-top: 14px !important; color: var(--ink) !important; text-wrap: balance; }
+
+  /* Hero, two columns: copy left, video and photo collage right, navy with warm amber light (same build as page 2) */
+  .ard-page .ard-hero {
+    position: relative; overflow: hidden; color: #FFFFFF; padding: 40px 0 64px;
+    background:
+      radial-gradient(560px 420px at 0% 100%, rgba(255, 138, 61, .30) 0, rgba(255, 138, 61, 0) 70%),
+      radial-gradient(640px 460px at 82% 40%, rgba(253, 180, 20, .26) 0, rgba(253, 180, 20, 0) 70%),
+      linear-gradient(160deg, var(--navy) 0%, #251C47 60%, #2E1F45 100%);
+  }
+  .ard-page .ard-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px); background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(120deg, #000 0, transparent 45%); mask-image: linear-gradient(120deg, #000 0, transparent 45%);
+  }
+  /* Hero photo under a navy wash in the channel color, same build as the hub and the webcasts page */
+  .ard-page .ard-hero__bg { position: absolute; inset: 0; }
+  .ard-page .ard-hero__bg img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 40%; }
+  .ard-page .ard-hero__bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(560px 420px at 0% 100%, rgba(255, 138, 61, .30) 0, rgba(255, 138, 61, 0) 70%),
+      radial-gradient(640px 460px at 82% 40%, rgba(253, 180, 20, .26) 0, rgba(253, 180, 20, 0) 70%),
+      linear-gradient(160deg, rgba(23, 21, 59, .9) 0%, rgba(37, 28, 71, .8) 60%, rgba(46, 31, 69, .74) 100%);
+  }
+  .ard-page .ard-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+  .ard-page .ard-crumb { display: inline-flex; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+  .ard-page .ard-crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--on-navy) !important; }
+  .ard-page .ard-crumb li { display: inline-flex; align-items: center; gap: 10px; color: var(--on-navy) !important; }
+  .ard-page .ard-crumb a { color: #FFD27A !important; }
+  .ard-page .ard-crumb a:hover { color: #FFFFFF !important; text-decoration: underline !important; }
+  .ard-page .ard-crumb svg { opacity: .6; }
+  .ard-page .ard-hero__title { margin-top: 24px !important; color: #FFFFFF !important; }
+  .ard-page .ard-hero__title em {
+    font-style: normal; color: transparent !important; -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(90deg, #FFE08A 0%, #FDB414 55%, #FF8A3D 100%); -webkit-background-clip: text; background-clip: text;
+  }
+  .ard-page .ard-hero__sub { margin-top: 18px !important; max-width: 30em; color: #DCD8F2 !important; }
+  .ard-page .ard-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  /* Video and photo collage. The slider photo overlaps the video corner, a dashed ring sits behind */
+  .ard-page .ard-vid { position: relative; }
+  .ard-page .ard-vid::before {
+    content: ""; position: absolute; right: -36px; bottom: -40px; width: 200px; height: 200px; border-radius: 50%;
+    border: 2px dashed rgba(253, 180, 20, .7); pointer-events: none;
+  }
+  .ard-page .ard-vid__frame {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 24px; background: var(--navy);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .8);
+    transition: aspect-ratio .5s var(--ease);
+  }
+  .ard-page .ard-vid__frame > img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
+  .ard-page .ard-vid__frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(23, 21, 59, 0) 62%, rgba(23, 21, 59, .55) 100%);
+  }
+  .ard-page .ard-vid__sub {
+    position: absolute; z-index: 4; left: -44px; bottom: -44px; display: none; width: 30%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px;
+    background: var(--navy); box-shadow: 0 0 0 6px var(--navy), 0 30px 60px -24px rgba(0, 0, 0, .8); transition: opacity .3s ease;
+  }
+  .ard-page .ard-vid__sub img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 62% 40%; }
+  .ard-page .ard-vid.is-playing .ard-vid__sub { opacity: 0; pointer-events: none; }
+  .ard-page .ard-vid__frame iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vid.is-playing .ard-vid__frame { aspect-ratio: 16 / 9; }
+  .ard-page .ard-vid.is-playing .ard-vid__frame::after { opacity: 0; }
+  .ard-page .ard-yt { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; padding: 0; }
+  .ard-page .ard-vid__cap { position: absolute; right: 18px; bottom: 18px; display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; }
+  .ard-page .ard-vid__play {
+    position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+    background: var(--grad); color: var(--navy); box-shadow: 0 14px 28px -10px rgba(0, 0, 0, .6); transition: transform .3s var(--ease);
+  }
+  .ard-page .ard-vid__play::before {
+    content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgba(253, 180, 20, .55);
+    animation: ard-ring 2.4s var(--ease) infinite;
+  }
+  .ard-page .ard-vid__label { padding: 7px 14px; border-radius: 999px; background: rgba(23, 21, 59, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF !important; font-size: 14px !important; line-height: 18px !important; font-weight: 700 !important; }
+  .ard-page .ard-yt:hover .ard-vid__play { transform: scale(1.08); }
+  .ard-page .ard-vid:hover .ard-vid__frame > img { transform: scale(1.03); }
+  @keyframes ard-ring { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+
+  /* Hero entrance, only when JS is running */
+  .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
+  .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(2) { transition-delay: .06s; }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(3) { transition-delay: .12s; }
+  .ard-page.ard-js.is-ready .ard-rise:nth-child(4) { transition-delay: .18s; }
+  .ard-page.ard-js.is-ready .ard-vid.ard-rise { transition-delay: .2s; }
+
+  /* Read more, long text is clamped only when JS is running so nothing is lost without it */
+  .ard-page.ard-js .ard-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 4); overflow: hidden; }
+  .ard-page.ard-js .ard-clamp.is-open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .ard-page .ard-more { display: none; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 0; color: var(--c) !important; font-size: 14px !important; line-height: 18px !important; font-weight: 800 !important; }
+  .ard-page.ard-js .ard-more { display: inline-flex; }
+  .ard-page.ard-js .ard-more[hidden] { display: none; }
+  .ard-page .ard-more svg { transition: transform .3s var(--ease); }
+  .ard-page .ard-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .ard-page .ard-more:hover { text-decoration: underline !important; }
+
+  /* Shared system for every section below the hero, so the page reads as one piece:
+     bands alternate lavender and white, every card is white with radius 24, the same shadow and a 5px amber bar on top,
+     photos are rounded rectangles with a smaller one overlapping the corner and a dashed amber ring, every check or number is an amber disc with navy ink */
+  .ard-page .ard-band { background: var(--mist); }
+  .ard-page .ard-card { position: relative; overflow: hidden; border-radius: 24px; background: #FFFFFF; box-shadow: var(--shadow); }
+  .ard-page .ard-card--bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--grad); }
+  .ard-page .ard-disc { flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--grad); color: var(--navy); }
+
+  /* Offer, intro beside a photo pair, then the two lists from the old slides as two cards */
+  .ard-page .ard-offer { padding: 64px 0 72px; }
+  .ard-page .ard-offer__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+  .ard-page .ard-offer__lead { margin-top: 20px !important; color: var(--ink) !important; }
+  .ard-page .ard-offer__lead strong { color: var(--c) !important; font-weight: 800 !important; }
+  .ard-page .ard-offer__text { margin-top: 14px !important; color: var(--muted) !important; }
+
+  .ard-page .ard-pair { position: relative; width: 100%; max-width: 440px; margin: 0 auto; padding: 0 0 44px 44px; }
+  .ard-page .ard-pair::before {
+    content: ""; position: absolute; right: -36px; top: -36px; width: 200px; height: 200px; border-radius: 50%;
+    border: 2px dashed rgba(253, 180, 20, .7); pointer-events: none;
+  }
+  .ard-page .ard-pair__main { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 24px; background: #FFFFFF; box-shadow: var(--shadow); }
+  .ard-page .ard-pair__main img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  .ard-page .ard-pair__sub {
+    position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: #FFFFFF;
+    box-shadow: 0 0 0 6px var(--mist), 0 30px 50px -24px rgba(22, 19, 58, .6);
+  }
+  .ard-page .ard-pair__sub img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 40% 20%; }
+
+  .ard-page .ard-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 56px; }
+  .ard-page .ard-list { padding: 32px 22px 22px; }
+  .ard-page .ard-list__title { color: var(--ink) !important; }
+  .ard-page .ard-list ul { margin-top: 16px; }
+  .ard-page .ard-list li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; color: var(--muted) !important; transition: transform .25s var(--ease), color .25s ease; }
+  .ard-page .ard-list li + li { border-top: 1px solid var(--line); }
+  .ard-page .ard-list li:hover { transform: translateX(4px); color: var(--ink) !important; }
+  .ard-page .ard-list .ard-disc { width: 22px; height: 22px; margin-top: 1px; }
+
+  /* Steps for success on white between the two lavender bands. Sticky intro with a progress meter, step cards on the shared card style */
+  .ard-page .ard-steps { padding: 64px 0 72px; background: #FFFFFF; }
+  .ard-page .ard-steps__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+  .ard-page .ard-meter { display: none; }
+  .ard-page .ard-steps__flow { position: relative; padding-left: 46px; }
+  .ard-page .ard-steps__list { display: grid; gap: 16px; }
+  .ard-page .ard-steps__rail, .ard-page .ard-steps__fill { position: absolute; left: 13px; top: 26px; width: 2px; border-radius: 2px; }
+  .ard-page .ard-steps__rail { bottom: 26px; background: #E6E3F0; }
+  .ard-page .ard-steps__fill { height: 0; background: var(--grad); transition: height .6s var(--ease); }
+  .ard-page .ard-step {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 14px 14px 20px; border-radius: 24px; background: #FFFFFF;
+    box-shadow: var(--shadow); transition: box-shadow .4s var(--ease), transform .4s var(--ease);
+  }
+  .ard-page .ard-step__node {
+    position: absolute; left: -47px; top: 18px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: #FFFFFF; color: var(--muted) !important; box-shadow: inset 0 0 0 2px #DAD6E8; font-size: 12px !important; line-height: 1 !important; font-weight: 800 !important;
+    transition: background-color .3s ease, box-shadow .3s ease, color .3s ease;
+  }
+  .ard-page .ard-step.is-done .ard-step__node, .ard-page .ard-step.is-on .ard-step__node { background: var(--grad); color: var(--navy) !important; box-shadow: none; }
+  .ard-page .ard-step.is-on .ard-step__node { box-shadow: 0 0 0 6px rgba(253, 180, 20, .22); }
+  .ard-page .ard-step.is-on { box-shadow: 0 0 0 2px var(--cb), 0 30px 60px -34px rgba(168, 90, 0, .45); transform: translateX(4px); }
+  .ard-page .ard-step__body { padding: 0 6px; }
+  .ard-page .ard-step__title { color: var(--ink) !important; }
+  .ard-page .ard-step__text { margin-top: 8px !important; color: var(--muted) !important; }
+
+  /* Drawings, decorative and hidden from screen readers. Every word in them comes from the step text */
+  .ard-page .ard-vg { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 132px; padding: 16px; overflow: hidden; border-radius: 16px; background: var(--mist); }
+  .ard-page .ard-vg span, .ard-page .ard-vg b, .ard-page .ard-vg i { font-style: normal; }
+  .ard-page .ard-vg__who { display: flex; align-items: center; gap: 10px; }
+  .ard-page .ard-vg__who img { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #FFFFFF; }
+  .ard-page .ard-vg__name { display: block; color: var(--ink) !important; font-size: 13px !important; line-height: 16px !important; font-weight: 800 !important; }
+  .ard-page .ard-vg__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ard-page .ard-vg__who + .ard-vg__chips { margin-top: 12px; }
+  .ard-page .ard-vg__chip { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line); font-size: 11px !important; line-height: 14px !important; font-weight: 700 !important; transition: transform .4s var(--ease), opacity .4s ease; }
+  .ard-page .ard-vg__chip--on { background: var(--navy); color: #FFFFFF !important; box-shadow: none; }
+  .ard-page .ard-vg__big { position: absolute; right: 14px; top: 8px; color: var(--navy) !important; font-size: 30px !important; line-height: 34px !important; font-weight: 800 !important; letter-spacing: -0.8px !important; }
+  .ard-page .ard-vg__ck { display: flex; align-items: center; gap: 8px; max-width: 78%; padding: 6px 8px; border-radius: 8px; background: #FFFFFF; color: var(--ink) !important; font-size: 11px !important; line-height: 14px !important; font-weight: 700 !important; transition: transform .4s var(--ease), opacity .4s ease; }
+  .ard-page .ard-vg__ck + .ard-vg__ck { margin-top: 6px; }
+  .ard-page .ard-vg__ck b { flex: 0 0 auto; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--grad); color: var(--navy); }
+  .ard-page .ard-vg__ab { display: flex; align-items: center; gap: 8px; }
+  .ard-page .ard-vg__ab + .ard-vg__ab { margin-top: 10px; }
+  .ard-page .ard-vg__ab b { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #FFFFFF; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line); font-size: 11px !important; line-height: 1 !important; font-weight: 800 !important; }
+  .ard-page .ard-vg__track { display: block; flex: 1 1 auto; height: 12px; overflow: hidden; border-radius: 12px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }
+  .ard-page .ard-vg__track i { display: block; height: 100%; width: var(--w); border-radius: 12px; background: #C9C7D8; transition: width 1s var(--ease); }
+  .ard-page .ard-vg__ab--win b { background: var(--navy); color: #FFFFFF !important; box-shadow: none; }
+  .ard-page .ard-vg__ab--win .ard-vg__track i { background: var(--grad); }
+  .ard-page .ard-vg__corner { position: absolute; right: 12px; top: 10px; color: var(--muted) !important; font-size: 11px !important; line-height: 14px !important; font-weight: 700 !important; }
+  .ard-page .ard-vg__bars { display: flex; align-items: flex-end; gap: 10px; height: 92px; padding-top: 14px; }
+  .ard-page .ard-vg__bar { display: flex; flex: 1 1 0; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: 100%; }
+  .ard-page .ard-vg__bar i { display: block; width: 100%; height: var(--h); border-radius: 5px 5px 2px 2px; background: var(--navy); transform-origin: bottom; transition: transform .9s var(--ease); }
+  .ard-page .ard-vg__bar:nth-child(2) i { background: #5A5680; }
+  .ard-page .ard-vg__bar:last-child i { background: var(--grad); }
+  .ard-page .ard-vg__bar span { color: var(--muted) !important; font-size: 10px !important; line-height: 12px !important; font-weight: 700 !important; white-space: nowrap; }
+  .ard-page .ard-vg__lead { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #FFFFFF; }
+  .ard-page .ard-vg__av { flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #FFFFFF; }
+  .ard-page .ard-vg__lines { display: grid; flex: 1 1 auto; gap: 5px; }
+  .ard-page .ard-vg__lines i { display: block; height: 6px; border-radius: 6px; background: #E4E3EC; }
+  .ard-page .ard-vg__tagline { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line); font-size: 11px !important; line-height: 14px !important; font-weight: 700 !important; transition: transform .4s var(--ease), opacity .4s ease; }
+  .ard-page .ard-vg__tagline::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #94C83D; }
+  /* Drawing motion, plays once when a step first becomes active */
+  .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__track i { width: 0; }
+  .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__bar i { transform: scaleY(0); }
+  .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__ck,
+  .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__chip,
+  .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__tagline { opacity: 0; transform: translateY(6px); }
+  .ard-page .ard-vg__ck:nth-of-type(2), .ard-page .ard-vg__chip:nth-child(2), .ard-page .ard-vg__bar:nth-child(2) i { transition-delay: .12s; }
+  .ard-page .ard-vg__ck:nth-of-type(3), .ard-page .ard-vg__chip:nth-child(3), .ard-page .ard-vg__bar:nth-child(3) i { transition-delay: .24s; }
+  .ard-page .ard-vg__chip:nth-child(4), .ard-page .ard-vg__tagline { transition-delay: .36s; }
+
+  /* Testimonials, shared component (same as pages 2 and 3). Each card takes one HR.com dot color */
+  .ard-page .ard-say { padding: 64px 0 72px; }
+  .ard-page .ard-say__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+  .ard-page .ard-say__title { margin-top: 14px !important; color: var(--ink) !important; }
+  .ard-page .ard-say__nav { display: flex; gap: 10px; }
+  .ard-page .ard-say__nav[hidden] { display: none; }
+  .ard-page .ard-say__btn {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; color: var(--ink);
+    box-shadow: 0 0 0 1px var(--line), 0 10px 20px -14px rgba(22, 19, 58, .5); transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
+  }
+  .ard-page .ard-say__btn:hover { background: var(--ink); color: #FFFFFF; transform: translateY(-2px); }
+  .ard-page .ard-say__btn[disabled] { opacity: .4; cursor: default; transform: none; background: #FFFFFF; color: var(--ink); }
+  .ard-page .ard-say__track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 18px; margin: 28px -20px 0; padding: 6px 20px 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .ard-page .ard-say__track::-webkit-scrollbar { display: none; }
+  .ard-page .ard-quote {
+    position: relative; display: flex; flex-direction: column; scroll-snap-align: start; padding: 28px 26px 26px; border-radius: 24px; background: #FFFFFF;
+    box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px rgba(22, 19, 58, .45); border-top: 5px solid var(--qb);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .ard-page .ard-quote:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px var(--line), 0 28px 50px -26px rgba(22, 19, 58, .5); }
+  .ard-page .ard-quote__mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--qt); color: var(--qc); }
+  .ard-page .ard-quote__body { flex: 1 1 auto; margin-top: 18px; }
+  .ard-page .ard-quote__text { color: var(--ink) !important; --lines: 6; }
+  .ard-page .ard-quote .ard-more { color: var(--qc) !important; }
+  .ard-page .ard-quote__who { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .ard-page .ard-quote__img { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--qb); }
+  .ard-page .ard-quote__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  .ard-page .ard-quote__img--logo img { object-fit: contain; padding: 6px; }
+  .ard-page .ard-quote__name { display: block; color: var(--ink) !important; font-size: 16px !important; line-height: 21px !important; font-weight: 800 !important; }
+  .ard-page .ard-quote__role { display: block; margin-top: 2px; color: var(--qc) !important; font-size: 13px !important; line-height: 18px !important; font-weight: 600 !important; }
+
+  @media (min-width: 640px) {
+    .ard-page .ard-say__track { grid-auto-columns: 62%; }
+    .ard-page .ard-step { grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 24px; padding: 14px 24px 14px 14px; }
+    .ard-page .ard-step__body { padding: 8px 0; }
+    .ard-page .ard-vg { align-self: stretch; min-height: 150px; }
+    .ard-page .ard-step__node { top: 50%; margin-top: -15px; }
+  }
+  @media (min-width: 768px) {
+    .ard-page .ard-hero { padding: 56px 0 72px; }
+    .ard-page .ard-vid__cap { right: 22px; bottom: 22px; }
+    .ard-page .ard-vid__play { width: 64px; height: 64px; }
+    .ard-page .ard-offer { padding: 88px 0 96px; }
+    .ard-page .ard-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .ard-page .ard-list { padding: 36px 30px 26px; }
+    .ard-page .ard-say__track { margin: 28px -32px 0; padding: 6px 32px 24px; scroll-padding: 0 32px; grid-auto-columns: 46%; }
+    .ard-page .ard-steps { padding: 88px 0 96px; }
+    .ard-page .ard-say { padding: 88px 0 96px; }
+  }
+  @media (min-width: 1024px) {
+    .ard-page .ard-hero { padding: 64px 0 88px; }
+    .ard-page .ard-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; }
+    .ard-page .ard-vid { margin: 0 0 40px 40px; }
+    .ard-page .ard-vid__sub { display: block; }
+    .ard-page .ard-offer { padding: 104px 0 112px; }
+    .ard-page .ard-offer__top { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; }
+    .ard-page .ard-pair { max-width: 420px; margin: 0 0 0 auto; }
+    .ard-page .ard-lists { margin-top: 88px; gap: 28px; }
+    .ard-page .ard-list { padding: 40px 40px 30px; }
+    .ard-page .ard-steps { padding: 104px 0 112px; }
+    .ard-page .ard-steps__grid { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; }
+    .ard-page .ard-steps__side { position: -webkit-sticky; position: sticky; top: 40px; }
+    .ard-page .ard-meter { display: block; margin-top: 36px; }
+    .ard-page .ard-meter__num { display: flex; align-items: baseline; gap: 8px; }
+    .ard-page .ard-meter__now { color: var(--c) !important; font-size: 56px !important; line-height: 56px !important; font-weight: 800 !important; letter-spacing: -1.6px !important; }
+    .ard-page .ard-meter__of { color: var(--muted) !important; font-size: 15px !important; line-height: 20px !important; font-weight: 700 !important; }
+    .ard-page .ard-meter__pips { display: flex; gap: 6px; margin-top: 16px; }
+    .ard-page .ard-meter__pips i { display: block; flex: 1 1 0; height: 6px; border-radius: 6px; background: #E6E3F0; transition: background-color .3s ease; }
+    .ard-page .ard-meter__pips i.is-on { background: var(--grad); }
+    .ard-page .ard-steps__flow { padding-left: 64px; }
+    .ard-page .ard-steps__list { gap: 18px; }
+    .ard-page .ard-steps__rail, .ard-page .ard-steps__fill { left: 17px; top: 40px; }
+    .ard-page .ard-steps__rail { bottom: 40px; }
+    .ard-page .ard-step { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 16px 28px 16px 16px; }
+    .ard-page .ard-step__node { left: -64px; width: 36px; height: 36px; margin-top: -18px; font-size: 13px !important; }
+    .ard-page .ard-vg { min-height: 156px; }
+    .ard-page .ard-say__track { grid-auto-columns: calc((100% - 44px) / 3); gap: 22px; margin-top: 32px; }
+    .ard-page .ard-say { padding: 104px 0 112px; }
+  }
+  @media (min-width: 1280px) {
+    .ard-page .ard-hero { padding: 72px 0 96px; }
+    .ard-page .ard-steps__grid { grid-template-columns: 340px minmax(0, 1fr); gap: 80px; }
+    .ard-page .ard-step { grid-template-columns: 236px minmax(0, 1fr); }
+    .ard-page .ard-say__track { margin: 32px -48px 0; padding: 6px 48px 24px; scroll-padding: 0 48px; }
+    .ard-page .ard-quote { padding: 32px 30px 28px; }
+  }
+  @media (max-width: 479px) {
+    .ard-page .ard-crumb { padding: 8px 14px; }
+    .ard-page .ard-crumb .ard-dots { display: none; }
+  }
+  @media (max-width: 767px) {
+    .ard-page .ard-hero__actions .ard-btn { width: 100%; }
+    .ard-page .ard-pair { max-width: 360px; padding: 0 0 32px 32px; }
+    .ard-page .ard-pair::before { right: -12px; top: -16px; width: 130px; height: 130px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ard-page *, .ard-page *::before, .ard-page *::after { transition: none !important; animation: none !important; }
+    .ard-page.ard-js .ard-rise { opacity: 1; transform: none; }
+    .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__track i { width: var(--w); }
+    .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__bar i { transform: none; }
+    .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__ck,
+    .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__chip,
+    .ard-page.ard-js .ard-step:not(.is-seen) .ard-vg__tagline { opacity: 1; transform: none; }
+  }
+</style>
+
+<!-- Hero, copy left and the video right -->
+<section class="ard-hero" aria-labelledby="ard-hero-title">
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-activation-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-wrap ard-hero__grid">
+    <div class="ard-hero__copy">
+      <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
+        <ol>
+          <li><span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><a href="/en/about_us/advertise">Marketing with HR.com</a></li>
+          <li aria-current="page"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Buyer Activation</li>
+        </ol>
+      </nav>
+      <h1 id="ard-hero-title" class="ard-hero__title ard-t-display ard-rise"><em>Buyer Activation</em> Program</h1>
+      <p class="ard-hero__sub ard-t-body-l ard-rise">Reach HR Leaders with a fully managed email solution with the industry&#39;s most impactful and effective lead nurturing program</p>
+      <div class="ard-hero__actions ard-rise">
+        <button class="ard-btn ard-btn--cta" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')" type="button">
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download Media Planner
+        </button>
+      </div>
+    </div>
+    <div class="ard-vid ard-rise">
+      <div class="ard-vid__frame">
+        <img src="https://media-cdn.hr.com/2026/adv-activation-poster.jpg" alt="" width="1200" height="750" />
+        <button class="ard-yt" type="button" data-yt="JvOruZwscIE" aria-label="Play video: Buyer Activation Program">
+          <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
+        </button>
+      </div>
+      <div class="ard-vid__sub"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ba_slider_img_02.png" alt="Buyer Activation Program 02" width="700" height="1000" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- Offer, the three slides of the old carousel stacked -->
+<section class="ard-offer ard-band" aria-labelledby="ard-offer-title">
+  <div class="ard-wrap">
+    <div class="ard-offer__top">
+      <div class="ard-offer__copy">
+        <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h2 id="ard-offer-title" class="ard-h2 ard-t-h2">What Does Our Buyer Activation Program Offer?</h2>
+        <p class="ard-offer__lead ard-t-body-l">To stand out in an increasingly crowded and competitive HR market, you need to ensure <strong>YOUR</strong> message is reaching the <strong>BEST</strong> audience. That&#39;s where our Buyer Activation Program comes in.</p>
+        <p class="ard-offer__text ard-t-body">We offer a fully managed solution that provides you with access to the most highly qualified, opted-in and targeted list of global decision makers in the HR space. Our team will work with you to customize your messaging and identify your target audience to find the right prospects to help grow your business.</p>
+      </div>
+      <div class="ard-pair">
+        <div class="ard-pair__main"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ba_slider_img_01.png" alt="Buyer Activation Program" width="700" height="1000" loading="lazy" /></div>
+        <div class="ard-pair__sub"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ba_slider_img_03.png" alt="Buyer Activation Program 03" width="700" height="1000" loading="lazy" /></div>
+      </div>
+    </div>
+
+    <div class="ard-lists">
+      <div class="ard-list ard-card ard-card--bar">
+        <h3 class="ard-list__title ard-t-h3">With HR.com&#39;s Buyer Activation Program You Can:</h3>
+        <ul>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Help your business build brand awareness and website traffic</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Segment our database to ensure the right message is reaching the right audience</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Access one of the most cost-effective email lists in the industry (less than 2.5 cents/name)</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Identify your ideal buyer and engage with them on a variety of mediums</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Analyze results within 48 hours - fine-tune your message, and maximize performance</span></li>
+        </ul>
+      </div>
+      <div class="ard-list ard-card ard-card--bar">
+        <h3 class="ard-list__title ard-t-h3">Messaging Sent Through Our Buyer Activation Program:</h3>
+        <ul>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Share thought leadership and receive the full contact information from the people who downloaded the assets</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Drive attendance to a customer event</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Poll HR managers on specific topics</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Promote webcasts/assets on other platforms</span></li>
+          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Personalized email by sales representative</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps for success. The drawings are decorative and hidden from screen readers, every word in them comes from the step text -->
+<section class="ard-steps" aria-labelledby="ard-steps-title">
+  <div class="ard-wrap">
+    <div class="ard-steps__grid">
+      <div class="ard-steps__side">
+        <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h2 id="ard-steps-title" class="ard-h2 ard-t-h2">The Buyer Activation Program Steps for Success</h2>
+        <div class="ard-meter" aria-hidden="true">
+          <p class="ard-meter__num"><span class="ard-meter__now">01</span><span class="ard-meter__of">/ 06</span></p>
+          <p class="ard-meter__pips"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></p>
+        </div>
+      </div>
+      <div class="ard-steps__flow">
+      <span class="ard-steps__rail" aria-hidden="true"></span><span class="ard-steps__fill" aria-hidden="true"></span>
+      <ol class="ard-steps__list">
+        <li class="ard-step">
+          <span class="ard-step__node" aria-hidden="true">1</span>
+          <div class="ard-vg" aria-hidden="true">
+            <span class="ard-vg__who"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/ms_talk.png" alt="" width="80" height="80" loading="lazy" /><span class="ard-vg__name">A dedicated HR.com expert</span></span>
+            <span class="ard-vg__chips"><span class="ard-vg__chip ard-vg__chip--on">Proven practices</span><span class="ard-vg__chip">Email marketing expertise</span></span>
+          </div>
+          <div class="ard-step__body">
+            <h3 class="ard-step__title ard-t-h3">Meet Your New Marketing Guru and Team Member</h3>
+            <p class="ard-step__text ard-t-body">A dedicated HR.com expert is assigned to your account to ensure your success. This person will work with you every step of the way, incorporating our proven practices and email marketing expertise.</p>
+          </div>
+        </li>
+        <li class="ard-step">
+          <span class="ard-step__node" aria-hidden="true">2</span>
+          <div class="ard-vg" aria-hidden="true">
+            <span class="ard-vg__chips"><span class="ard-vg__chip ard-vg__chip--on">Opted-in users</span><span class="ard-vg__chip">Specific demographics</span><span class="ard-vg__chip">Decision makers</span><span class="ard-vg__chip ard-vg__chip--on">HR space</span></span>
+          </div>
+          <div class="ard-step__body">
+            <h3 class="ard-step__title ard-t-h3">Choose Your Target Audience</h3>
+            <p class="ard-step__text ard-t-body">We will provide you with lists containing opted-in users in your target audience, targeting specific demographics and decision makers in the HR space.</p>
+          </div>
+        </li>
+        <li class="ard-step">
+          <span class="ard-step__node" aria-hidden="true">3</span>
+          <div class="ard-vg" aria-hidden="true">
+            <span class="ard-vg__big">27</span>
+            <span class="ard-vg__ck"><b><svg width="9" height="9" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Subject line testing</span>
+            <span class="ard-vg__ck"><b><svg width="9" height="9" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Spam compliance</span>
+            <span class="ard-vg__ck"><b><svg width="9" height="9" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Mobile optimization</span>
+          </div>
+          <div class="ard-step__body">
+            <h3 class="ard-step__title ard-t-h3">Our 27-Step Process Ensures Emails are Personalized, Impactful, and Get Delivered.</h3>
+            <p class="ard-step__text ard-t-body">Subject line testing, spam compliance, mobile optimization; and more. Provide us with your email HTML, and allow us to cater to your branding needs while delivering a message that will speak to your target audience.</p>
+          </div>
+        </li>
+        <li class="ard-step">
+          <span class="ard-step__node" aria-hidden="true">4</span>
+          <div class="ard-vg" aria-hidden="true">
+            <span class="ard-vg__ab"><b>A</b><span class="ard-vg__track"><i style="--w:46%"></i></span></span>
+            <span class="ard-vg__ab ard-vg__ab--win"><b>B</b><span class="ard-vg__track"><i style="--w:80%"></i></span></span>
+          </div>
+          <div class="ard-step__body">
+            <h3 class="ard-step__title ard-t-h3">A/B Testing</h3>
+            <p class="ard-step__text ard-t-body">Unsure about your email subject line, design, or content? We can test different versions to specific lists to see which message resonates the best.</p>
+          </div>
+        </li>
+        <li class="ard-step">
+          <span class="ard-step__node" aria-hidden="true">5</span>
+          <div class="ard-vg" aria-hidden="true">
+            <span class="ard-vg__corner">24-72 hours</span>
+            <span class="ard-vg__bars"><span class="ard-vg__bar"><i style="--h:66%"></i><span>Open Rate</span></span><span class="ard-vg__bar"><i style="--h:42%"></i><span>Click-through</span></span><span class="ard-vg__bar"><i style="--h:86%"></i><span>Leads</span></span></span>
+          </div>
+          <div class="ard-step__body">
+            <h3 class="ard-step__title ard-t-h3">Analytic Campaign Reporting</h3>
+            <p class="ard-step__text ard-t-body">Receive reports of your Open Rate, Click-through rates and a list of leads generated from your email campaigns within 24-72 hours after the email is delivered to users.</p>
+          </div>
+        </li>
+        <li class="ard-step">
+          <span class="ard-step__node" aria-hidden="true">6</span>
+          <div class="ard-vg" aria-hidden="true">
+            <span class="ard-vg__lead"><span class="ard-vg__av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></span><span class="ard-vg__lines"><i style="width:64%"></i><i style="width:88%"></i><i style="width:46%"></i></span></span>
+            <span class="ard-vg__tagline">Sales qualified leads</span>
+          </div>
+          <div class="ard-step__body">
+            <h3 class="ard-step__title ard-t-h3">Enable Your Sales Team, and Drive Success</h3>
+            <p class="ard-step__text ard-t-body">As our community engages with your content - you will be provided full contact information, which can be add to your CRM as sales qualified leads.</p>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials, shared component. Each card takes one HR.com dot color: qb decor, qc text safe on white, qt tint -->
+<section class="ard-say ard-band" aria-labelledby="ard-say-title" data-ard-car>
+  <div class="ard-wrap">
+    <div class="ard-say__head">
+      <div>
+        <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h2 id="ard-say-title" class="ard-say__title ard-t-h2">See what our customers are saying</h2>
+      </div>
+      <div class="ard-say__nav" hidden>
+        <button class="ard-say__btn" type="button" data-dir="-1" aria-label="Previous testimonial"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H4m0 0l4.5-4.5M4 9l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ard-say__btn" type="button" data-dir="1" aria-label="Next testimonial"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <ul class="ard-say__track" tabindex="0" aria-label="Customer testimonials">
+      <li class="ard-quote" style="--qb:#94C83D;--qc:#367F28;--qt:#EEF7E1">
+        <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
+        <div class="ard-quote__body">
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-1">I have worked with HR.com for a total of about 8 months and they have been extremely knowledgeable, responsive, and helpful. Our managed email campaign program has allowed us to grow our database with qualified leads and ultimately help fill our sales pipeline. I also love that they offer retargeting ads with our email package, plus the display ad dashboard is very robust. It has been a pleasure to work with HR.com!</blockquote>
+          <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-1"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ard-quote__who">
+          <div class="ard-quote__img"><img src="$public/remoteimages/website-images/2022_siteupdate/2022_Certification/images/kate_musso.jpg" alt="KATE MUSSO" width="100" height="100" loading="lazy" /></div>
+          <p><strong class="ard-quote__name">Kate Musso</strong><span class="ard-quote__role">Senior Associate, Demand Generation, Namely</span></p>
+        </div>
+      </li>
+      <li class="ard-quote" style="--qb:#EF4A3D;--qc:#C8352A;--qt:#FDECEA">
+        <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
+        <div class="ard-quote__body">
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-2">HR.com has been a trusted partner for the past 5 years. They are an established player in the industry, connecting your brand with your key target through a wide range of marketing programs. The regular check-ins with a dedicated account manager tell you that HR.com values its customers. Finally, HR.com always tries to cater to your specific business needs, taking the time to understand your objectives and finding creative solutions to help reach your goals. Here&#39;s to 5 successful years of partnership and to many more to come!</blockquote>
+          <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-2"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ard-quote__who">
+          <div class="ard-quote__img"><img src="$public/remoteimages/website-images/2022_siteupdate/2022_Certification/images/geraud_pinchar.jpg" alt="Geraud Pinchart" width="100" height="100" loading="lazy" /></div>
+          <p><strong class="ard-quote__name">Geraud (Nimo) Pinchart</strong><span class="ard-quote__role">Director of Global Demand Generation, Modern Hire</span></p>
+        </div>
+      </li>
+      <li class="ard-quote" style="--qb:#FDB414;--qc:#A85A00;--qt:#FFF4DA">
+        <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
+        <div class="ard-quote__body">
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-3">HR.com has delivered a great deal of value to Energage. First and foremost, having a team who constantly looks after data quality, offers best practices tips, and executes the lead generation on our behalf goes a long way from an efficient standpoint. All we have to do is design our templates, and the HR.com team does the rest. They even provide the results to us; we review them and can easily adjust our strategy accordingly.<br /><br />The team is incredibly professional, knowledgeable, and responsive- and on top of all, they are flexible with our needs. I can&#39;t name how many times I&#39;ve needed to pull something last minute, or squeeze a new promotion in with very little notice, and they have always delivered in our best interest. They are a trusted and reliable partner of Energage&#39;s lead generation efforts, and we would recommend them to anyone with similar needs as ours.</blockquote>
+          <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-3"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ard-quote__who">
+          <div class="ard-quote__img ard-quote__img--logo"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/Energage-logo.jpeg" alt="Energage" width="80" height="80" loading="lazy" /></div>
+          <p><strong class="ard-quote__name">Energage</strong></p>
+        </div>
+      </li>
+      <li class="ard-quote" style="--qb:#4AC4D6;--qc:#0A7F8B;--qt:#E3F6F9">
+        <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
+        <div class="ard-quote__body">
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-4">We couldn&#39;t be happier with the service we&#39;ve had and the results we&#39;ve seen with HR.com! So far we&#39;ve run 85+ campaigns, collected 6,000+ leads and have an average click-through-rate of 17%, more than double the industry average.</blockquote>
+          <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-4"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ard-quote__who">
+          <div class="ard-quote__img ard-quote__img--logo"><img src="$public/remoteimages/website-images/2022_siteupdate/market_solution/images/jazzhr_logo.png" alt="Samantha Spano" width="300" height="300" loading="lazy" /></div>
+          <p><strong class="ard-quote__name">Samantha Spano</strong><span class="ard-quote__role">Senior Manager, JazzHR</span></p>
+        </div>
+      </li>
+      <!-- Flag for sales: this quote is about webcasts, the photo file is Monica.jpg, and the same quote appears on page 2 -->
+      <li class="ard-quote" style="--qb:#94C83D;--qc:#367F28;--qt:#EEF7E1">
+        <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
+        <div class="ard-quote__body">
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-5">We&#39;ve worked with HR.com for over a year on a series of webcasts, across a variety of product offerings and have been quite impressed. The attention and care given to speaker preparation is exceptional, the audience outreach and promotion is not only effective but also delivers cost efficient results &ndash; time and again. It&#39;s definitely been a great platform for effortlessly connecting with our desired customer base.</blockquote>
+          <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-5"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ard-quote__who">
+          <div class="ard-quote__img"><img src="$public/remoteimages/website-images/2022_siteupdate/2022_Certification/images/Monica.jpg" alt="Jenny Watkins" width="90" height="100" loading="lazy" /></div>
+          <p><strong class="ard-quote__name">Jenny Watkins</strong><span class="ard-quote__role">Terryberry</span></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var page = document.querySelector('.ard-page[data-ard-tab="buyer-activation"]');
+    if (!page) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Hero entrance */
+    page.classList.add('ard-js');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
+
+    /* YouTube facade, swap the poster button for the player on click */
+    var yts = page.querySelectorAll('.ard-yt');
+    for (var y = 0; y < yts.length; y++) {
+      yts[y].addEventListener('click', function () {
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+        frame.title = this.getAttribute('aria-label').replace('Play video: ', '');
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        var vid = this.closest('.ard-vid');
+        if (vid) vid.classList.add('is-playing');
+        this.parentNode.replaceChild(frame, this);
+        frame.focus();
+      });
+    }
+
+    /* Read more. The button hides itself when the text already fits */
+    var mores = page.querySelectorAll('.ard-more');
+    function fit() {
+      for (var m = 0; m < mores.length; m++) {
+        var text = document.getElementById(mores[m].getAttribute('aria-controls'));
+        if (!text || text.classList.contains('is-open')) continue;
+        mores[m].hidden = text.scrollHeight <= text.clientHeight + 2;
+      }
+    }
+    for (var r = 0; r < mores.length; r++) {
+      mores[r].addEventListener('click', function () {
+        var text = document.getElementById(this.getAttribute('aria-controls'));
+        var open = !text.classList.contains('is-open');
+        text.classList.toggle('is-open', open);
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        this.querySelector('.ard-more__l').textContent = open ? 'Read less' : 'Read more';
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    /* Steps. The step crossing the middle of the screen becomes active, earlier steps count as done */
+    var steps = page.querySelectorAll('.ard-step');
+    var fill = page.querySelector('.ard-steps__fill');
+    var now = page.querySelector('.ard-meter__now');
+    var pips = page.querySelectorAll('.ard-meter__pips i');
+    function setStep(n) {
+      for (var s = 0; s < steps.length; s++) {
+        steps[s].classList.toggle('is-on', s === n);
+        steps[s].classList.toggle('is-done', s < n);
+        if (s <= n) steps[s].classList.add('is-seen');
+        if (pips[s]) pips[s].classList.toggle('is-on', s <= n);
+      }
+      if (now) now.textContent = (n < 9 ? '0' : '') + (n + 1);
+      if (fill) {
+        var node = steps[n].querySelector('.ard-step__node');
+        var mid = steps[n].offsetTop + (node ? node.offsetTop + node.offsetHeight / 2 : 0);
+        fill.style.height = Math.max(0, mid - fill.offsetTop) + 'px';
+      }
+    }
+    if (steps.length) {
+      if (!('IntersectionObserver' in window)) {
+        for (var q = 0; q < steps.length; q++) steps[q].classList.add('is-seen');
+      } else {
+        var current = -1;
+        var so = new IntersectionObserver(function (es) {
+          for (var e = 0; e < es.length; e++) {
+            if (!es[e].isIntersecting) continue;
+            var idx = Array.prototype.indexOf.call(steps, es[e].target);
+            if (idx !== current) { current = idx; setStep(idx); }
+          }
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+        for (var t = 0; t < steps.length; t++) so.observe(steps[t]);
+        window.addEventListener('resize', function () { if (current > -1) setStep(current); });
+      }
+    }
+
+    /* Carousels, arrows only when the track overflows */
+    var cars = page.querySelectorAll('[data-ard-car]');
+    for (var c = 0; c < cars.length; c++) (function (car) {
+      var track = car.querySelector('.ard-say__track');
+      var nav = car.querySelector('.ard-say__nav');
+      if (!track || !nav) return;
+      var btns = nav.querySelectorAll('.ard-say__btn');
+      function sync() {
+        var max = track.scrollWidth - track.clientWidth;
+        nav.hidden = max < 4;
+        btns[0].disabled = track.scrollLeft < 4;
+        btns[1].disabled = track.scrollLeft > max - 4;
+      }
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].addEventListener('click', function () {
+          var card = track.firstElementChild;
+          var gap = parseFloat(window.getComputedStyle(track).columnGap) || 18;
+          var step = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+          track.scrollBy({ left: step * Number(this.getAttribute('data-dir')), behavior: reduce ? 'auto' : 'smooth' });
+        });
+      }
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    })(cars[c]);
+  })();
+</script>
+</div>
+<!-- PART B END -->
+$designAttribute:helpdesk $designAttribute:quick_login_m1

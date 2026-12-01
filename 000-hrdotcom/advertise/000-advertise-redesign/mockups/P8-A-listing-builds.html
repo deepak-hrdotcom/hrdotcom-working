@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page 8 Direction A - Listing takes shape</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16133A;--navy:#17153B;--muted:#4E4A66;--line:#E6E5EE;--mist:#F4F2FA;--c:#2156D9;--cb:#5B8CFF;--tint:#EAF1FF;--grad:linear-gradient(135deg,#CFDDFF 0%,#5B8CFF 100%);--shadow:0 0 0 1px #E6E3F0,0 24px 50px -32px rgba(22,19,58,.42)}
+body{background:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);width:1280px}
+img{display:block;max-width:100%}
+ul{list-style:none}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.dots{display:inline-flex;gap:4px}.dots i{display:block;width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:#EF4A3D}.dots i:nth-child(2){background:#FDB414}.dots i:nth-child(3){background:#94C83D}.dots i:nth-child(4){background:#4AC4D6}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(90deg,#E51069,#EF4A3D);box-shadow:0 12px 26px -12px rgba(229,16,105,.9)}
+.btn--ghost{background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.disc{display:grid;place-items:center;border-radius:50%;background:var(--grad);color:var(--navy);flex:0 0 auto;font-weight:800}
+.h2{margin-top:14px;font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.8px}
+.star{display:inline-flex;gap:3px}.star i{width:11px;height:11px;background:#FDB414;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.row .star,.r .star,.mini__ft .star{display:inline-flex;flex:0 0 auto}
+.btn{white-space:nowrap}
+.ln{display:block;height:7px;border-radius:7px;background:#E9E7F1}
+
+/* hero: navy washed with blue, copy left, the real directory on a laptop right, a small listing card over its corner */
+.hero{position:relative;overflow:hidden;color:#fff;padding:72px 0 160px;background:radial-gradient(560px 420px at 0% 100%,rgba(33,86,217,.34) 0,rgba(33,86,217,0) 70%),radial-gradient(640px 460px at 82% 40%,rgba(91,140,255,.26) 0,rgba(91,140,255,0) 70%),linear-gradient(160deg,#17153B 0%,#19204A 60%,#18295A 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(120deg,#000 0,transparent 45%);mask-image:linear-gradient(120deg,#000 0,transparent 45%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:72px;align-items:center}
+.crumb{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;font-weight:600;color:#C9C6E4}
+.crumb a{color:#B9CEFF}
+h1{margin-top:24px;font-size:62px;line-height:66px;font-weight:800;letter-spacing:-1.6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#DCE6FF 0%,#7FA6FF 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:16px;max-width:21em;font-size:24px;line-height:32px;font-weight:700}
+.acts{display:flex;gap:12px;margin-top:32px}
+.shot{position:relative;margin:30px 30px 40px 50px}
+.shot:before{content:"";position:absolute;right:-26px;top:-26px;width:58%;height:62%;border:2px dashed rgba(91,140,255,.75);border-radius:24px}
+.shot>img{position:relative;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 40px 80px -36px rgba(0,0,0,.8)}
+.mini{position:absolute;left:-50px;bottom:-40px;width:214px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.mini__hd{display:flex;gap:10px;align-items:center}
+.mini__logo{width:40px;height:40px;border-radius:10px;background:var(--grad)}
+.mini__hd span{display:grid;gap:6px;flex:1}.mini__hd span .ln:first-child{width:80%;height:8px;background:#D5D1E3}.mini__hd span .ln:last-child{width:55%}
+.mini .ln{margin-top:8px}.mini .ln:nth-of-type(2){width:72%}
+.mini__ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.mini__chip{width:38px;height:18px;border-radius:999px;background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--cb)}
+
+/* intro: white card overlapping the hero, the paragraph left, a drawn list with the top row lifted right */
+.intro{padding:0 0 104px}
+.intro__card{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:56px;margin-top:-88px;padding:48px 52px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E3F0,0 30px 60px -30px rgba(22,19,58,.45)}
+.intro__p{margin-top:16px;font-size:20px;line-height:32px;font-weight:500;color:var(--ink)}
+.rank{position:relative;display:grid;gap:10px;padding:26px 26px;border-radius:20px;background:var(--mist)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #E6E3F0;opacity:.6}
+.row b{width:34px;height:34px;border-radius:9px;background:#E3E1EC;flex:0 0 auto}
+.row span{display:grid;gap:6px;flex:1}.row span .ln:first-child{width:70%;height:8px;background:#D5D1E3}.row span .ln:last-child{width:45%}
+.row--top{opacity:1;transform:scale(1.05) translateY(-2px);box-shadow:0 0 0 2px var(--cb),0 20px 36px -20px rgba(33,86,217,.6)}
+.row--top b{background:var(--grad)}
+.row--top .disc{width:28px;height:28px;font-size:12px}
+
+/* steps: the listing takes shape across the three steps, a drawing per step on a rail */
+.steps{padding:104px 0 112px;background:var(--mist)}
+.rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.st{display:flex;flex-direction:column}
+.st__art{position:relative;height:250px;display:grid;place-items:center;border-radius:24px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.st__node{position:relative;display:flex;align-items:center;margin:26px 0 18px}
+.st__node:after{content:"";flex:1;height:2px;margin-left:12px;background:repeating-linear-gradient(90deg,var(--cb) 0 8px,transparent 8px 14px)}
+.st:last-child .st__node:after{background:none}
+.st__node .disc{width:46px;height:46px;font-size:18px;box-shadow:0 0 0 6px var(--mist)}
+.st p{font-size:16px;line-height:26px;color:var(--muted);max-width:24em}
+.st p a{color:var(--c);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lab{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--cb),0 8px 16px -10px rgba(33,86,217,.6);font-size:11px;line-height:14px;font-weight:800;letter-spacing:.4px;color:var(--c);white-space:nowrap}
+/* 1: a request goes out, the listing is still an empty outline */
+.empty{position:relative;width:210px;height:150px;border:2px dashed #C4C1D6;border-radius:16px;display:grid;place-items:center}
+.empty:before{content:"";width:46px;height:46px;border-radius:12px;border:2px dashed #C4C1D6}
+.env{position:absolute;left:30px;top:38px;width:92px;height:62px;border-radius:10px;background:var(--grad);box-shadow:0 18px 30px -16px rgba(33,86,217,.7);transform:rotate(-8deg)}
+.env:before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(155deg,transparent 49%,rgba(255,255,255,.75) 50%,transparent 53%),linear-gradient(205deg,transparent 49%,rgba(255,255,255,.75) 50%,transparent 53%)}
+/* 2: approved, the owner fills in the listing */
+.card{position:relative;width:230px;padding:18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E6E3F0,0 24px 40px -24px rgba(22,19,58,.5)}
+.card .mini__hd{gap:12px}.card .mini__logo{width:46px;height:46px}
+.card .ln{margin-top:9px}.card .ln.hl{background:#D6E3FF}.card .ln:nth-of-type(3){width:64%}
+.card .mini__ft{margin-top:14px}
+.pen{position:absolute;right:-12px;top:52px;width:34px;height:34px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.pen:before{content:"";width:14px;height:4px;border-radius:2px;background:#fff;transform:rotate(-45deg)}
+/* 3: leads come back from the listing */
+.lead3{position:relative;width:100%;height:100%}
+.lead3 .card{position:absolute;left:34px;top:58px;width:176px;padding:14px}
+.lead3 .card .mini__logo{width:36px;height:36px}
+.chips{position:absolute;right:22px;top:34px;display:grid;gap:9px}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--tint);font-size:12px;line-height:14px;font-weight:700;color:var(--c)}
+.chips span:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--grad)}
+.note{position:absolute;top:8px;right:8px;padding:4px 10px;border-radius:6px;background:#FFF4DA;color:#7A4A00;font:600 12px/16px Arial}
+</style></head><body>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="crumb"><span class="dots"><i></i><i></i><i></i><i></i></span><a href="#">Marketing with HR.com</a> &rsaquo; HR Directory</span>
+    <h1>HR <em>Directory</em></h1>
+    <h2 class="lead">The HR Directory you want to be listed in. It&#39;s the first step to connect with our community of HR buyers.</h2>
+    <div class="acts">
+      <a class="btn" href="#"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Media Planner</a>
+      <a class="btn btn--ghost" href="#">View your Company Listing</a>
+    </div>
+  </div>
+  <div class="shot">
+    <img src="../images/adv-directory-hero.jpg" alt="">
+    <div class="mini"><div class="mini__hd"><b class="mini__logo"></b><span><i class="ln"></i><i class="ln"></i></span></div><i class="ln"></i><i class="ln"></i><div class="mini__ft"><span class="star"><i></i><i></i><i></i><i></i><i></i></span><b class="mini__chip"></b></div></div>
+  </div>
+</div></section>
+
+<section class="intro"><div class="wrap"><div class="intro__card">
+  <div>
+    <span class="dots"><i></i><i></i><i></i><i></i></span>
+    <p class="intro__p">Put your company at the top of the list and become one of the foremost suppliers that HR professionals and decision-makers trust! Your HR Directory listing is the first step toward connecting with the largest online HR community and showcasing your products and services.</p>
+  </div>
+  <div class="rank">
+    <div class="row row--top"><b></b><span><i class="ln"></i><i class="ln"></i></span><span class="star"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="row"><b></b><span><i class="ln"></i><i class="ln"></i></span></div>
+    <div class="row"><b></b><span><i class="ln"></i><i class="ln"></i></span></div>
+  </div>
+</div></div></section>
+
+<section class="steps"><div class="wrap">
+  <span class="dots"><i></i><i></i><i></i><i></i></span>
+  <h2 class="h2">The process is so easy</h2>
+  <div class="rail">
+    <div class="st">
+      <div class="st__art"><div class="empty"></div><div class="env"></div><span class="lab" style="right:34px;bottom:34px">sales@hr.com</span></div>
+      <div class="st__node"><span class="disc">1</span></div>
+      <p>Your HR.com Account Partner will submit a request to have your company listed in our HR Directory. Connect with us at <a href="#">sales@hr.com</a> to get started.</p>
+    </div>
+    <div class="st">
+      <div class="st__art"><div class="card"><span class="lab" style="left:18px;top:-12px">Company Admin Owner</span><div class="mini__hd"><b class="mini__logo"></b><span><i class="ln"></i><i class="ln"></i></span></div><i class="ln hl"></i><i class="ln hl"></i><i class="ln hl"></i><div class="mini__ft"><span class="star"><i></i><i></i><i></i><i></i><i></i></span><b class="mini__chip"></b></div><span class="pen"></span></div></div>
+      <div class="st__node"><span class="disc">2</span></div>
+      <p>Once your company has been approved, you will be granted Company Admin Owner access. Use the HR Directory company profile link provided to enter your product details and share the ratings link. Easy!</p>
+    </div>
+    <div class="st">
+      <div class="st__art"><div class="lead3"><div class="card"><div class="mini__hd"><b class="mini__logo"></b><span><i class="ln"></i><i class="ln"></i></span></div><i class="ln"></i><div class="mini__ft"><span class="star"><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="chips"><span>product reviews</span><span>ratings</span><span>business cards</span><span>downloaded media</span></div></div></div>
+      <div class="st__node"><span class="disc">3</span></div>
+      <p>Interested in gaining access to leads from members who have left product reviews, provided ratings, attached business cards, or downloaded media? Contact us at <a href="#">sales@hr.com</a> to increase your level of access.</p>
+    </div>
+  </div>
+</div></section>
+</body></html>

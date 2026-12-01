@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page 2 Direction A - Event Floor</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F4F2FA;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#16133A;width:1280px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+ul{list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:#EF4A3D}.dots i:nth-child(2){background:#FDB414}.dots i:nth-child(3){background:#94C83D}.dots i:nth-child(4){background:#4AC4D6}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(90deg,#E51069,#EF4A3D);box-shadow:0 12px 26px -12px rgba(229,16,105,.9);text-decoration:none}
+
+/* hero, navy washed with events coral */
+.hero{position:relative;color:#fff;padding:64px 0 150px;overflow:hidden;background:
+ radial-gradient(640px 440px at 86% 12%,rgba(239,74,61,.40) 0,transparent 70%),
+ radial-gradient(520px 360px at 0% 100%,rgba(253,180,20,.14) 0,transparent 70%),
+ linear-gradient(180deg,#17153B 0%,#241940 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,#000 0,transparent 60%)}
+.hgrid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.crumb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#C9C6E4}
+.crumb a{color:#FFB4A8;text-decoration:none}.crumb svg{opacity:.6}
+.kick{margin-top:26px;font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#FF9A8C}
+.h1{margin-top:12px;font-size:60px;line-height:64px;font-weight:800;letter-spacing:-1.6px}
+.h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#FF7A6B,#FDB414);-webkit-background-clip:text;background-clip:text}
+.sub{margin-top:20px;font-size:18px;line-height:28px;font-weight:500;color:#C9C6E4;max-width:30em}
+.act{margin-top:32px}
+
+/* photo collage, real event photos */
+.collage{position:relative;height:470px}
+.ph{position:absolute;overflow:hidden;border-radius:22px;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 30px 60px -28px rgba(0,0,0,.8)}
+.ph img{transform:scale(1.05)}
+.ph--crowd{right:0;top:0;width:470px;height:340px}
+.ph--shake{left:0;bottom:0;width:290px;height:210px}
+.ring{position:absolute;right:-60px;bottom:-40px;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(255,154,140,.35)}
+.tag{position:absolute;right:28px;bottom:58px;display:flex;align-items:center;gap:10px;background:#fff;color:#16133A;border-radius:999px;padding:10px 18px 10px 12px;font-size:14px;font-weight:700;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.tag b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FDECEA;color:#C8352A}
+
+/* signature, HRWest banner card overlapping the hero */
+.sig{position:relative;margin-top:-104px;padding-bottom:88px}
+.card{display:grid;grid-template-columns:400px 1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #E4E2EE,0 30px 60px -30px rgba(22,19,58,.5)}
+.card__media{position:relative;background:#EF4A3D}
+.card__media img{object-position:center 20%}
+.card__media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(200,53,42,.85) 0,transparent 55%)}
+.logo{position:absolute;left:28px;bottom:28px;z-index:2;width:116px;height:96px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.logo img{object-fit:contain}
+.card__body{padding:44px 52px 46px;border-left:6px solid #EF4A3D}
+.lab{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#C8352A;display:flex;align-items:center;gap:10px}
+.h2{margin-top:10px;font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.8px}
+.desc{margin-top:12px;font-size:17px;line-height:27px;color:#4E4A66;max-width:40em}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.ben li{background:#FDF3F1;border-radius:18px;padding:20px 20px 22px}
+.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#C8352A;color:#fff}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ben h3{margin-top:14px;font-size:17px;line-height:22px;font-weight:800}
+.ben p{margin-top:6px;font-size:14px;line-height:21px;color:#4E4A66}
+.cta{display:flex;align-items:center;gap:18px;margin-top:30px}
+.note{font-size:14px;color:#4E4A66;font-weight:600}
+</style></head><body>
+
+<section class="hero"><div class="wrap"><div class="hgrid">
+  <div>
+    <p class="crumb"><span class="dots"><i></i><i></i><i></i><i></i></span><a href="#">Marketing with HR.com</a><svg width="8" height="12" viewBox="0 0 8 12"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>In Person Events</p>
+    <p class="kick">HR.com Events for Marketing and Lead Generation Success</p>
+    <h1 class="h1">Join us as we <em>reconnect the HR community!</em></h1>
+    <p class="sub">Bringing together thousands of HR professionals and solution providers in an environment of sharing, networking, and discovery.</p>
+    <div class="act"><a class="btn" href="#"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1v9m0 0L3 6.2M7 10l4-3.8M1.5 14.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Media Planner</a></div>
+  </div>
+  <div class="collage">
+    <span class="ring"></span>
+    <div class="ph ph--crowd"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/js_card_img_02.jpg" alt=""></div>
+    <div class="ph ph--shake"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/js_card_img_01.jpg" alt=""></div>
+  </div>
+</div></div></section>
+
+<section class="sig"><div class="wrap">
+  <div class="card">
+    <div class="card__media"><img src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/HR-west-2024/images/conference-attendees-conversing.webp" alt=""><span class="logo"><img src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/HR-west-2024/images/HR-West-HR-Conference-HR-West-Logo.png" alt="HRWest"></span></div>
+    <div class="card__body">
+      <p class="lab"><span class="dots"><i></i><i></i><i></i><i></i></span>Sponsor and Exhibit</p>
+      <h2 class="h2">HRWest 2027 HR Conference</h2>
+      <p class="desc">HRWest is where HR professionals gather to explore the future of work, discover leading-edge solutions, and connect with industry innovators. As the only major live HR conference on the West Coast, it's the ideal stage for your brand.</p>
+      <ul class="ben">
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><h3>High-Value Leads</h3><p>Meet hundreds of HR decision-makers actively seeking products, services, and technologies.</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Thought Leadership</h3><p>Position your company as an industry expert with sponsored sessions and roundtables.</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 5V5L7 10zM18 8a5 5 0 0 1 0 8"/></svg></span><h3>Premium Branding</h3><p>Gain exposure with prominent digital, print, and onsite logo placements.</p></li>
+      </ul>
+      <div class="cta"><a class="btn" href="#">Sponsor &amp; Exhibit at HRWest 2027 <svg width="16" height="16" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </div>
+</div></section>
+</body></html>
