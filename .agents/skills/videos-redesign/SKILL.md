@@ -7,6 +7,8 @@ description: Context, decisions and status for the HR.com advertiser product vid
 
 Read this whole file before touching the project. Sibling project: `.agents/skills/advertise-redesign/SKILL.md` (the 8 web pages these videos sit on; open it only for page colors or page context).
 
+**Licensed media is not in git (public repo).** Stock clips, their `build/footage/` frames, stock photos, VO takes and renders stay local. `000-hrdotcom/advertise/00-videos-redesign/STOCK-SOURCES.md` lists every Freepik ID per slot with frame count, size and cut notes, plus the steps to re-download and re-cut one slot. Update it whenever a clip or photo changes.
+
 ## 0. Status and next step (read first in a new chat)
 - 2026-12-07: brief saved; Video 1 (Webcasts) current version analysed (frames + VO transcript); voice approved (Emma Johnson); 35 animation style templates added by the user and indexed; style direction proposed (section 6), **awaiting user OK**.
 - 2026-12-07 later: user said "do your thing, let's start" = direction APPROVED (section 6 + 6b). Decisions made for the user: testimonial = **Kore (Shaun Fiedler, Revenue Marketing Manager)**, the webcast-specific one, edited down to its core words (SHL is a virtual-event quote; keep it for Video 2). Numbers: use the script as written ("close to 2 million", "400 plus") and list them as assumptions on the storyboard.
