@@ -72,6 +72,23 @@
       ul.submenu_list{
       	justify-content: center
       }
+
+  /* 2026 REDESIGN testimonials: the CMS styles every blockquote with a left bar and padding, force it off on the redesign quote classes (all pages) */
+  .ard-page blockquote.ard-quote__text,
+  .ard-page blockquote.ard-ct__quote {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    quotes: none !important;
+  }
+  .ard-page blockquote.ard-quote__text::before, .ard-page blockquote.ard-quote__text::after,
+  .ard-page blockquote.ard-ct__quote::before, .ard-page blockquote.ard-ct__quote::after {
+    content: none !important;
+    display: none !important;
+  }
 </style>
 
 <!-- 2026 REDESIGN: new sub navigation (replaces the old hr_custom_submenu block). Pages set data-ard-tab on their wrapper to mark the active tab; legacy pages fall back to URL matching. -->
@@ -124,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters by HR.com</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -163,16 +180,19 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: display. Text tone D10F60 is safe on white (AA), bright tone F0448C is decor only.
-  New images: upload images/adv-display-poster-hero.jpg, adv-display-onsite.jpg, adv-display-offsite.jpg,
-  adv-display-reach.jpg and adv-display-reach-sub.jpg to ../images/ first (graded frames from the two videos).
+  New images: upload images/adv-display-poster-hero.jpg, adv-display-onsite.jpg and adv-display-offsite.jpg
+  to https://media-cdn.hr.com/2026/ first (graded frames from the two videos). The How we reach section uses a drawing, no photos.
   All copy is taken word for word from the backup. Content notes for sales:
   1. The hero video and the Off-Site video are the same video (LvWE12U_L5o), as on the live page.
   2. The grid heading How we reach your target audience is also the title of its first item, as on the live page.
   3. Alt text kept as in the original but worth fixing: the Sell More photo says "Webcast you get".
   4. Testimonials: Sarah Danzel has the generic placeholder avatar (UserProfile.png). Jenny Watkins' photo file is Monica.jpg,
      and her quote talks about webcasts, not display ads. Dr. Jocelyn Tomaka's quote talks about research.
-  5. The labels in the two drawings (banner ads, big block ads, popunder ads, premier homepage positioning,
-     across any web browser or device) are words from the paragraph next to them. The drawings are decorative.
+  5. The On-Site drawing shows the 3 ad units sold on site (per Shelley, 2026-12-01): leaderboard 728x90 at the top,
+     premier 300x250 on the right, sticky 728x90 docked at the bottom (labels add "ad" for clarity). The paragraph under it is kept word for word
+     and still names banner, big block and popunder ads; sales may want to update it. Off-Site shows its video
+     as the visual with a small drawing under it; its labels (HR.com members, across any web browser or device) are words
+     from its paragraph. The drawings are decorative.
   6. The old grid icons (icon_reach-audience, icon_ab-testing, icon_target-audience, icon_analytics) are replaced by line icons.
 -->
 <!-- PART B START page body desc_long -->
@@ -350,7 +370,7 @@
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(23, 21, 59, 0) 62%, rgba(23, 21, 59, .55) 100%);
   }
-  .ard-page .ard-vid__frame iframe, .ard-page .ard-shot iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vid__frame iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
   .ard-page .ard-vid.is-playing .ard-vid__frame { aspect-ratio: 16 / 9; }
   .ard-page .is-playing .ard-vid__frame::after { opacity: 0; }
   .ard-page .ard-yt { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; padding: 0; }
@@ -409,67 +429,101 @@
 
   /* On-Site and Off-Site side by side on lavender. Each opens with a drawing of where the ad shows, the video plays inside it */
   .ard-page .ard-reach { padding: 64px 0 72px; }
-  .ard-page .ard-reach__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; }
-  .ard-page .ard-side { scroll-margin-top: 24px; }
-  .ard-page .ard-stage { position: relative; border-radius: 28px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0; }
+  .ard-page .ard-reach__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  /* Each column is one card: the drawing is its top panel, the title, text and list sit under it inside the same card */
+  .ard-page .ard-side { scroll-margin-top: 24px; overflow: hidden; border-radius: 28px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0, 0 30px 60px -36px rgba(22, 19, 58, .35); }
+  .ard-page .ard-stage { position: relative; background: #FAF9FD; border-bottom: 1px solid #ECEAF3; }
+  .ard-page .ard-stage > * { flex: 0 0 auto; }
   .ard-page .ard-side--off .ard-stage { background: linear-gradient(160deg, #FFFFFF 0%, #FDF0F6 100%); }
   .ard-page .ard-tag {
     display: inline-block; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 1.5px var(--cb);
     color: var(--c) !important; font-size: 11px !important; line-height: 14px !important; font-weight: 800 !important; letter-spacing: .6px !important;
     text-transform: uppercase; white-space: nowrap;
   }
-  .ard-page .ard-shot { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--navy); }
-  .ard-page .ard-shot > img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
-  .ard-page .ard-shot:hover > img { transform: scale(1.04); }
-  .ard-page .ard-shot .ard-vid__cap { right: 12px; bottom: 12px; }
-  .ard-page .ard-shot .ard-vid__play { width: 46px; height: 46px; }
+  /* Drawings are calm line diagrams: grey page, pink only on the ad units. The video card in the text plays its video over the drawing */
+  .ard-page .ard-scr { display: grid; align-content: start; gap: 7px; aspect-ratio: 16 / 9; padding: 9% 8%; border-radius: 10px; background: #F4F3F8; }
+  .ard-page .ard-scr i { display: block; height: 8px; border-radius: 8px; background: #E4E2EC; }
+  .ard-page .ard-scr i:first-child { width: 58%; height: 12px; margin-bottom: 4px; background: #DCD8EA; }
+  .ard-page .ard-scr i:nth-child(3) { width: 86%; }
+  .ard-page .ard-scr i:last-child { width: 70%; }
+  .ard-page .ard-scr b { display: block; aspect-ratio: 5 / 1; margin: 4px 0; border-radius: 8px; background: var(--grad); }
+  .ard-page .ard-stage__vid { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 4%; background: var(--navy); }
+  .ard-page .ard-stage__vid iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+  /* Video card, like a suggested video: thumbnail with a play button, then the label and the video title */
+  .ard-page .ard-vcard {
+    display: flex; align-items: center; gap: 16px; width: 100%; margin-top: 22px; padding: 10px; border-radius: 18px; background: #FAF9FD;
+    box-shadow: inset 0 0 0 1px #ECEAF3; text-align: left; cursor: pointer; transition: background-color .25s ease, box-shadow .25s ease;
+  }
+  .ard-page .ard-vcard:hover { background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E3F0, 0 18px 36px -22px rgba(22, 19, 58, .5); }
+  .ard-page .ard-vcard__thumb { position: relative; flex: 0 0 46%; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--navy); }
+  .ard-page .ard-vcard__thumb img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .6s var(--ease); }
+  .ard-page .ard-vcard__thumb::after { content: ""; position: absolute; inset: 0; background: rgba(23, 21, 59, .25); transition: background-color .25s ease; }
+  .ard-page .ard-vcard:hover .ard-vcard__thumb img { transform: scale(1.05); }
+  .ard-page .ard-vcard:hover .ard-vcard__thumb::after { background: rgba(23, 21, 59, .1); }
+  .ard-page .ard-vcard__play {
+    position: absolute; z-index: 2; inset: 0; width: 48px; height: 34px; margin: auto; display: grid; place-items: center; border-radius: 10px;
+    background: var(--cta); color: #FFFFFF; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .6); transition: transform .25s var(--ease);
+  }
+  .ard-page .ard-vcard:hover .ard-vcard__play { transform: scale(1.1); }
+  .ard-page .ard-vcard__meta { display: grid; gap: 4px; min-width: 0; }
+  .ard-page .ard-vcard__label { display: flex; align-items: center; gap: 6px; color: var(--c) !important; font-size: 13px !important; line-height: 16px !important; font-weight: 800 !important; letter-spacing: .4px; text-transform: uppercase !important; }
+  .ard-page .ard-nw { white-space: nowrap; }
+  .ard-page .ard-vcard__title { color: var(--ink) !important; font-size: 16px !important; line-height: 21px !important; font-weight: 800 !important; }
 
-  /* On-Site drawing: a browser window with the ad slots lit, a popunder over its corner */
-  .ard-page .ard-stage--on { padding: 7% 6.5% 12%; }
+  /* On-Site drawing: the HR.com layout with its 3 ad units lit: leaderboard top, premier right, sticky docked at the bottom */
+  .ard-page .ard-stage--on { padding: 7% 6.5% 13%; }
   .ard-page .ard-br { position: relative; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0, 0 30px 60px -30px rgba(22, 19, 58, .55); }
   .ard-page .ard-br__bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-bottom: 1px solid var(--line); }
   .ard-page .ard-br__bar i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #DCD8EA; }
   .ard-page .ard-br__bar b { display: block; margin-left: 12px; width: 46%; height: 12px; border-radius: 999px; background: #F0EEF6; }
-  .ard-page .ard-br__body { display: grid; grid-template-columns: minmax(0, 1fr) 22%; gap: 14px 10px; padding: 18px 12px 14px; }
+  .ard-page .ard-br__body { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 16px 10px; padding: 18px 12px 34px; }
   .ard-page .ard-slot { position: relative; border-radius: 10px; background: var(--stripe); box-shadow: inset 0 0 0 2px var(--cb); }
-  .ard-page .ard-slot > .ard-tag, .ard-page .ard-br__hp > .ard-tag { position: absolute; z-index: 4; left: 8px; top: -11px; }
-  .ard-page .ard-br__lb { grid-column: 1 / -1; height: 40px; }
-  .ard-page .ard-br__hp { position: relative; }
-  .ard-page .ard-br__hp .ard-shot { border-radius: 10px; box-shadow: 0 0 0 2px var(--cb); }
-  .ard-page .ard-br__bb > .ard-tag { left: auto; right: -6px; }
+  .ard-page .ard-slot > .ard-tag { position: absolute; z-index: 4; left: 8px; top: -11px; }
+  .ard-page .ard-br__top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .ard-page .ard-br__logo { flex: 0 0 16%; display: grid; gap: 5px; }
+  .ard-page .ard-br__logo i { display: block; height: 12px; border-radius: 4px; background: #DCD8EA; }
+  .ard-page .ard-br__logo i + i { width: 70%; height: 6px; background: #EEECF4; }
+  .ard-page .ard-br__lb { flex: 1 1 auto; aspect-ratio: 728 / 90; }
+  .ard-page .ard-br__pr { align-self: start; aspect-ratio: 300 / 250; }
   .ard-page .ard-br__sk { grid-column: 1 / -1; display: grid; gap: 7px; }
   .ard-page .ard-br__sk i { display: block; height: 8px; border-radius: 8px; background: #EEECF4; }
   .ard-page .ard-br__sk i:nth-child(2) { width: 84%; }
   .ard-page .ard-br__sk i:nth-child(3) { width: 62%; }
-  .ard-page .ard-pu { position: absolute; z-index: 3; right: 3%; bottom: 4%; width: 31%; aspect-ratio: 170 / 96; border-radius: 12px; background: #FFFFFF; box-shadow: 0 0 0 2px var(--cb), 0 24px 40px -18px rgba(22, 19, 58, .6); }
-  .ard-page .ard-pu::before { content: ""; position: absolute; left: 8%; right: 8%; top: 28%; bottom: 12%; border-radius: 8px; background: var(--stripe); }
-  .ard-page .ard-pu > .ard-tag { position: absolute; left: 8px; top: -11px; }
+  .ard-page .ard-br__st { position: absolute; z-index: 3; left: 9%; right: 9%; bottom: -16px; aspect-ratio: 728 / 90; border-radius: 10px; background: #FFFFFF; box-shadow: 0 0 0 2px var(--cb), 0 24px 40px -18px rgba(22, 19, 58, .6); }
+  .ard-page .ard-br__st::before { content: ""; position: absolute; inset: 5px; border-radius: 6px; background: var(--stripe); }
+  .ard-page .ard-br__st > .ard-tag { position: absolute; left: 8px; top: -11px; }
+  .ard-page .ard-br__x { position: absolute; right: -8px; top: -8px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; color: var(--ink); box-shadow: 0 0 0 1.5px var(--cb), 0 6px 12px -6px rgba(22, 19, 58, .6); }
 
-  /* Off-Site drawing: the same ad follows the member across laptop, tablet and phone */
-  .ard-page .ard-stage--off { padding: 8.5% 6% 15%; overflow: hidden; }
-  .ard-page .ard-lap { position: relative; z-index: 1; width: 72%; }
-  .ard-page .ard-lap__screen { padding: 3%; border-radius: 14px 14px 0 0; background: #1B1840; }
-  .ard-page .ard-lap__screen .ard-shot { border-radius: 6px; }
-  .ard-page .ard-lap .ard-vid__cap { left: 12px; right: auto; }
-  .ard-page .ard-lap__base { height: 14px; margin: 0 -7%; border-radius: 0 0 14px 14px; background: linear-gradient(#D9D6E6, #BDB9D0); }
-  .ard-page .ard-dev { position: absolute; z-index: 2; padding: 3% 2.2%; border-radius: 18px; background: #FFFFFF; box-shadow: 0 0 0 1px #E6E3F0, 0 24px 44px -22px rgba(22, 19, 58, .6); }
-  .ard-page .ard-dev i { display: block; height: 7px; margin-top: 7%; border-radius: 7px; background: #EEECF4; }
-  .ard-page .ard-dev i:nth-of-type(2n) { width: 68%; }
-  .ard-page .ard-dev b { display: block; margin-top: 9%; border-radius: 8px; background: var(--grad); }
-  .ard-page .ard-dev--tab { right: 6%; top: 8%; width: 27%; aspect-ratio: 150 / 190; }
-  .ard-page .ard-dev--tab b { height: 28%; }
-  .ard-page .ard-dev--ph { z-index: 3; right: 17%; bottom: 9%; width: 19%; aspect-ratio: 104 / 196; border-radius: 20px; }
-  .ard-page .ard-dev--ph b { height: 34%; }
-  .ard-page .ard-path { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
-  .ard-page .ard-stage--off > .ard-tag { position: absolute; z-index: 4; left: 6%; bottom: 5%; }
-  .ard-page .ard-side.is-playing .ard-dev, .ard-page .ard-side.is-playing .ard-pu, .ard-page .ard-side.is-playing .ard-path { opacity: .35; transition: opacity .3s ease; }
+  /* Off-Site visual: its video as a large thumbnail, the label under it */
+  .ard-page .ard-stage--off { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; padding: 7% 6.5%; }
+  .ard-page .ard-vbig { display: block; width: 100%; padding: 0; border-radius: 18px; cursor: pointer; text-align: left; box-shadow: 0 30px 60px -30px rgba(22, 19, 58, .6); }
+  .ard-page .ard-vbig .ard-vcard__thumb { display: block; border-radius: 18px; }
+  .ard-page .ard-vbig .ard-vcard__play { width: 76px; height: 54px; border-radius: 16px; }
+  .ard-page .ard-vbig .ard-vcard__play svg { width: 22px; height: 24px; }
+  .ard-page .ard-vbig:hover .ard-vcard__thumb img { transform: scale(1.04); }
+  .ard-page .ard-vbig:hover .ard-vcard__thumb::after { background: rgba(23, 21, 59, .1); }
+  .ard-page .ard-vbig:hover .ard-vcard__play { transform: scale(1.08); }
+  /* Small retargeting drawing under the video: an HR.com member, then the same ad on laptop, tablet and phone */
+  .ard-page .ard-rt { width: 100%; margin-top: 10px; }
+  .ard-page .ard-rt__svg { display: block; width: 100%; height: auto; }
+  .ard-page .ard-rt__tags { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .ard-page .ard-vbig__label {
+    position: absolute; z-index: 2; left: 16px; bottom: 16px; padding: 7px 14px; border-radius: 999px; background: #FFFFFF;
+    color: var(--ink) !important; font-size: 14px !important; line-height: 18px !important; font-weight: 800 !important; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .6);
+  }
 
   /* Text under each drawing */
-  .ard-page .ard-side__copy { padding: 30px 4px 0; }
-  .ard-page .ard-side__title { margin-top: 14px !important; color: var(--ink) !important; font-size: 26px !important; line-height: 32px !important; font-weight: 800 !important; letter-spacing: -0.5px !important; text-wrap: balance; }
+  .ard-page .ard-side__copy { padding: 26px 22px 28px; }
+  .ard-page .ard-side__title { margin-top: 14px !important; color: var(--ink) !important; font-size: 22px !important; line-height: 28px !important; font-weight: 800 !important; letter-spacing: -0.4px !important; text-wrap: balance; }
   .ard-page .ard-side__text { margin-top: 14px !important; color: var(--muted) !important; }
   .ard-page .ard-side .ard-list { margin-top: 16px; }
-  .ard-page .ard-side .ard-list li + li { border-top-color: #DCD8EA; }
+  .ard-page .ard-side .ard-list li { padding: 6px 0; }
+  .ard-page .ard-side .ard-list li + li { border-top: 0; }
+  .ard-page .ard-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+  .ard-page .ard-stats > div + div { padding-left: 20px; border-left: 1px solid #E6E3F0; }
+  .ard-page .ard-stats strong { display: block; color: var(--c) !important; font-size: 22px !important; line-height: 28px !important; font-weight: 800 !important; letter-spacing: -0.4px; }
+  .ard-page .ard-stats span { display: block; margin-top: 2px; color: var(--muted) !important; font-size: 14px !important; line-height: 19px !important; }
+  .ard-page .ard-stats + .ard-list { margin-top: 12px; }
 
   /* How we reach your target audience: heading and the photo motif left, the four items as one divided white panel right */
   .ard-page .ard-how { padding: 64px 0 72px; background: #FFFFFF; }
@@ -479,13 +533,13 @@
     content: ""; position: absolute; right: -24px; top: -26px; width: 64%; height: 52px; border-radius: 14px;
     border: 2px dashed rgba(240, 68, 140, .7); pointer-events: none;
   }
-  .ard-page .ard-pair__main { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 24px; background: var(--mist); box-shadow: var(--shadow); }
-  .ard-page .ard-pair__main img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  /* Drawing from the four items: the audience with the chosen members targeted, the results chart, and an A/B pair where B wins */
+  .ard-page .ard-pair__main { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 24px; background: #FFFFFF; box-shadow: var(--shadow); }
+  .ard-page .ard-pair__main svg, .ard-page .ard-pair__sub svg { display: block; width: 100%; height: 100%; }
   .ard-page .ard-pair__sub {
-    position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: var(--navy);
-    box-shadow: 0 0 0 6px #FFFFFF, 0 30px 50px -24px rgba(22, 19, 58, .6);
+    position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: #FAF9FD;
+    box-shadow: 0 0 0 6px #FFFFFF, 0 0 0 7px #E6E3F0, 0 30px 50px -24px rgba(22, 19, 58, .6);
   }
-  .ard-page .ard-pair__sub img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
   .ard-page .ard-how__items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; overflow: hidden; border-radius: 24px; background: var(--line); box-shadow: 0 0 0 1px #E6E3F0, 0 30px 60px -30px rgba(22, 19, 58, .4); }
   .ard-page .ard-how__items li { position: relative; padding: 26px 22px 28px; background: #FFFFFF; transition: background-color .3s ease; }
   .ard-page .ard-how__items li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--grad); opacity: 0; transition: opacity .3s ease; }
@@ -557,10 +611,13 @@
     .ard-page .ard-intro__img { aspect-ratio: auto; }
     .ard-page .ard-intro__copy { padding: 44px 48px 44px; }
     .ard-page .ard-reach, .ard-page .ard-how, .ard-page .ard-say { padding: 104px 0 112px; }
-    .ard-page .ard-reach__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 56px; }
-    .ard-page .ard-side { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-    .ard-page .ard-stage { display: flex; flex-direction: column; justify-content: center; }
-    .ard-page .ard-side__copy { padding: 34px 8px 0; }
+    /* Full-width rows: drawing and text side by side, the drawing switches sides on the second row */
+    .ard-page .ard-reach__grid { gap: 48px; }
+    .ard-page .ard-side { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+    .ard-page .ard-side--off { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ard-page .ard-stage { display: flex; flex-direction: column; justify-content: center; border-bottom: 0; border-right: 1px solid #ECEAF3; }
+    .ard-page .ard-side--off .ard-stage { order: 2; border-right: 0; border-left: 1px solid #ECEAF3; }
+    .ard-page .ard-side__copy { align-self: center; padding: 44px 48px 46px; }
     .ard-page .ard-how__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
     .ard-page .ard-pair { margin: 40px 0 0; }
     .ard-page .ard-say__track { grid-auto-columns: calc((100% - 44px) / 3); gap: 22px; margin-top: 32px; }
@@ -575,11 +632,17 @@
     .ard-page .ard-crumb .ard-dots { display: none; }
     .ard-page .ard-tag { padding: 3px 8px; font-size: 9px !important; line-height: 12px !important; letter-spacing: .3px !important; }
     .ard-page .ard-br__bar { height: 26px; }
-    .ard-page .ard-br__lb { height: 30px; }
-    .ard-page .ard-dev { border-radius: 12px; }
-    .ard-page .ard-dev i { height: 5px; }
-    .ard-page .ard-lap__base { height: 10px; }
-    .ard-page .ard-shot .ard-vid__play { width: 40px; height: 40px; }
+    .ard-page .ard-vbig .ard-vcard__play { width: 58px; height: 42px; border-radius: 12px; }
+    .ard-page .ard-rt .ard-tag { padding: 3px 6px; letter-spacing: 0 !important; }
+    .ard-page .ard-vbig__label { left: 10px; bottom: 10px; padding: 5px 11px; font-size: 12px !important; line-height: 16px !important; }
+    .ard-page .ard-stats { gap: 14px; }
+    .ard-page .ard-stats > div + div { padding-left: 14px; }
+    .ard-page .ard-stats strong { font-size: 18px !important; line-height: 24px !important; white-space: nowrap; }
+    .ard-page .ard-stats span { font-size: 13px !important; line-height: 18px !important; }
+    .ard-page .ard-vcard { gap: 12px; padding: 8px; }
+    .ard-page .ard-vcard__play { width: 40px; height: 28px; border-radius: 8px; }
+    .ard-page .ard-vcard__label { font-size: 11px !important; line-height: 14px !important; }
+    .ard-page .ard-vcard__title { font-size: 14px !important; line-height: 19px !important; }
   }
   @media (max-width: 767px) {
     .ard-page .ard-hero__actions .ard-btn { width: 100%; }
@@ -595,7 +658,7 @@
 
 <!-- Hero, copy left and the video right with ad slot outlines behind it -->
 <section class="ard-hero" aria-labelledby="ard-hero-title">
-  <div class="ard-hero__bg" aria-hidden="true"><img src="../images/adv-display-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-display-hero-bg.jpg" alt="" width="1600" height="800" /></div>
   <div class="ard-wrap ard-hero__grid">
     <div class="ard-hero__copy">
       <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
@@ -616,7 +679,7 @@
     </div>
     <div class="ard-vid ard-rise">
       <div class="ard-vid__frame">
-        <img src="../images/adv-display-poster-hero.jpg" alt="" width="1120" height="700" />
+        <img src="https://media-cdn.hr.com/2026/adv-display-poster-hero.jpg" alt="" width="1120" height="700" />
         <button class="ard-yt" type="button" data-yt="LvWE12U_L5o" aria-label="Play video: Display Ads">
           <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
         </button>
@@ -643,7 +706,7 @@
   </div>
 </section>
 
-<!-- On-Site and Off-Site side by side on lavender. Each drawing holds its video, the labels reuse words from the paragraph below -->
+<!-- On-Site and Off-Site as full-width rows on lavender, alternating sides. On-Site: ad-unit drawing + text with a video card. Off-Site: its video as the visual + text -->
 <section class="ard-reach ard-band" aria-label="Display advertising">
   <div class="ard-wrap ard-reach__grid">
     <article class="ard-side" id="display-ads-on-site" aria-labelledby="ard-side-1">
@@ -651,29 +714,30 @@
         <div class="ard-br">
           <div class="ard-br__bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
           <div class="ard-br__body">
-            <div class="ard-slot ard-br__lb" aria-hidden="true"><span class="ard-tag">banner ads</span></div>
-            <div class="ard-br__hp">
-              <span class="ard-tag" aria-hidden="true">premier homepage positioning</span>
-              <div class="ard-shot">
-                <img src="../images/adv-display-onsite.jpg" alt="" width="1120" height="630" loading="lazy" />
-                <button class="ard-yt" type="button" data-yt="CioD9BxBcys" aria-label="Play video: Display Ads on HR.com (On-Site)">
-                  <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="18" height="20" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span></span>
-                </button>
-              </div>
+            <div class="ard-br__top" aria-hidden="true">
+              <div class="ard-br__logo"><i></i><i></i></div>
+              <div class="ard-slot ard-br__lb"><span class="ard-tag">leaderboard ad</span></div>
             </div>
-            <div class="ard-slot ard-br__bb" aria-hidden="true"><span class="ard-tag">big block ads</span></div>
+            <div class="ard-scr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="ard-slot ard-br__pr" aria-hidden="true"><span class="ard-tag">premier ad</span></div>
             <div class="ard-br__sk" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
+          <div class="ard-br__st" aria-hidden="true"><span class="ard-tag">sticky ad</span><span class="ard-br__x"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
         </div>
-        <div class="ard-pu" aria-hidden="true"><span class="ard-tag">popunder ads</span></div>
       </div>
       <div class="ard-side__copy">
         <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <h2 id="ard-side-1" class="ard-side__title">Display Ads on HR.com (On-Site):</h2>
         <p class="ard-side__text ard-t-body">HR.com offers a variety of online advertising solutions including banner ads, big block ads, popunder ads, and premier homepage positioning.</p>
+        <button class="ard-vcard" type="button" data-yt="CioD9BxBcys" aria-label="Play video: Display Ads on HR.com (On-Site)">
+          <span class="ard-vcard__thumb" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-display-onsite.jpg" alt="" width="1120" height="630" loading="lazy" /><span class="ard-vcard__play"><svg width="14" height="15" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span></span>
+          <span class="ard-vcard__meta" aria-hidden="true"><span class="ard-vcard__label">Watch the video</span><span class="ard-vcard__title">Display Ads on HR.com <span class="ard-nw">(On-Site)</span></span></span>
+        </button>
+        <div class="ard-stats">
+          <div><strong>Over 144,000</strong><span>unique HR.com visitors per month</span></div>
+          <div><strong>Over 300,000</strong><span>page-views per month</span></div>
+        </div>
         <ul class="ard-list">
-          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Over 144,000</strong>&nbsp;unique HR.com visitors per month</span></li>
-          <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Over 300,000</strong> page-views per month</span></li>
           <li class="ard-t-body"><span class="ard-disc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3L9.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Receive custom reports and analytics from your ad campaigns</span></li>
         </ul>
       </div>
@@ -681,21 +745,27 @@
 
     <article class="ard-side ard-side--off" id="database-retargeting-off-site" aria-labelledby="ard-side-2">
       <div class="ard-stage ard-stage--off">
-        <svg class="ard-path" viewBox="0 0 560 430" preserveAspectRatio="none" aria-hidden="true"><path d="M392 128 C 430 118, 446 140, 438 168 M 360 318 C 380 336, 396 338, 410 330" fill="none" stroke="#F0448C" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/></svg>
-        <div class="ard-lap">
-          <div class="ard-lap__screen">
-            <div class="ard-shot">
-              <img src="../images/adv-display-offsite.jpg" alt="" width="1120" height="630" loading="lazy" />
-              <button class="ard-yt" type="button" data-yt="LvWE12U_L5o" aria-label="Play video: HR.com Database Retargeting (Off-Site)">
-                <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="18" height="20" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span></span>
-              </button>
-            </div>
-          </div>
-          <div class="ard-lap__base" aria-hidden="true"></div>
+        <button class="ard-vbig" type="button" data-yt="LvWE12U_L5o" aria-label="Play video: HR.com Database Retargeting (Off-Site)">
+          <span class="ard-vcard__thumb" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-display-offsite.jpg" alt="" width="1120" height="630" loading="lazy" /><span class="ard-vcard__play"><svg width="14" height="15" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vbig__label">Watch the video</span></span>
+        </button>
+        <div class="ard-rt" aria-hidden="true">
+          <svg class="ard-rt__svg" viewBox="0 0 520 112" aria-hidden="true">
+            <defs><linearGradient id="ard-rt-ad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9CC6"/><stop offset="1" stop-color="#F0448C"/></linearGradient></defs>
+            <rect x="2" y="14" width="120" height="84" rx="10" fill="#FFFFFF" stroke="#DCD8EA" stroke-width="2"/>
+            <path d="M2 30h120" stroke="#DCD8EA" stroke-width="2"/><circle cx="14" cy="22" r="2.5" fill="#DCD8EA"/><circle cx="23" cy="22" r="2.5" fill="#DCD8EA"/><circle cx="32" cy="22" r="2.5" fill="#DCD8EA"/>
+            <circle cx="62" cy="54" r="9" fill="#16133A"/><path d="M44 86c0-11 8-18 18-18s18 7 18 18" fill="#16133A"/>
+            <path d="M134 56c40-26 76-26 104 0" fill="none" stroke="#F0448C" stroke-width="2.5" stroke-dasharray="5 7" stroke-linecap="round"/>
+            <path d="M230 46l9 10-13 3" fill="none" stroke="#F0448C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="262" y="18" width="124" height="74" rx="7" fill="#FFFFFF" stroke="#DCD8EA" stroke-width="2"/>
+            <rect x="276" y="30" width="56" height="6" rx="3" fill="#EEECF4"/><rect x="276" y="44" width="96" height="22" rx="5" fill="url(#ard-rt-ad)"/><rect x="276" y="74" width="70" height="6" rx="3" fill="#EEECF4"/>
+            <rect x="250" y="92" width="148" height="8" rx="4" fill="#DCD8EA"/>
+            <rect x="412" y="22" width="56" height="78" rx="9" fill="#FFFFFF" stroke="#DCD8EA" stroke-width="2"/>
+            <rect x="421" y="34" width="30" height="5" rx="2.5" fill="#EEECF4"/><rect x="421" y="46" width="38" height="22" rx="5" fill="url(#ard-rt-ad)"/><rect x="421" y="76" width="34" height="5" rx="2.5" fill="#EEECF4"/>
+            <rect x="482" y="38" width="36" height="62" rx="8" fill="#FFFFFF" stroke="#DCD8EA" stroke-width="2"/>
+            <rect x="489" y="50" width="22" height="16" rx="4" fill="url(#ard-rt-ad)"/><rect x="489" y="74" width="18" height="4" rx="2" fill="#EEECF4"/><rect x="489" y="84" width="14" height="4" rx="2" fill="#EEECF4"/>
+          </svg>
+          <div class="ard-rt__tags"><span class="ard-tag">HR.com members</span><span class="ard-tag">across any web browser or device</span></div>
         </div>
-        <div class="ard-dev ard-dev--tab" aria-hidden="true"><i></i><i></i><b></b><i></i><i></i><i></i></div>
-        <div class="ard-dev ard-dev--ph" aria-hidden="true"><i></i><b></b><i></i><i></i><i></i></div>
-        <span class="ard-tag" aria-hidden="true">across any web browser or device</span>
       </div>
       <div class="ard-side__copy">
         <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -716,16 +786,33 @@
   <div class="ard-wrap ard-how__grid">
     <div class="ard-how__head">
       <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <h2 id="ard-how-title" class="ard-h2 ard-t-h2">How we reach your target audience</h2>
+      <h2 id="ard-how-title" class="ard-h2 ard-t-h2">Display &amp; Retargeting Advertising</h2>
       <div class="ard-pair">
-        <div class="ard-pair__main"><img src="../images/adv-display-reach.jpg" alt="" width="700" height="875" loading="lazy" /></div>
-        <div class="ard-pair__sub"><img src="../images/adv-display-reach-sub.jpg" alt="" width="400" height="500" loading="lazy" /></div>
+        <div class="ard-pair__main"><svg viewBox="0 0 400 500" aria-hidden="true">
+          <circle cx="200" cy="140" r="112" fill="#4AC4D6" fill-opacity=".08"/><circle cx="200" cy="140" r="88" fill="none" stroke="#4AC4D6" stroke-width="2.5" stroke-dasharray="6 7"/><circle cx="200" cy="140" r="40" fill="#4AC4D6" fill-opacity=".14"/>
+          <circle cx="56" cy="55" r="9" fill="#DCD8EA"/><path d="M41 80a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="128" cy="55" r="9" fill="#DCD8EA"/><path d="M113 80a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="200" cy="55" r="9" fill="#FDB414"/><path d="M185 80a15 13 0 0 1 30 0z" fill="#FDB414"/><circle cx="272" cy="55" r="9" fill="#DCD8EA"/><path d="M257 80a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="344" cy="55" r="9" fill="#DCD8EA"/><path d="M329 80a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="56" cy="131" r="9" fill="#DCD8EA"/><path d="M41 156a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="128" cy="131" r="9" fill="#EF4A3D"/><path d="M113 156a15 13 0 0 1 30 0z" fill="#EF4A3D"/><circle cx="200" cy="131" r="9" fill="#16133A"/><path d="M185 156a15 13 0 0 1 30 0z" fill="#16133A"/><circle cx="272" cy="131" r="9" fill="#94C83D"/><path d="M257 156a15 13 0 0 1 30 0z" fill="#94C83D"/><circle cx="344" cy="131" r="9" fill="#DCD8EA"/><path d="M329 156a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="56" cy="207" r="9" fill="#DCD8EA"/><path d="M41 232a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="128" cy="207" r="9" fill="#DCD8EA"/><path d="M113 232a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="200" cy="207" r="9" fill="#4AC4D6"/><path d="M185 232a15 13 0 0 1 30 0z" fill="#4AC4D6"/><circle cx="272" cy="207" r="9" fill="#DCD8EA"/><path d="M257 232a15 13 0 0 1 30 0z" fill="#DCD8EA"/><circle cx="344" cy="207" r="9" fill="#DCD8EA"/><path d="M329 232a15 13 0 0 1 30 0z" fill="#DCD8EA"/>
+          <path d="M32 290h336" stroke="#EEECF4" stroke-width="2"/>
+          <rect x="52" y="390" width="34" height="70" rx="6" fill="#EEECF4"/><rect x="104" y="364" width="34" height="96" rx="6" fill="#EEECF4"/><rect x="156" y="376" width="34" height="84" rx="6" fill="#EEECF4"/><rect x="208" y="342" width="34" height="118" rx="6" fill="#EEECF4"/><rect x="260" y="328" width="34" height="132" rx="6" fill="#EEECF4"/><rect x="312" y="310" width="34" height="150" rx="6" fill="#EEECF4"/>
+          <path d="M69 368 L121 342 L173 354 L225 320 L277 306 L329 288" fill="none" stroke="#F0448C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="69" cy="368" r="4.5" fill="#FFFFFF" stroke="#F0448C" stroke-width="3"/><circle cx="121" cy="342" r="4.5" fill="#FFFFFF" stroke="#F0448C" stroke-width="3"/><circle cx="173" cy="354" r="4.5" fill="#FFFFFF" stroke="#F0448C" stroke-width="3"/><circle cx="225" cy="320" r="4.5" fill="#FFFFFF" stroke="#F0448C" stroke-width="3"/><circle cx="277" cy="306" r="4.5" fill="#FFFFFF" stroke="#F0448C" stroke-width="3"/><circle cx="329" cy="288" r="7" fill="#FFFFFF" stroke="#F0448C" stroke-width="3"/>
+          <circle cx="368" cy="262" r="15" fill="#94C83D"/><path d="M361 266l7-8 7 8M368 258v14" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 462h336" stroke="#DCD8EA" stroke-width="2"/>
+        </svg></div>
+        <div class="ard-pair__sub"><svg viewBox="0 0 160 200" aria-hidden="true">
+          <rect x="14" y="14" width="132" height="76" rx="12" fill="#FFFFFF" stroke="#DCD8EA" stroke-width="2"/>
+          <circle cx="36" cy="36" r="12" fill="#EEECF4"/><text x="36" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="800" fill="#4E4A66">A</text>
+          <rect x="56" y="30" width="76" height="12" rx="6" fill="#DCD8EA"/><rect x="26" y="58" width="106" height="7" rx="3.5" fill="#EEECF4"/><rect x="26" y="71" width="70" height="7" rx="3.5" fill="#EEECF4"/>
+          
+          <rect x="14" y="108" width="132" height="76" rx="12" fill="#FFFFFF" stroke="#94C83D" stroke-width="3"/>
+          <circle cx="36" cy="130" r="12" fill="#94C83D"/><text x="36" y="135" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">B</text>
+          <rect x="56" y="124" width="76" height="12" rx="6" fill="#F0448C"/><rect x="26" y="152" width="106" height="7" rx="3.5" fill="#EEECF4"/><rect x="26" y="165" width="70" height="7" rx="3.5" fill="#EEECF4"/>
+          <circle cx="140" cy="114" r="12" fill="#94C83D"/><path d="M134 114l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
       </div>
     </div>
     <ul class="ard-how__items">
       <li>
         <span class="ard-disc ard-how__ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20v-1a5 5 0 0 1 10 0v1M1.5 19.5v-.5a3.5 3.5 0 0 1 4.2-3.4M22.5 19.5v-.5a3.5 3.5 0 0 0-4.2-3.4"/></svg></span>
-        <h3 class="ard-how__title ard-t-h3">How we reach your target audience</h3>
+        <h3 class="ard-how__title ard-t-h3">Social Amplification</h3>
         <p class="ard-how__text ard-t-body">Reach more prospects through our Social Amplification tool where we can provide you with retargeting programs and more marketing solutions to help you improve your overall lead generation.</p>
       </li>
       <li>
@@ -825,6 +912,25 @@
       });
     }
 
+    /* Row videos: the video card or the large thumbnail plays its video over the row's visual */
+    var plays = page.querySelectorAll('.ard-vcard, .ard-vbig');
+    for (var v = 0; v < plays.length; v++) {
+      plays[v].addEventListener('click', function () {
+        var stage = this.closest('.ard-side').querySelector('.ard-stage');
+        var box = stage.querySelector('.ard-stage__vid');
+        if (!box) { box = document.createElement('div'); box.className = 'ard-stage__vid'; stage.appendChild(box); }
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+        frame.title = this.getAttribute('aria-label').replace('Play video: ', '');
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        box.innerHTML = '';
+        box.appendChild(frame);
+        stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        frame.focus();
+      });
+    }
+
     /* Read more. The button hides itself when the text already fits */
     var mores = page.querySelectorAll('.ard-more');
     function fit() {
@@ -874,6 +980,128 @@
     })(cars[c]);
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html",
+      "name": "Display Ads",
+      "description": "Targeted display advertising to the most captive audiences in HR.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#service"
+      },
+      "video": [
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-LvWE12U_L5o"
+        },
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-CioD9BxBcys"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Display Ads",
+          "item": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#service",
+      "name": "Display Ads",
+      "description": "Targeted display advertising to the most captive audiences in HR.",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Display Ads",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Display Ads on HR.com (On-Site)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HR.com Database Retargeting (Off-Site)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-LvWE12U_L5o",
+      "name": "HR Solution Providers: Leverage Ad Retargeting in the HR.com Online Community",
+      "description": "Don’t settle for lousy shopper experiences or wasted marketing dollars.",
+      "uploadDate": "2022-05-25T13:26:02-07:00",
+      "duration": "PT1M6S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/LvWE12U_L5o/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/LvWE12U_L5o",
+      "contentUrl": "https://www.youtube.com/watch?v=LvWE12U_L5o",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-CioD9BxBcys",
+      "name": "HR Solutions Providers: Display Advertising With HR.com",
+      "description": "Connect your HR solutions with HR leaders and decision-makers.",
+      "uploadDate": "2022-06-15T11:32:04-07:00",
+      "duration": "PT1M7S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/CioD9BxBcys/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/CioD9BxBcys",
+      "contentUrl": "https://www.youtube.com/watch?v=CioD9BxBcys",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
   

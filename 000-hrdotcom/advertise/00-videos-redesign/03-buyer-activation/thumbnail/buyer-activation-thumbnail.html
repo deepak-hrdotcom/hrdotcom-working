@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buyer Activation thumbnail</title>
+<!-- YouTube thumbnail (1280x720) and page 4 poster (1200x750, the hero video frame is 16:10) for Video 3, Buyer Activation.
+     Same family as Videos 1-2 (navy, dot grid, Plus Jakarta Sans, a white card with the person breaking out of its top),
+     but its own look: an email window (inbox rows) instead of the player card, an amber glow, a paper plane on a dotted trail
+     (the video's envelope -> paper plane) and an envelope with a heart (opt in).
+     Words: only the video's own words: eyebrow "Buyer Activation Program" (the open) and "It's time to try Email Marketing with HR.com."
+     (beat 3, gradient on "Email Marketing" as in the video).
+     Page 4 safe zone (poster): on desktop the slider photo covers x < 264, y > 397; the play button and "Watch the video" cover x > 720, y > 560.
+     Photo: Freepik 435714416 (licensed stock, not AI), background removed with Magnific.
+     Render: SPDIR=<folder with puppeteer-core> node render-thumb.mjs out -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=block">
+<style>
+  :root {
+    --ink: #16133A; --navy: #17153B; --navy2: #221A4A; --onNavy: #C9C6E4;
+    --c: #A85A00; --cb: #FDB414; --violet: #8A63FF; --red: #EF4A3D; --amber: #FDB414; --green: #94C83D; --cyan: #4AC4D6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0a1f; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 24px; display: grid; gap: 24px; justify-content: start; }
+  .art { position: relative; overflow: hidden; background:
+      radial-gradient(52% 78% at 78% 34%, rgba(253, 180, 20, .42), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(255, 138, 91, .22), transparent 70%),
+      radial-gradient(40% 50% at 30% 0%, rgba(138, 99, 255, .25), transparent 70%),
+      linear-gradient(160deg, #2A1E4E 0%, var(--navy) 50%, #0F0D2C 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .16;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+  #thumb { width: 1280px; height: 720px; }
+  #poster { width: 1200px; height: 750px; }
+
+  .eyebrow { position: absolute; display: flex; align-items: center; gap: 14px; color: var(--onNavy); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .dots { display: flex; gap: 6px; } .dots i { border-radius: 50%; display: block; }
+  .head { position: absolute; color: #fff; font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
+  .grad { background: linear-gradient(90deg, #FFD15C, var(--amber) 45%, #FF8A5B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card { position: absolute; background: #fff; border-radius: 26px; box-shadow: 0 40px 80px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); }
+  .screen { position: absolute; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(80% 95% at 50% 20%, #FFFFFF 0%, #FFF4DA 45%, #FFD877 100%); }
+  .screen::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(168,90,0,.2) 1.3px, transparent 1.5px); background-size: 22px 22px; }
+  .row { position: absolute; display: flex; align-items: center; gap: 12px; }
+  .row .env { flex: none; border-radius: 4px; background: #EADFC8; }
+  .row .lines { display: grid; gap: 7px; } .row .lines i { display: block; height: 9px; border-radius: 5px; background: #EADFC8; }
+  .person { position: absolute; }
+  .badge { position: absolute; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 16px 30px -10px rgba(0,0,0,.55); }
+  svg.fly { position: absolute; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="thumb" class="art"></div>
+<div id="poster" class="art"></div>
+<script>
+const IMG = 'presenter-cutout-2000.png', IW = 2000, IH = 1116;
+// points in the 2000px cutout: top of the hair, centre of the face, head band (breaks out above the card)
+const HEAD_TOP = 58, FACE_X = 800, HEADX = [560, 1010];
+const BRAND4 = ['--red', '--amber', '--green', '--cyan'];
+const el = (p, tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? v + 'px' : v]));
+
+function eyebrow(root, x, y, fs) {
+  const e = el(root, 'div', 'eyebrow', px({ left: x, top: y, fontSize: fs }));
+  const d = el(e, 'span', 'dots'); BRAND4.forEach((c) => el(d, 'i', '', px({ background: `var(${c})`, width: fs * 0.55, height: fs * 0.55 })));
+  el(e, 'span', '', {}, 'Buyer Activation Program');
+}
+// Email window: title strip, inbox rows on the right, the person standing in it with her head above the card.
+function inbox(root, { L, T, W, H, pad, strip, headTop, scale, cx }) {
+  el(root, 'div', 'card', px({ left: L, top: T, width: W, height: H }));
+  const d = el(root, 'div', 'dots', px({ position: 'absolute', left: L + 24, top: T + strip / 2 - 6 }));
+  ['#EF4A3D', '#FDB414', '#94C83D'].forEach((c) => el(d, 'i', '', px({ background: c, width: 12, height: 12 })));
+  el(root, 'div', '', px({ position: 'absolute', left: L + 100, top: T + strip / 2 - 6, width: W * 0.32, height: 12, borderRadius: 6, background: '#EFE8DA' }));
+  const sL = L + pad, sT = T + strip, sW = W - 2 * pad, sB = T + H - pad;
+  const scr = el(root, 'div', 'screen', px({ left: sL, top: sT, width: sW, height: sB - sT }));
+  // faint inbox rows behind her, on the right half of the screen
+  for (let i = 0; i < 6; i++) {
+    const r = el(scr, 'div', 'row', px({ left: sW * 0.6, top: 26 + i * 62, opacity: 0.9 - i * 0.08 }));
+    el(r, 'span', 'env', px({ width: 34, height: 24 }));
+    const ln = el(r, 'span', 'lines'); el(ln, 'i', '', px({ width: 120 - (i % 3) * 18 })); el(ln, 'i', '', px({ width: 80 }));
+  }
+  const s = scale, w = IW * s, h = IH * s, x = cx - FACE_X * s, y = headTop - HEAD_TOP * s;
+  const img = el(root, 'img', 'person', px({ left: x, top: y, width: w, height: h })); img.src = IMG;
+  const sR = sL + sW, hz0 = x + HEADX[0] * s, hz1 = x + HEADX[1] * s;
+  const pts = [[hz0, -2000], [hz1, -2000], [hz1, T], [sR, T], [sR, sB], [sL, sB], [sL, T], [hz0, T]];
+  img.style.clipPath = 'polygon(' + pts.map(([X, Y]) => (X - x) + 'px ' + (Y - y) + 'px').join(',') + ')';
+}
+// paper plane at the end of a dotted cubic trail (same shapes and colors as the video's plane())
+function flight(root, P, s) {
+  const [a, b, c2, d] = P, ang = Math.atan2(d[1] - c2[1], d[0] - c2[0]) * 180 / Math.PI;
+  const svg = el(root, 'div', '', px({ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }));
+  svg.innerHTML = `<svg class="fly" width="100%" height="100%" style="left:0;top:0">
+    <path d="M${a} C${b} ${c2} ${d}" fill="none" stroke="rgba(253,180,20,.75)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <g transform="translate(${d}) rotate(${ang})">
+      <path d="M${s} 0 L${-s * .9} ${-s * .62} L${-s * .42} 0Z" fill="#FDB414"/>
+      <path d="M${s} 0 L${-s * .42} 0 L${-s * .62} ${s * .5}Z" fill="#E39B05"/>
+      <path d="M${s} 0 L${-s * .42} 0 L${-s * .3} ${s * .18}Z" fill="#A85A00"/>
+    </g></svg>`;
+}
+// envelope with a small heart (opt in), in a white circle
+function envBadge(root, x, y, d) {
+  el(root, 'div', 'badge', px({ left: x - d / 2, top: y - d / 2, width: d, height: d }),
+    `<svg width="${d * 0.6}" height="${d * 0.6}" viewBox="0 0 60 60">
+      <rect x="6" y="16" width="48" height="34" rx="5" fill="#E39B05"/>
+      <path d="M6 20 L30 37 L54 20 L54 45 Q54 50 49 50 L11 50 Q6 50 6 45Z" fill="#FDB414"/>
+      <path d="M6 18 L30 35 L54 18 L54 16 L6 16Z" fill="#FFCB52"/>
+      <path d="M44 4c-3.2 0-5 2.6-5 2.6S37.2 4 34 4c-3.4 0-5.5 2.8-5.5 5.6 0 5 10.5 11 10.5 11s10.5-6 10.5-11C49.5 6.8 47.4 4 44 4z" fill="#EF4A3D" stroke="#fff" stroke-width="2.5"/>
+    </svg>`);
+}
+function headline(root, x, y, fs) {
+  el(root, 'div', 'head', px({ left: x, top: y, fontSize: fs }), 'It’s time to try<br><span class="grad">Email Marketing</span><br>with HR.com.');
+}
+
+// ---------- YouTube thumbnail 1280x720 ----------
+{
+  const R = document.getElementById('thumb');
+  eyebrow(R, 74, 196, 20);
+  headline(R, 70, 248, 70);
+  flight(R, [[1196, 470], [1290, 400], [1250, 250], [1214, 132]], 36);
+  inbox(R, { L: 700, T: 204, W: 500, H: 440, pad: 14, strip: 50, headTop: 112, scale: 0.5, cx: 858 });
+  envBadge(R, 700, 548, 92);
+}
+// ---------- Page 4 poster 1200x750 (hero video frame, 16:10) ----------
+{
+  const R = document.getElementById('poster');
+  // v2 (2026-12-17): no text, the page hero already has the title and subtitle beside the video.
+  // Card sits centre-left: clear of the slider photo (x < 264, y > 397) and the play button (x > 720, y > 560 only covers inbox rows).
+  flight(R, [[240, 560], [120, 380], [180, 180], [300, 150]], 34);
+  flight(R, [[870, 430], [1000, 360], [1010, 220], [1090, 150]], 40);
+  inbox(R, { L: 330, T: 196, W: 560, H: 500, pad: 14, strip: 52, headTop: 92, scale: 0.56, cx: 500 });
+  envBadge(R, 330, 480, 96);
+}
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

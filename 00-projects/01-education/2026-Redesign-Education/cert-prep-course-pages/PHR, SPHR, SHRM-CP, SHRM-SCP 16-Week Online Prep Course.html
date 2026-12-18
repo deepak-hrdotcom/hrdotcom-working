@@ -1050,6 +1050,25 @@
     display: block !important;
   }
 
+  /* "Read more" text that finishes the lead's sentence: show it on the same line, same size */
+  .edu-16week-page .edu-feature-body:has(.edu-feature-more--continue.is-open) {
+    display: block !important;
+    font-size: 14.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  .edu-16week-page .edu-feature-body:has(.edu-feature-more--continue.is-open) .edu-feature-lead,
+  .edu-16week-page .edu-feature-more--continue.is-open,
+  .edu-16week-page .edu-feature-more--continue p {
+    display: inline !important;
+    font-size: 14.5px !important;
+    margin: 0 !important;
+  }
+
+  .edu-16week-page .edu-feature-body:has(.edu-feature-more--continue.is-open) .edu-toggle-readmore {
+    display: flex !important;
+  }
+
   .edu-16week-page .edu-toggle-readmore {
     display: inline-flex !important;
     align-items: center !important;
@@ -1549,6 +1568,30 @@
     font-size: 13.5px !important;
     color: #64748B !important;
     margin: 0 !important;
+  }
+
+  .edu-16week-page .edu-col-instructor {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .edu-16week-page .edu-inst-img {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 1.5px solid #E2E8F0 !important;
+  }
+
+  .edu-16week-page .edu-inst-info {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .edu-16week-page .edu-inst-creds {
+    font-size: 12px !important;
+    color: #64748B !important;
   }
 
   .edu-16week-page .edu-col-instructor .edu-inst-name {
@@ -2550,8 +2593,17 @@
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                   </svg>
                 </span>
-                <span class="edu-overview-item-text"><strong>6 study manuals</strong> + <strong>100s of quick-testing
-                    flash cards</strong> (shipped to you)</span>
+                <span class="edu-overview-item-text">2026 learners: 6 study manuals + 100s of quick-testing flashcards shipped to you</span>
+              </li>
+              <li class="edu-overview-item">
+                <span class="edu-check-icon-circle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </span>
+                <span class="edu-overview-item-text">2027 learners: 6 <strong>online</strong> study manuals + 100s of <strong>digital</strong> flashcards</span>
               </li>
               <li class="edu-overview-item">
                 <span class="edu-check-icon-circle">
@@ -2672,7 +2724,7 @@
                   Based on HR.com's proven recipe for successful exam preparation, this online instructor-led course is
                   designed to guide the learner
                 </p>
-                <div class="edu-feature-more">
+                <div class="edu-feature-more edu-feature-more--continue">
                   <p>through the entire process of preparing for a certification exam from the HRCI or SHRM.</p>
                 </div>
                 <button type="button" class="edu-toggle-readmore" onclick="toggleFeatureReadMore(this)"
@@ -2746,7 +2798,7 @@
                 <p class="edu-feature-lead">
                   Annually updated study manuals reflective of the exam functional areas with accompanying flashcards
                 </p>
-                <div class="edu-feature-more">
+                <div class="edu-feature-more edu-feature-more--continue">
                   <p>and over 800 practice test questions that mimic the certification exams.</p>
                 </div>
                 <button type="button" class="edu-toggle-readmore" onclick="toggleFeatureReadMore(this)"
@@ -2781,11 +2833,10 @@
                 </p>
                 <div class="edu-feature-more">
                   <p>We&rsquo;re confident in your success but if your exam doesn&rsquo;t go as planned and you meet the
-                    eligibility requirements below, you&rsquo;ll get a full tuition refund or a free second attempt!</p>
+                    eligibility requirements below, we&rsquo;ll reenroll you in a course retake to help you prepare for a second exam attempt, or refund your course tuition.</p>
                   <ul class="edu-card-bullets">
-                    <li>Attend at least 80% of the live, scheduled sessions.</li>
-                    <li>Score 80% or higher on all practice exams included in the course.</li>
-                    <li>Read the online book "Guide for Successful Exam Preparation" in full.</li>
+                    <li>Attend at least 80% of the live, scheduled lessons.</li>
+                    <li>Score 80% or higher on each of the practice tests included in the program.</li>
                     <li>Take your HRCI or SHRM exam within 90 days of completing the course.</li>
                   </ul>
                 </div>
@@ -2813,7 +2864,7 @@
                   HR.com has consistently achieved exam pass rates greater than 90%, among their student population.
                 </p>
                 <div class="edu-feature-more">
-                  <p>On a national level, typically only 60% of test takers will pass their exam. Thus, HR.com is
+                  <p>On a national level, typically only 65% of test takers will pass their exam. Thus, HR.com is
                     consistently earning a success rate over 30% higher than the national average.</p>
                 </div>
                 <button type="button" class="edu-toggle-readmore" onclick="toggleFeatureReadMore(this)"
@@ -2842,9 +2893,9 @@
                   All HR.com course instructors are certified by HRCI and/or SHRM, and have extensive work experience in
                   adult education,
                 </p>
-                <div class="edu-feature-more">
-                  <p>particularly in human resources and certification exam prep. Instructors provide lectures twice per
-                    week, and can be reached outside of class times for personal guidance and mentoring.</p>
+                <div class="edu-feature-more edu-feature-more--continue">
+                  <p>particularly in human resources and certification exam prep. Instructors can be reached outside of class
+                    times for personal guidance.</p>
                 </div>
                 <button type="button" class="edu-toggle-readmore" onclick="toggleFeatureReadMore(this)"
                   aria-expanded="false">
@@ -2943,7 +2994,7 @@
           <!-- Tier 1: Prime Members -->
           <div class="edu-pricing-card">
             <div class="edu-price-header">
-              <h3 class="edu-card-price">$1065 <small>US + shipping</small></h3>
+              <h3 class="edu-card-price">$1065 <small>US</small></h3>
               <p class="edu-price-membership-label">HR.com Prime members</p>
             </div>
           </div>
@@ -2952,7 +3003,7 @@
           <div class="edu-pricing-card edu-pricing-card-featured">
             <span class="edu-pricing-badge">Popular Choice</span>
             <div class="edu-price-header">
-              <h3 class="edu-card-price">$1155 <small>US + shipping</small></h3>
+              <h3 class="edu-card-price">$1155 <small>US</small></h3>
               <p class="edu-price-membership-label">Bundle and become an HR.com Prime member + enroll in an exam prep
                 course**</p>
             </div>
@@ -2961,7 +3012,7 @@
           <!-- Tier 3: Non-Prime Members -->
           <div class="edu-pricing-card">
             <div class="edu-price-header">
-              <h3 class="edu-card-price">$1365 <small>US + shipping</small></h3>
+              <h3 class="edu-card-price">$1365 <small>US</small></h3>
               <p class="edu-price-membership-label">Non HR.com Prime members</p>
             </div>
           </div>
@@ -2971,7 +3022,7 @@
         <!-- Prime CTA Button -->
         <div class="edu-pricing-bottom-cta">
           <a class="edu-btn-primary" href="https://www.hr.com/en/about_us/premium-workplace-compliance-tool_jnovpwel.html">
-            <span>Check out the HR.com Prime member</span>
+            <span>View HR.com Prime member benefits</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
@@ -2997,8 +3048,8 @@
       <!-- Master Enclosing Card Box for Schedule, CTA and Disclaimers -->
       <div class="edu-enroll-master-card">
 
-        <!-- Unified Global Early Bird Announcement Bar -->
-        <div class="edu-earlybird-global-bar">
+        <!-- Unified Global Early Bird Announcement Bar (hidden per Deepak, 2026-12-10, matches live; delete style="display:none !important" to show) -->
+        <div class="edu-earlybird-global-bar" style="display:none !important" aria-hidden="true">
           <div class="edu-eb-global-content">
             <span class="edu-eb-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -3022,8 +3073,8 @@
         <!-- Cohort Selection Table Rows -->
         <div class="edu-cohort-grid">
 
-          <!-- COHORT 1: GROUP 23 -->
-          <div class="edu-cohort-card" id="g23">
+          <!-- COHORT: GROUP 23 (hidden per Deepak, 2026-12-10; delete style="display:none !important" to show) -->
+          <div class="edu-cohort-card" id="g23" style="display:none !important" aria-hidden="true">
             <div class="edu-cohort-card-body">
               <div class="edu-col-group">
                 <h3 class="edu-cohort-name">Group 23</h3>
@@ -3063,7 +3114,140 @@
                   <a
                     href="/en?t=/domain/checkout/index&amp;productID=1789146671645"
                     class="edu-btn-bundle full-width">
-                    <span>Purchase Course + HR Prime Bundle</span>
+                    <span>Purchase Course + Prime HR Bundle</span>
+                  </a>
+                  <a class="edu-btn-secondary full-width"
+                    href="https://public-cdn.hr.com/system/app/media/rs/2020/3/17/k7vz4heu/og.jpg"
+                    onclick="window.open(this.href, '', 'resizable=no,status=no,location=no,toolbar=no,menubar=no,fullscreen=no,scrollbars=no,dependent=no'); return false;">Map
+                    shipment</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COHORT: GROUP 1 -->
+          <div class="edu-cohort-card" id="g1">
+            <div class="edu-cohort-card-body">
+              <div class="edu-col-group">
+                <h3 class="edu-cohort-name">Group 1</h3>
+              </div>
+
+              <div class="edu-col-schedule">
+                <div class="edu-cohort-dates">January 25, 2027 - May 12, 2027</div>
+                <div class="edu-cohort-schedule">Mondays &amp; Wednesdays</div>
+                <div class="edu-cohort-time">8:00-9:15pm ET</div>
+              </div>
+
+              <div class="edu-col-instructor">
+                <img
+                  src="https://public-cdn.hr.com/remoteimages/website-images/2017_SiteRedesign/images/D%20Braden.jpg"
+                  alt="Debra Braden"
+                  class="edu-inst-img" />
+                <div class="edu-inst-info">
+                  <div class="edu-inst-name">Debra Braden</div>
+                  <div class="edu-inst-creds">SPHR, SHRM-CP</div>
+                </div>
+              </div>
+
+              <div class="edu-col-actions">
+                <div class="edu-cohort-buttons-wrap">
+                  <a
+                    href="/en?t=/domain/checkout/index&amp;productID=1794357185348"
+                    class="edu-btn-primary full-width">
+                    <span>Purchase Course</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </a>
+                  <a
+                    href="/en?t=/domain/checkout/index&amp;productID=1794923762195"
+                    class="edu-btn-bundle full-width">
+                    <span>Purchase Course + Prime HR Bundle</span>
+                  </a>
+                  <a class="edu-btn-secondary full-width"
+                    href="https://public-cdn.hr.com/system/app/media/rs/2020/3/17/k7vz4heu/og.jpg"
+                    onclick="window.open(this.href, '', 'resizable=no,status=no,location=no,toolbar=no,menubar=no,fullscreen=no,scrollbars=no,dependent=no'); return false;">Map
+                    shipment</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COHORT: GROUP 3 -->
+          <div class="edu-cohort-card" id="g3">
+            <div class="edu-cohort-card-body">
+              <div class="edu-col-group">
+                <h3 class="edu-cohort-name">Group 3</h3>
+              </div>
+
+              <div class="edu-col-schedule">
+                <div class="edu-cohort-dates">February 16, 2027 - June 3, 2027</div>
+                <div class="edu-cohort-schedule">Tuesdays &amp; Thursdays</div>
+                <div class="edu-cohort-time">7:00-8:15pm ET</div>
+              </div>
+
+              <div class="edu-col-instructor">
+                <div class="edu-inst-name">To Be Announced</div>
+              </div>
+
+              <div class="edu-col-actions">
+                <div class="edu-cohort-buttons-wrap">
+                  <a
+                    href="/en?t=/domain/checkout/index&amp;productID=1796056855616"
+                    class="edu-btn-primary full-width">
+                    <span>Purchase Course</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </a>
+                  <a
+                    href="/en?t=/domain/checkout/index&amp;productID=1796063655075"
+                    class="edu-btn-bundle full-width">
+                    <span>Purchase Course + Prime HR Bundle</span>
+                  </a>
+                  <a class="edu-btn-secondary full-width"
+                    href="https://public-cdn.hr.com/system/app/media/rs/2020/3/17/k7vz4heu/og.jpg"
+                    onclick="window.open(this.href, '', 'resizable=no,status=no,location=no,toolbar=no,menubar=no,fullscreen=no,scrollbars=no,dependent=no'); return false;">Map
+                    shipment</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COHORT: GROUP 5 -->
+          <div class="edu-cohort-card" id="g5">
+            <div class="edu-cohort-card-body">
+              <div class="edu-col-group">
+                <h3 class="edu-cohort-name">Group 5</h3>
+              </div>
+
+              <div class="edu-col-schedule">
+                <div class="edu-cohort-dates">March 15, 2027 - July 8, 2027</div>
+                <div class="edu-cohort-schedule">Mondays &amp; Thursdays</div>
+                <div class="edu-cohort-time">7:00-8:15pm ET</div>
+              </div>
+
+              <div class="edu-col-instructor">
+                <div class="edu-inst-name">To Be Announced</div>
+              </div>
+
+              <div class="edu-col-actions">
+                <div class="edu-cohort-buttons-wrap">
+                  <a
+                    href="/en?t=/domain/checkout/index&amp;productID=1796138789082"
+                    class="edu-btn-primary full-width">
+                    <span>Purchase Course</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </a>
+                  <a
+                    href="/en?t=/domain/checkout/index&amp;productID=1796162532497"
+                    class="edu-btn-bundle full-width">
+                    <span>Purchase Course + Prime HR Bundle</span>
                   </a>
                   <a class="edu-btn-secondary full-width"
                     href="https://public-cdn.hr.com/system/app/media/rs/2020/3/17/k7vz4heu/og.jpg"
@@ -3079,7 +3263,8 @@
         <!-- Integrated Enrollment Footer (CTA + Policies Inside the Card Box) -->
         <div class="edu-enroll-footer-box">
           <div class="edu-new-classes-cta">
-            <a class="edu-btn-secondary" href="#fc_1771524075634">BE THE FIRST TO SEE NEW CLASSES</a>
+            <button type="button" class="edu-btn-secondary" id="fc_1771524075634" name="fc_1771524075634"
+              onclick="loadPopup('fc_1771524075634')">BE THE FIRST TO SEE NEW CLASSES</button>
           </div>
 
           <div class="edu-policies-text">
@@ -3193,7 +3378,7 @@
             </li>
           </ul>
           <a class="edu-prime-cta-btn" href="https://www.hr.com/en/about_us/premium-workplace-compliance-tool_jnovpwel.html">
-            <span>Check out the HR.com Prime member</span>
+            <span>View HR.com Prime member benefits</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
@@ -3217,13 +3402,13 @@
         aria-label="Customer Testimonials Slider">
         <div class="edu-stories-track" id="eduTestimonialsTrack">
 
-          <!-- Slide 1: Tina -->
+          <!-- Slide 1: Sarah Buckner -->
           <div class="edu-story-slide" data-slide="0">
             <div class="edu-story-card">
               <div class="edu-story-photo-wrap">
                 <img class="edu-story-circle-img"
-                  src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/2022_Certification/images/Tina.jpg"
-                  alt="Tina - HRCI Exam Prep Graduate" width="90" height="90" loading="lazy">
+                  src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/cert-prep-2023/testimonial/Sarah-Buckner.png"
+                  alt="Sarah Buckner" width="90" height="90" loading="lazy">
               </div>
               <div class="edu-story-body">
                 <div class="edu-story-stars">
@@ -3254,26 +3439,28 @@
                   </svg>
                 </div>
                 <p class="edu-story-quote">
-                  &ldquo;I have to be honest that I couldn't have done it without your assistance. HR.com's prep course
-                  and your instruction were amazing and extremely helpful! I am so glad I invested both the time and
-                  money into YOUR product. The classes, the recordings, and the feedback were all so beneficial in my
-                  preparations to face the one-eyed monster they call the PHR exam.&rdquo;
+                  &ldquo;I took the 16 week course and I am proof that if you follow the course syllabus, do the
+                  required reading, attend the class each week, and take all of the tests, you will be well set up for
+                  success. One of the things that was really valuable to me in my journey was utilizing all of the
+                  &#x201C;extras&#x201D; included in this course - boot camps, coach&#x2019;s corners, bonus tutorials. The instructors
+                  helped to answer any additional questions I had. &#x1F60A; All of the hard work paid off for my PASS and it
+                  was SO worth it for this moment!&rdquo;
                 </p>
                 <div class="edu-story-attribution">
-                  <em>&mdash; Tina</em>
-                  <span class="edu-story-cred">PHR Graduate</span>
+                  <em>&mdash; Sarah Buckner</em>
+                  <span class="edu-story-cred">HRCI &amp; SHRM 16-week Live Online Classes</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Slide 2: Monica -->
+          <!-- Slide 2: Steven Salcedo -->
           <div class="edu-story-slide" data-slide="1">
             <div class="edu-story-card">
               <div class="edu-story-photo-wrap">
                 <img class="edu-story-circle-img"
-                  src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/2022_Certification/images/Monica.jpg"
-                  alt="Monica - new SPHR" width="90" height="90" loading="lazy">
+                  src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/cert-prep-2023/testimonial/Steven-Salcedo.png"
+                  alt="Steven Salcedo" width="90" height="90" loading="lazy">
               </div>
               <div class="edu-story-body">
                 <div class="edu-story-stars">
@@ -3304,25 +3491,29 @@
                   </svg>
                 </div>
                 <p class="edu-story-quote">
-                  &ldquo;I just got done my test and I passed! I can't say enough good things about Sara as an
-                  instructor and you as well! Just thought I would share. Thank you for everything and I will, and
-                  already have, recommended hr.com prep class to my peers!&rdquo;
+                  &ldquo;I had a good experience with HR.com&#x2019;s PHR/SPHR prep course. I appreciated the various
+                  scheduling options and found one that worked with my busy work schedule, which was key for me. It
+                  does take time commitment, but I found the course to be a great accountability partner that worked
+                  well for me to stay on target to get through all the materials needed. I utilized all the materials,
+                  which I found to be helpful in understanding the material, along with the flashcards, which served
+                  as a quick reminder of key concepts. The instructor was awesome and was able to bring in real life
+                  examples, which made the material more meaningful.&rdquo;
                 </p>
                 <div class="edu-story-attribution">
-                  <em>&mdash; Monica,</em>
-                  <span class="edu-story-cred">new SPHR</span>
+                  <em>&mdash; Steven Salcedo</em>
+                  <span class="edu-story-cred">HRCI &amp; SHRM 16-week Live Online Classes</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Slide 3: Sharon Dachenhaus -->
+          <!-- Slide 3: Savanna Welch -->
           <div class="edu-story-slide" data-slide="2">
             <div class="edu-story-card">
               <div class="edu-story-photo-wrap">
                 <img class="edu-story-circle-img"
-                  src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/2022_Certification/images/jennifer.jpg"
-                  alt="Sharon Dachenhaus - MSW, LISW-S, PHR" width="90" height="90" loading="lazy">
+                  src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/cert-prep-2023/testimonial/Savanna-Welch.png"
+                  alt="Savanna Welch" width="90" height="90" loading="lazy">
               </div>
               <div class="edu-story-body">
                 <div class="edu-story-stars">
@@ -3353,27 +3544,27 @@
                   </svg>
                 </div>
                 <p class="edu-story-quote">
-                  &ldquo;I just want to thank you for the extra time you and your colleagues are putting in to help us
-                  prepare for the exam. The extra class time on Sunday is just one more opportunity for clarity. The
-                  examples you shared today helped the statistical terminology make more sense. I hope to tune in each
-                  week regardless of the topics. Thanks for going above and beyond. I can tell you love your job and
-                  care about us passing the exam.&rdquo;
+                  &ldquo;I am thankful that I chose hr.com to help prepare for my PHR exam. I was overwhelmed by the
+                  amount of content that I needed to cover ahead of my exam, and hr.com simplified the learning
+                  process and helped me master the material in 6 short months. This course is 100% worth the
+                  investment, not only did I pass my PHR exam on the first try, but I also feel confident that I am a
+                  more well rounded HR professional. Highly recommend!&rdquo;
                 </p>
                 <div class="edu-story-attribution">
-                  <em>&mdash; Sharon Dachenhaus,</em>
-                  <span class="edu-story-cred">MSW, LISW-S, PHR</span>
+                  <em>&mdash; Savanna Welch</em>
+                  <span class="edu-story-cred">HRCI &amp; SHRM 16-week Live Online Classes</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Slide 4: Bary M -->
+          <!-- Slide 4: Claudai Keller -->
           <div class="edu-story-slide" data-slide="3">
             <div class="edu-story-card">
               <div class="edu-story-photo-wrap">
                 <img class="edu-story-circle-img"
-                  src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/2022_Certification/images/BaryM.jpg"
-                  alt="Bary M - new PHR" width="90" height="90" loading="lazy">
+                  src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/cert-prep-2023/testimonial/Claudai-Keller.png"
+                  alt="Claudai Keller" width="90" height="90" loading="lazy">
               </div>
               <div class="edu-story-body">
                 <div class="edu-story-stars">
@@ -3404,16 +3595,14 @@
                   </svg>
                 </div>
                 <p class="edu-story-quote">
-                  &ldquo;I honestly don't think I could've passed the PHR exam without this course. I highly recommend
-                  it, especially for those that need structure and interaction in their studying. Between the workbooks,
-                  flashcards, practice tests, and online classes, there's something for every type of learner. The added
-                  lunch sessions, Sunday sessions, and overall availability and flexibility of the instructors is not
-                  something you're going to find very many other places. I really appreciate what hr.com has to offer
-                  here and I truly believe you will be happy if you take this route!&rdquo;
+                  &ldquo;Signing up with HR.com to get prepared for my PHR exam was the best decision I could have
+                  made. The weekly sessions were well structured, covered all important aspects and the instructor was
+                  very knowledgeable and kept it interesting. I could not have been better prepared and will
+                  definitely use HR.com again for any future certification needs.&rdquo;
                 </p>
                 <div class="edu-story-attribution">
-                  <em>&mdash; Bary M,</em>
-                  <span class="edu-story-cred">new PHR</span>
+                  <em>&mdash; Claudai Keller</em>
+                  <span class="edu-story-cred">HRCI &amp; SHRM 16-week Live Online Classes</span>
                 </div>
               </div>
             </div>
@@ -3502,7 +3691,7 @@
               alt="Recertification - 2026 HRCI Provider" loading="lazy" />
           </div>
           <h3 class="edu-related-name">Recertification</h3>
-          <p class="edu-related-desc">An all access pass for PHR, SPHR, GPHR, PHR-CA, SPHR-CA, and SHRM certification
+          <p class="edu-related-desc">An all-access pass for PHR, SPHR, aPHR, SHRM-CP and SHRM-SCP certification
             credits</p>
           <a class="edu-btn-secondary" href="/en/recertification">
             <span>View more</span>
@@ -3667,7 +3856,7 @@
     var modal = document.getElementById('modalSampleLesson');
     var iframe = document.getElementById('iframeSampleLesson');
     if (modal && iframe) {
-      iframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ"; // or official HR.com lesson embed
+      iframe.src = "https://www.youtube.com/embed/Iy4xkZa4-io"; // same video as the live 16-week page
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
@@ -4004,3 +4193,179 @@
     }, 100);
   })();
 </script>
+<!-- Structured Data (Schema.org JSON-LD) for SEO / AI answer engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://www.hrcertprep.com/#organization",
+      "name": "HR.com HR Certification Exam Preparation",
+      "url": "https://www.hrcertprep.com/",
+      "parentOrganization": { "@type": "Organization", "name": "HR.com", "url": "https://www.hr.com/" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+1-877-472-6648 ext. 102",
+        "email": "certification@hr.com"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#webpage",
+      "url": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep",
+      "name": "16–Week Online Prep Course",
+      "description": "Preparing for the PHR, SPHR, SHRM exams",
+      "isPartOf": { "@type": "WebSite", "name": "HR.com HR Certification Exam Preparation", "url": "https://www.hrcertprep.com/" },
+      "about": { "@id": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#course" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://public-cdn.hr.com/remoteimages/website-images/2024_Siteupdate/education/HRCP_MonitorBooks-cards_2026.webp" },
+      "breadcrumb": { "@id": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hrcertprep.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Prep Courses", "item": "https://www.hrcertprep.com/en/prep-courses" },
+        { "@type": "ListItem", "position": 3, "name": "16–Week Online Prep Course", "item": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep" }
+      ]
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#course",
+      "name": "16–Week Online Prep Course",
+      "description": "Pace your preparations by immersing in the operational and strategic components of this hybrid program.",
+      "url": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep",
+      "image": "https://public-cdn.hr.com/remoteimages/website-images/2024_Siteupdate/education/HRCP_MonitorBooks-cards_2026.webp",
+      "provider": { "@id": "https://www.hrcertprep.com/#organization" },
+      "inLanguage": "en",
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online" },
+      "offers": [
+        { "@type": "Offer", "category": "Paid", "name": "HR.com Prime members", "price": "1065", "priceCurrency": "USD", "url": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#eduPricing" },
+        { "@type": "Offer", "category": "Paid", "name": "Bundle and become an HR.com Prime member + enroll in an exam prep course", "price": "1155", "priceCurrency": "USD", "url": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#eduPricing" },
+        { "@type": "Offer", "category": "Paid", "name": "Non HR.com Prime members", "price": "1365", "priceCurrency": "USD", "url": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep#eduPricing" }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- EMAIL LINK MENU (Dec 2026): clicking any email link shows "Open in email app" / "Copy email address" -->
+<style>
+  .edu-mailmenu { position: absolute !important; z-index: 99999 !important; min-width: 230px !important; background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 10px !important; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important; padding: 6px !important; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important; text-align: left !important; }
+  .edu-mailmenu-addr { display: block !important; padding: 6px 10px 8px !important; margin: 0 0 4px !important; border-bottom: 1px solid #E2E8F0 !important; font-size: 12.5px !important; font-weight: 600 !important; color: #64748B !important; word-break: break-all !important; }
+  .edu-mailmenu-btn { display: flex !important; align-items: center !important; gap: 10px !important; width: 100% !important; padding: 9px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #0F172A !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; text-align: left !important; text-decoration: none !important; text-transform: none !important; letter-spacing: normal !important; box-shadow: none !important; cursor: pointer !important; }
+  .edu-mailmenu-btn:hover, .edu-mailmenu-btn:focus-visible { background: #EFF6FF !important; color: #2563EB !important; outline: none !important; }
+  .edu-mailmenu-btn svg { flex-shrink: 0 !important; color: #2563EB !important; }
+  .edu-mailmenu-btn.is-copied, .edu-mailmenu-btn.is-copied svg { color: #15803D !important; }
+</style>
+<script>
+  (function () {
+    if (window.__eduMailMenu) return;
+    window.__eduMailMenu = true;
+
+    var ICON_MAIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>';
+    var ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    var ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    var menu = null, lastLink = null;
+
+    function closeMenu(returnFocus) {
+      if (!menu) return;
+      menu.parentNode.removeChild(menu);
+      menu = null;
+      if (returnFocus && lastLink) lastLink.focus();
+    }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openMenu(link) {
+      closeMenu(false);
+      lastLink = link;
+      var href = link.getAttribute('href');
+      var address = decodeURIComponent(href.replace(/^mailto:/i, '').split('?')[0]);
+
+      menu = document.createElement('div');
+      menu.className = 'edu-mailmenu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML =
+        '<span class="edu-mailmenu-addr"></span>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="open" role="menuitem">' + ICON_MAIL + '<span>Open in email app</span></button>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="copy" role="menuitem">' + ICON_COPY + '<span>Copy email address</span></button>';
+      menu.querySelector('.edu-mailmenu-addr').textContent = address;
+      document.body.appendChild(menu);
+
+      var r = link.getBoundingClientRect();
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      var left = r.left + window.pageXOffset;
+      var maxLeft = window.pageXOffset + document.documentElement.clientWidth - w - 8;
+      left = Math.max(window.pageXOffset + 8, Math.min(left, maxLeft));
+      var top = r.bottom + window.pageYOffset + 6;
+      if (r.bottom + h + 6 > window.innerHeight && r.top - h - 6 > 0) top = r.top + window.pageYOffset - h - 6;
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
+
+      menu.addEventListener('click', function (e) {
+        var btn = e.target.closest('.edu-mailmenu-btn');
+        if (!btn) return;
+        if (btn.getAttribute('data-act') === 'open') {
+          closeMenu(false);
+          window.location.href = href;
+        } else {
+          copyText(address, function () {
+            btn.classList.add('is-copied');
+            btn.innerHTML = ICON_CHECK + '<span>Copied!</span>';
+            setTimeout(function () { closeMenu(false); }, 1400);
+          });
+        }
+      });
+
+      menu.querySelector('.edu-mailmenu-btn').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (link) {
+        e.preventDefault();
+        if (menu && lastLink === link) { closeMenu(false); return; }
+        openMenu(link);
+        return;
+      }
+      if (menu && !menu.contains(e.target)) closeMenu(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!menu) return;
+      if (e.key === 'Escape') { closeMenu(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var items = menu.querySelectorAll('.edu-mailmenu-btn');
+        var i = Array.prototype.indexOf.call(items, document.activeElement);
+        i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[i].focus();
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('resize', function () { closeMenu(false); });
+  })();
+</script>
+<!-- END EMAIL LINK MENU -->

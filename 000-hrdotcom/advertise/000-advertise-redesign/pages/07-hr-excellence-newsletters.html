@@ -224,9 +224,9 @@
   .ard-page .ard-intro .ard-fmt li { padding: 16px 18px; border-radius: 16px; background: var(--tint); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
   .ard-page .ard-intro .ard-fmt li:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--cb); }
 
-  /* Community newsletters on lavender: a mosaic of two tile kinds that alternate, so no two neighbours look alike.
-     Photo tiles show a bright photo with the text on white beside or below it. Color tiles have no photo, only a line icon,
-     in soft green, navy or white. CHRO Excellence and Small Business are the wide tiles */
+  /* Community newsletters on lavender: every tile has a photo, so the mosaic reads as one set.
+     Each has a line icon on the photo's edge (on the side seam when a tile sits beside its photo). Plain tiles put the text on white, color tiles on soft green or navy.
+     CHRO Excellence and Small Business are the wide tiles */
   .ard-page .ard-nl { padding: 64px 0 72px; }
   .ard-page .ard-mos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
   .ard-page .ard-tile {
@@ -236,21 +236,20 @@
   .ard-page .ard-tile:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #E6E3F0, 0 30px 56px -30px rgba(22, 19, 58, .5); }
   .ard-page .ard-tile__img { position: relative; flex: 0 0 auto; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tint); }
   .ard-page .ard-tile__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
+  .ard-page .ard-tile__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(155deg, rgba(148, 200, 61, .34) 0%, rgba(148, 200, 61, 0) 42%, rgba(229, 16, 105, 0) 58%, rgba(229, 16, 105, .16) 80%, rgba(23, 21, 59, .42) 100%); }
   .ard-page .ard-tile:hover .ard-tile__img img { transform: scale(1.04); }
   .ard-page .ard-tile__t { flex: 1 1 auto; display: flex; flex-direction: column; padding: 24px 24px 26px; }
   .ard-page .ard-tile__title { color: var(--ink) !important; }
   .ard-page .ard-tile__text { margin-top: 8px !important; color: var(--muted) !important; }
-  .ard-page .ard-tile__ic { width: 52px; height: 52px; margin-bottom: 28px; transition: transform .3s var(--ease); }
+  .ard-page .ard-tile__ic { position: relative; width: 52px; height: 52px; margin: -50px 0 14px; background: var(--tint); color: var(--c) !important; box-shadow: 0 0 0 4px var(--ring, #FFFFFF), inset 0 0 0 1.5px var(--cb); transition: transform .3s var(--ease); }
   .ard-page .ard-tile:hover .ard-tile__ic { transform: translateY(-3px) rotate(-4deg); }
-  .ard-page .ard-tile--color .ard-tile__t { justify-content: space-between; min-height: 240px; padding: 26px 26px 28px; }
-  .ard-page .ard-tile--color .ard-tile__title { font-size: 21px !important; line-height: 27px !important; letter-spacing: -0.3px !important; }
-  .ard-page .ard-tile--green { background: linear-gradient(160deg, #E9F5D6 0%, #CBE79F 100%); box-shadow: none; }
-  .ard-page .ard-tile--green .ard-tile__ic { background: #FFFFFF; }
+  .ard-page .ard-tile--green { --ring: #E3F2CC; background: linear-gradient(160deg, #E9F5D6 0%, #CBE79F 100%); box-shadow: none; }
+  .ard-page .ard-tile--green .ard-tile__ic { background: #FFFFFF; color: var(--navy) !important; box-shadow: 0 0 0 4px var(--ring); }
+  .ard-page .ard-tile--navy .ard-tile__ic { background: var(--grad); color: var(--navy) !important; box-shadow: 0 0 0 4px var(--ring); }
   .ard-page .ard-tile--green .ard-tile__text { color: #3A4A3A !important; }
-  .ard-page .ard-tile--navy { background: var(--navy); box-shadow: 0 30px 50px -30px rgba(22, 19, 58, .8); }
+  .ard-page .ard-tile--navy { --ring: var(--navy); background: var(--navy); box-shadow: 0 30px 50px -30px rgba(22, 19, 58, .8); }
   .ard-page .ard-tile--navy .ard-tile__title { color: #FFFFFF !important; }
   .ard-page .ard-tile--navy .ard-tile__text { color: var(--on-navy) !important; }
-  .ard-page .ard-tile--white .ard-tile__ic { background: var(--tint); color: var(--c) !important; box-shadow: inset 0 0 0 1.5px var(--cb); }
   .ard-page .ard-tile--lead .ard-tile__title { font-size: 24px !important; line-height: 30px !important; letter-spacing: -0.5px !important; }
   .ard-page .ard-tile--lead .ard-tile__text { font-size: 16px !important; line-height: 26px !important; }
 
@@ -369,8 +368,17 @@
     .ard-page .ard-tile--rev { flex-direction: row-reverse; }
     .ard-page .ard-tile--wide .ard-tile__img { flex: 0 0 52%; aspect-ratio: auto; }
     .ard-page .ard-tile--wide .ard-tile__t { justify-content: center; padding: 36px 40px; }
+    .ard-page .ard-tile--wide .ard-tile__ic { position: absolute; z-index: 2; top: 40px; left: calc(52% - 26px); margin: 0; }
+    .ard-page .ard-tile--rev .ard-tile__ic { left: auto; right: calc(52% - 26px); }
     .ard-page .ard-fmtrow__copy { padding: 36px 36px 34px; }
     .ard-page .ard-say__track { margin: 28px -32px 0; padding: 6px 32px 24px; scroll-padding: 0 32px; grid-auto-columns: 46%; }
+  }
+  /* Two-column mosaic: Talent Acquisition fills a whole row, so it sits beside its photo like the wide tiles */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .ard-page .ard-mos > li:nth-child(6) { flex-direction: row; min-height: 340px; }
+    .ard-page .ard-mos > li:nth-child(6) .ard-tile__img { flex: 0 0 52%; aspect-ratio: auto; }
+    .ard-page .ard-mos > li:nth-child(6) .ard-tile__t { justify-content: center; padding: 36px 40px; }
+    .ard-page .ard-mos > li:nth-child(6) .ard-tile__ic { position: absolute; z-index: 2; top: 40px; left: calc(52% - 26px); margin: 0; }
   }
   @media (min-width: 1024px) {
     .ard-page .ard-hero { padding: 72px 0 152px; }
@@ -426,7 +434,7 @@
       <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
         <ol>
           <li><span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><a href="/en/about_us/advertise">Marketing with HR.com</a></li>
-          <li aria-current="page"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>HR Excellence Newsletters</li>
+          <li aria-current="page"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Newsletters by HR.com</li>
         </ol>
       </nav>
       <h1 id="ard-hero-title" class="ard-hero__title ard-t-display ard-rise"><em>Newsletters</em> by HR.com</h1>
@@ -455,12 +463,12 @@
 <section class="ard-intro" aria-labelledby="ard-eb-title">
   <div class="ard-wrap">
     <div class="ard-intro__card">
-      <div class="ard-intro__img"><img src="https://media-cdn.hr.com/media.hr.com/marketing-solutions/ebulletin-newsletter-graphic.webp" alt="HR.com Weekly General Ebulletin graphic" width="600" height="600" loading="lazy" /></div>
+      <div class="ard-intro__img"><img src="https://media-cdn.hr.com/2026/ebulletin-newsletter-graphic-v4.webp" alt="HR.com Weekly General Ebulletin graphic" width="600" height="600" loading="lazy" /></div>
       <div class="ard-intro__copy">
         <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <h2 id="ard-eb-title" class="ard-h2 ard-t-h2">HR.com Weekly General Ebulletin</h2>
         <h3 class="ard-intro__sub">Maximize your footprint</h3>
-        <p class="ard-intro__text ard-t-body">Connect with thousands of HR decision-makers through this comprehensive weekly General Ebulletin and showcase your brand, products, and services to the full spectrum of HR professionals across all disciplines and areas of expertise.</p>
+        <p class="ard-intro__text ard-t-body">Connect with thousands of HR decision-makers (500,000+) through this comprehensive weekly General Ebulletin and showcase your brand, products, and services to the full spectrum of HR professionals across all disciplines and areas of expertise.</p>
         <p class="ard-cap ard-t-caption">Advertising Formats Available</p>
         <ul class="ard-fmt">
           <li><span class="ard-disc" aria-hidden="true">1</span><p><strong class="ard-fmt__title">Premium Ad</strong><span class="ard-fmt__text ard-t-body" style="display:block">Position your message at the top of the newsletter, ensuring maximum visibility and engagement from the moment readers open the edition.</span></p></li>
@@ -479,9 +487,10 @@
     <ul class="ard-mos">
       <li class="ard-tile ard-tile--wide ard-tile--lead">
         <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-chro.jpg" alt="" width="960" height="780" loading="lazy" /></div>
-        <div class="ard-tile__t"><h3 class="ard-tile__title ard-t-h3">CHRO Excellence</h3><p class="ard-tile__text ard-t-body">The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></div>
+        <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M10.5 12.5v2h3v-2"/></svg></span><h3 class="ard-tile__title ard-t-h3">CHRO Excellence</h3><p class="ard-tile__text ard-t-body">The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></div>
       </li>
       <li class="ard-tile ard-tile--color ard-tile--green">
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-benefits.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t">
           <span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.4-9.6C1.3 7.4 3.4 4 6.9 4c2 0 3.7 1.1 5.1 3 1.4-1.9 3.1-3 5.1-3 3.5 0 5.6 3.4 4.3 6.9-1.9 5-9.4 9.6-9.4 9.6z"/><path d="M3.5 12.5h4.2l1.6-3 2.6 6 1.6-3h6.8"/></svg></span>
           <div><h3 class="ard-tile__title ard-t-h3">Employee Benefits &amp; Wellness Excellence</h3><p class="ard-tile__text ard-t-body">Covering the programs, policies, and trends that help organizations support employee health, financial security, and overall well-being.</p></div>
@@ -489,9 +498,10 @@
       </li>
       <li class="ard-tile">
         <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-hx.jpg" alt="" width="800" height="500" loading="lazy" /></div>
-        <div class="ard-tile__t"><h3 class="ard-tile__title ard-t-h3">Human Experience Excellence</h3><p class="ard-tile__text ard-t-body">Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></div>
+        <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6.2 4.5 2.2 4.5 5"/></svg></span><h3 class="ard-tile__title ard-t-h3">Human Experience Excellence</h3><p class="ard-tile__text ard-t-body">Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></div>
       </li>
       <li class="ard-tile ard-tile--color ard-tile--navy">
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-leadership.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t">
           <span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.6 9 2.6 12 0v-5"/><path d="M22 9v6"/></svg></span>
           <div><h3 class="ard-tile__title ard-t-h3">Leadership &amp; Employee Development Excellence</h3><p class="ard-tile__text ard-t-body">Where learning meets business impact&mdash;covering reskilling, coaching, and workforce readiness for L&amp;D leaders and corporate trainers.</p></div>
@@ -499,9 +509,10 @@
       </li>
       <li class="ard-tile">
         <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-payroll.jpg" alt="" width="800" height="500" loading="lazy" /></div>
-        <div class="ard-tile__t"><h3 class="ard-tile__title ard-t-h3">Payroll, HRIS &amp; Workforce Management Excellence</h3><p class="ard-tile__text ard-t-body">More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></div>
+        <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v6M18 9v6"/></svg></span><h3 class="ard-tile__title ard-t-h3">Payroll, HRIS &amp; Workforce Management Excellence</h3><p class="ard-tile__text ard-t-body">More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></div>
       </li>
       <li class="ard-tile ard-tile--color ard-tile--white">
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-ta.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t">
           <span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5"/><circle cx="10.5" cy="8.8" r="2.2"/><path d="M6.8 14.2a4.4 4.4 0 0 1 7.4 0"/></svg></span>
           <div><h3 class="ard-tile__title ard-t-h3">Talent Acquisition Excellence</h3><p class="ard-tile__text ard-t-body">Your front-row seat to hiring evolution&mdash;from employer branding to AI-driven recruiting&mdash;keeping TA leaders competitive.</p></div>
@@ -509,7 +520,7 @@
       </li>
       <li class="ard-tile ard-tile--wide ard-tile--rev">
         <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-smallbiz.jpg" alt="" width="960" height="780" loading="lazy" /></div>
-        <div class="ard-tile__t"><h3 class="ard-tile__title ard-t-h3">HR.com&#39;s HR for Small Business Excellence</h3><p class="ard-tile__text ard-t-body">Practical HR guidance for small businesses to build effective practices, support employees, and make informed people decisions.</p></div>
+        <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v9h16v-9"/><path d="M3 10l1.5-6h15L21 10"/><path d="M3 10c0 1.4 1.3 2.5 3 2.5S9 11.4 9 10c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5"/><path d="M10 20v-5h4v5"/></svg></span><h3 class="ard-tile__title ard-t-h3">HR.com&#39;s HR for Small Business Excellence</h3><p class="ard-tile__text ard-t-body">Practical HR guidance for small businesses to build effective practices, support employees, and make informed people decisions.</p></div>
       </li>
     </ul>
     <div class="ard-fmtrow">
@@ -545,7 +556,7 @@
       <li class="ard-why__item">
         <span class="ard-disc ard-why__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.4l4.1 3.8M18 6.4l-4.1 3.8M6 17.6l4.1-3.8M18 17.6l-4.1-3.8"/></svg></span>
         <h3 class="ard-why__title ard-t-h3">Scale</h3>
-        <p class="ard-why__text ard-t-body">Access 400,000+ engaged HR practitioners seeking strategies and solutions.</p>
+        <p class="ard-why__text ard-t-body">Access 500,000+ engaged HR practitioners seeking strategies and solutions.</p>
       </li>
       <li class="ard-why__item">
         <span class="ard-disc ard-why__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M12 6l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/><path d="M8.3 13.8L6.5 21l3.5-1.8 2 2.8 2-2.8 3.5 1.8-1.8-7.2"/></svg></span>
@@ -669,6 +680,134 @@
     })(cars[c]);
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html",
+      "name": "Newsletters by HR.com",
+      "description": "Weekly, targeted newsletters connect you with HR decision-makers specifically seeking talent, leadership, and compliance strategies.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HR Excellence Newsletters",
+          "item": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#service",
+      "name": "HR Excellence Newsletters",
+      "description": "Weekly, targeted newsletters connect you with HR decision-makers specifically seeking talent, leadership, and compliance strategies.",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "HR Excellence Newsletters",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HR.com Weekly General Ebulletin"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "CHRO Excellence"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Employee Benefits & Wellness Excellence"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Human Experience Excellence"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Leadership & Employee Development Excellence"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Payroll, HRIS & Workforce Management Excellence"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Talent Acquisition Excellence"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HR.com’s HR for Small Business Excellence"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
 $designAttribute:helpdesk

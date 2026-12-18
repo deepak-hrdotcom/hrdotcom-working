@@ -1274,7 +1274,7 @@ const creditBlock = (dark) => {
                         <table border="0" cellpadding="0" cellspacing="0" width="100%" class="credit-stack-table">
                             <tr>
                                 <td width="90" align="center" valign="top" class="credit-badge-cell">
-                                    <img alt="HRCI" src="https://media-cdn.hr.com/2026HRCIRecertificationProviderSealNEW_V2.jpg" style="display:inline-block;max-width:90px;width:80px;height:80px;border:0;" width="80" />
+                                    <img alt="HRCI" src="https://media-cdn.hr.com/Emails/2027-HRCI-Recertification-Provider-Seal.jpg" style="display:inline-block;max-width:90px;width:80px;height:80px;border:0;" width="80" />
                                 </td>
                                 <td align="left" valign="top" class="credit-text-cell" style="color:${text};padding-left:14px;padding-top:10px;font-family:'Roboto',Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;font-weight:400">
                                     This Program has been pre-approved for {{CREDIT_VALUE}} toward aPHR®, aPHRi™, PHR®, PHRca®, SPHR®, GPHR®, PHRi™ and SPHRi™ recertification through HR Certification Institute® (HRCI®)

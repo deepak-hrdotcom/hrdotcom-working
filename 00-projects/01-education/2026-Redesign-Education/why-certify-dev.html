@@ -1082,6 +1082,26 @@ body > .ContentArea > .container {
   transition: color 0.2s ease !important;
 }
 
+.edu-uc-page #inlineSuggestedExamCards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  column-gap: 14px !important;
+  align-items: stretch !important;
+}
+
+.edu-uc-page #inlineSuggestedStudyCards .edu-suggested-card p a {
+  font-weight: 800 !important;
+  color: var(--color-primary) !important;
+  background: #FEF3C7 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  text-decoration: none !important;
+}
+
+.edu-uc-page #inlineSuggestedStudyCards .edu-suggested-card p a:hover {
+  text-decoration: underline !important;
+}
+
 .edu-uc-page .edu-suggested-link:hover {
   color: var(--color-primary-hover) !important;
   text-decoration: underline !important;
@@ -1345,6 +1365,17 @@ body > .ContentArea > .container {
   display: flex !important;
   align-items: baseline !important;
   gap: 6px !important;
+}
+.edu-uc-page .edu-uc-price-from {
+  display: block !important;
+  font-size: 12px !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  color: var(--color-text-secondary) !important;
+  margin-bottom: 2px !important;
+}
+.edu-uc-page .edu-uc-cost-card.is-featured .edu-uc-price-from {
+  color: #CBD5E1 !important;
 }
 .edu-uc-page .edu-uc-cost-card-price small {
   font-size: 13px !important;
@@ -2462,10 +2493,10 @@ body > .ContentArea > .container {
   color: #60A5FA !important;
 }
 
-/* 4 Trust Metric Seals Grid (4 on desktop, 2x2 on tablet, 1 on mobile) */
+/* 3 Trust Metric Seals Grid (3 on desktop, 2+1 on tablet, 1 on mobile) */
 .edu-uc-page .edu-uc-seals-grid {
   display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   gap: 12px !important;
   margin-bottom: 36px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -2538,6 +2569,7 @@ body > .ContentArea > .container {
   .edu-uc-page .edu-uc-mag-advisor { flex-direction: column !important; align-items: flex-start !important; }
   .edu-uc-page .edu-uc-info-flow { max-width: 100% !important; }
   .edu-uc-page .edu-uc-seals-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+  .edu-uc-page .edu-uc-seal-card:last-child { grid-column: 1 / -1 !important; }
 }
 
 @media (max-width: 768px) {
@@ -2631,7 +2663,7 @@ body > .ContentArea > .container {
 
         </p>
         <div class="edu-uc-hero-btns">
-          <a href="#prep-options" class="edu-uc-btn edu-uc-btn-primary">
+          <a href="#certification-journey" class="edu-uc-btn edu-uc-btn-primary">
             See How Our Prep Program Works
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -2659,8 +2691,8 @@ body > .ContentArea > .container {
           </div>
           <div class="edu-uc-vidmeta">
             <div>
-              <div class="edu-uc-vidmeta-title">Get a Free Personalized HR Consultation</div>
-              <div class="edu-uc-vidmeta-sub">Certification Advisor Greg Osmond breaks down what&rsquo;s included.</div>
+              <div class="edu-uc-vidmeta-title">View Your HR Certification Options</div>
+              <div class="edu-uc-vidmeta-sub">Certification Advisor Greg Osmond breaks down the pros and cons.</div>
             </div>
           </div>
         </div>
@@ -2689,7 +2721,7 @@ body > .ContentArea > .container {
       <div class="edu-uc-stat4-card edu-reveal edu-reveal-d1">
         <div class="edu-uc-callout-deco">&#128176;</div>
         <div class="edu-uc-callout-title">Earn More &amp; Advance</div>
-        <p class="edu-uc-callout-body">Certified HR leaders command significantly higher compensation and are 2.5x more likely to be promoted to director and VP roles.</p>
+        <p class="edu-uc-callout-body">Certified HR pros enjoy a projected average pay increase of over 30% in five years, based on HRCI, SHRM, BLS and Payscale research.</p>
       </div>
 
       <!-- Card 2: Boost Strategic Expertise -->
@@ -2910,7 +2942,7 @@ body > .ContentArea > .container {
             </div>
 
             <h4 style="font-size: 16px !important; font-weight: 800 !important; color: var(--color-text-primary) !important; margin-bottom: 12px !important;">
-              Here are the suggested exams for you:
+              Based on your exam eligibility, explore your certification options
             </h4>
 
             <div id="inlineSuggestedExamCards">
@@ -2931,7 +2963,6 @@ body > .ContentArea > .container {
                 <p>For individuals performing HR or HR-related duties or pursuing a career in Human Resources (basic working knowledge in HR is recommended).</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link" href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phri-sphri-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2944,7 +2975,6 @@ body > .ContentArea > .container {
                 <p>Focuses on the technical and operational aspects of HR practices, laws and regulations.</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link" href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phri-sphri-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2957,7 +2987,6 @@ body > .ContentArea > .container {
                 <p>For individuals with a work history of at least three years performing strategic level HR or HR-related duties; or for SHRM-CP credential holders who have held the credential for at least three years and are working in, or are in the process of transitioning to, a strategic level role.</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link" href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phri-sphri-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2970,7 +2999,6 @@ body > .ContentArea > .container {
                 <p>Focuses on a higher end of professional design and planning.</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link" href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link" href="/en/hr-cert-prep/phri-sphri-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -3109,7 +3137,7 @@ body > .ContentArea > .container {
             <div class="edu-uc-overlay-card">
               <div class="edu-uc-overlay-icon">&#127942;</div>
               <div class="edu-uc-overlay-title">PHR / SPHR / SHRM</div>
-              <div class="edu-uc-overlay-sub">Professional &amp; Senior Level Certifications &bull; Prep from $480</div>
+              <div class="edu-uc-overlay-sub">Professional &amp; Senior Level Certifications &bull; Prep from $535</div>
               <div class="edu-uc-overlay-btn is-edit">View Professional Prep Options &rarr;</div>
             </div>
           </div>
@@ -3131,13 +3159,14 @@ body > .ContentArea > .container {
                   <h4 class="edu-uc-cost-card-title">Online Instructor-Led Courses</h4>
                   <span class="edu-uc-cost-card-badge">16-Wk or 8-Wk Accelerated | 95.6% pass rate*</span>
                 </div>
-                <div class="edu-uc-cost-card-price">$1065 <small>+ Shipping</small></div>
+                <span class="edu-uc-price-from">Starting at</span>
+                <div class="edu-uc-cost-card-price">$1065</div>
                 <ul class="edu-uc-cost-card-list">
-                  <li><span class="chk">&#10003;</span> <span>35+ hours of instruction by certified HR pro</span></li>
-                  <li><span class="chk">&#10003;</span> <span>6 study manuals</span></li>
-                  <li><span class="chk">&#10003;</span> <span>100s of flashcards</span></li>
-                  <li><span class="chk">&#10003;</span> <span>800+ practice exam questions</span></li>
-                  <li><span class="chk">&#10003;</span> <span>Bonus review sessions</span></li>
+                  <li><span class="chk">&#10003;</span> <span>up to 40 hours of live online instructor led instruction</span></li>
+                  <li><span class="chk">&#10003;</span> <span>digital courseware with audio narration</span></li>
+                  <li><span class="chk">&#10003;</span> <span>100s of online flashcards</span></li>
+                  <li><span class="chk">&#10003;</span> <span>17 online simulated practice tests</span></li>
+                  <li><span class="chk">&#10003;</span> <span>Bonus tutorials and review sessions</span></li>
                 </ul>
               </div>
 
@@ -3147,23 +3176,24 @@ body > .ContentArea > .container {
                   <h4 class="edu-uc-cost-card-title">Self-Paced Online eLearning Program</h4>
                   <span class="edu-uc-cost-card-badge">Anytime 24/7 Access</span>
                 </div>
-                <div class="edu-uc-cost-card-price">$890 <small>+ Shipping</small></div>
+                <span class="edu-uc-price-from">Starting at</span>
+                <div class="edu-uc-cost-card-price">$890</div>
                 <ul class="edu-uc-cost-card-list">
                   <li><span class="chk">&#10003;</span> <span>Interactive eLearning environment</span></li>
-                  <li><span class="chk">&#10003;</span> <span>6 study manuals</span></li>
-                  <li><span class="chk">&#10003;</span> <span>100s of flashcards</span></li>
-                  <li><span class="chk">&#10003;</span> <span>800+ practice exam questions</span></li>
-                  <li><span class="chk">&#10003;</span> <span>Virtual instructor support</span></li>
+                  <li><span class="chk">&#10003;</span> <span>digital courseware with audio narration</span></li>
+                  <li><span class="chk">&#10003;</span> <span>100s of online flashcards</span></li>
+                  <li><span class="chk">&#10003;</span> <span>17 online simulated practice tests</span></li>
+                  <li><span class="chk">&#10003;</span> <span>Virtual coach</span></li>
                 </ul>
               </div>
 
               <!-- Card 3: Materials-Only Preparation -->
               <div class="edu-uc-cost-card">
                 <div class="edu-uc-cost-card-head">
-                  <h4 class="edu-uc-cost-card-title">Materials-Only Preparation</h4>
+                  <h4 class="edu-uc-cost-card-title">Print and digital online version</h4>
                   <span class="edu-uc-cost-card-badge">100% Self-Guided</span>
                 </div>
-                <div class="edu-uc-cost-card-price">$480 <small>+ Shipping</small></div>
+                <div class="edu-uc-cost-card-price">$535 <small>+ Shipping</small></div>
                 <ul class="edu-uc-cost-card-list">
                   <li><span class="chk">&#10003;</span> <span>6 study manuals</span></li>
                   <li><span class="chk">&#10003;</span> <span>100s of flashcards</span></li>
@@ -3185,7 +3215,7 @@ body > .ContentArea > .container {
             <div class="edu-uc-overlay-card">
               <div class="edu-uc-overlay-icon">&#127919;</div>
               <div class="edu-uc-overlay-title">aPHR Track</div>
-              <div class="edu-uc-overlay-sub">Introductory Certification &bull; Prep from $315</div>
+              <div class="edu-uc-overlay-sub">Introductory Certification &bull; Prep from $350</div>
               <div class="edu-uc-overlay-btn is-edit">View aPHR Prep Options &rarr;</div>
             </div>
           </div>
@@ -3207,13 +3237,14 @@ body > .ContentArea > .container {
                   <h4 class="edu-uc-cost-card-title">Online Instructor-Led Courses</h4>
                   <span class="edu-uc-cost-card-badge">10 Weeks | 95.6% pass rate*</span>
                 </div>
-                <div class="edu-uc-cost-card-price">$765 <small>+ Shipping</small></div>
+                <span class="edu-uc-price-from">Starting at</span>
+                <div class="edu-uc-cost-card-price">$765</div>
                 <ul class="edu-uc-cost-card-list">
-                  <li><span class="chk">&#10003;</span> <span>20+ hours of instruction by certified HR pro</span></li>
-                  <li><span class="chk">&#10003;</span> <span>Study manual</span></li>
-                  <li><span class="chk">&#10003;</span> <span>100s of flashcards</span></li>
-                  <li><span class="chk">&#10003;</span> <span>400+ practice exam questions</span></li>
-                  <li><span class="chk">&#10003;</span> <span>Bonus review sessions</span></li>
+                  <li><span class="chk">&#10003;</span> <span>20+ hours of live online instructor led instruction</span></li>
+                  <li><span class="chk">&#10003;</span> <span>digital courseware with audio narration</span></li>
+                  <li><span class="chk">&#10003;</span> <span>100s of online flashcards</span></li>
+                  <li><span class="chk">&#10003;</span> <span>13 online simulated practice tests</span></li>
+                  <li><span class="chk">&#10003;</span> <span>Bonus tutorials and review sessions</span></li>
                 </ul>
               </div>
 
@@ -3223,23 +3254,24 @@ body > .ContentArea > .container {
                   <h4 class="edu-uc-cost-card-title">Self-Paced Online eLearning Program</h4>
                   <span class="edu-uc-cost-card-badge">Anytime 24/7 Access</span>
                 </div>
-                <div class="edu-uc-cost-card-price">$590 <small>+ Shipping</small></div>
+                <span class="edu-uc-price-from">Starting at</span>
+                <div class="edu-uc-cost-card-price">$590</div>
                 <ul class="edu-uc-cost-card-list">
                   <li><span class="chk">&#10003;</span> <span>Interactive eLearning environment</span></li>
-                  <li><span class="chk">&#10003;</span> <span>Study manual</span></li>
-                  <li><span class="chk">&#10003;</span> <span>100s of flashcards</span></li>
-                  <li><span class="chk">&#10003;</span> <span>400+ practice exam questions</span></li>
-                  <li><span class="chk">&#10003;</span> <span>Virtual instructor support</span></li>
+                  <li><span class="chk">&#10003;</span> <span>digital courseware with audio narration</span></li>
+                  <li><span class="chk">&#10003;</span> <span>100s of online flashcards</span></li>
+                  <li><span class="chk">&#10003;</span> <span>13 online simulated practice tests</span></li>
+                  <li><span class="chk">&#10003;</span> <span>Virtual coach</span></li>
                 </ul>
               </div>
 
               <!-- Card 3: Materials-Only Preparation -->
               <div class="edu-uc-cost-card">
                 <div class="edu-uc-cost-card-head">
-                  <h4 class="edu-uc-cost-card-title">Materials-Only Preparation</h4>
+                  <h4 class="edu-uc-cost-card-title">Print and digital online version</h4>
                   <span class="edu-uc-cost-card-badge">100% Self-Guided</span>
                 </div>
-                <div class="edu-uc-cost-card-price">$315 <small>+ Shipping</small></div>
+                <div class="edu-uc-cost-card-price">$350 <small>+ Shipping</small></div>
                 <ul class="edu-uc-cost-card-list">
                   <li><span class="chk">&#10003;</span> <span>Print study manual plus online/e-Reader version</span></li>
                   <li><span class="chk">&#10003;</span> <span>100s of flashcards</span></li>
@@ -3264,71 +3296,6 @@ body > .ContentArea > .container {
        Explore HR.com Prep Program Menu
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================================================================
-     SECTION 6 — GREG OSMOND INTRO VIDEO EXPLAINER & ADVISOR DOCK
-================================================================ -->
-<section class="edu-video-sec edu-uc-video-sec" id="greg-video">
-  <div class="edu-uc-wrap">
-
-    <!-- Section Header -->
-    <div class="edu-video-header edu-reveal">
-      <h2 class="edu-video-title">Video: Pros and Cons of Leading Certification <br/>Preparation Options</h2>
-      <p class="edu-video-subtitle">Watch Certification Advisor Greg Osmond break down the real differences between live cohorts, self-paced learning, and study materials.</p>
-    </div>
-
-    <!-- 16:9 Video Frame (Real First Frame as Thumbnail) -->
-    <div class="edu-video-frame edu-uc-video-frame edu-reveal edu-reveal-d1" id="ucGregVideoFrame">
-      <video id="ucGregOsmondVideo" poster="https://public-cdn.hr.com/remoteimages/website-images/2026_siteupdate/certification/intro-video-greg-11-sep-2026.jpg" preload="none" playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;">
-        <source src="https://public-cdn.hr.com/remoteimages/website-images/2026_siteupdate/certification/HR.com_Cert_Prep_-_Complete_Certification_Guide_FINAL.mp4" type="video/mp4">
-        Your browser does not support HTML5 video.
-      </video>
-      <div class="edu-video-overlay edu-uc-video-overlay" id="ucGregVideoOverlay" role="button" tabindex="0" aria-label="Play Greg Osmond Video Explainer">
-        <div class="edu-video-overlay-btn edu-uc-video-overlay-btn">
-          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive Advisor Action Dock (Mirrors Video End Slide) -->
-    <div class="edu-video-advisor-dock edu-reveal edu-reveal-d2">
-      <div class="edu-video-dock-header">
-        <div class="edu-video-dock-title-group">
-          <h3 class="edu-video-dock-title">Talk to a Certification Advisor</h3>
-          <span class="edu-video-dock-tag">Free consultation. No obligation.</span>
-        </div>
-        <div class="edu-video-dock-advisor">
-          <span class="edu-video-dock-avatar-dot"></span>
-          <span><strong>Greg Osmond</strong> &mdash; HR Certification Advisor</span>
-        </div>
-      </div>
-
-      <div class="edu-video-dock-actions">
-        <a class="edu-video-dock-chip" href="mailto:gosmond@hr.com">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-          <span>gosmond@hr.com</span>
-        </a>
-        <a class="edu-video-dock-chip" href="tel:18774726648">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span>1.877.472.6648 ext. 116</span>
-        </a>
-        <a class="edu-video-dock-btn-primary" href="/en/hr-cert-prep/book-a-call/">
-          <span>Book Free 15-Min Advisor Call</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
     </div>
 
   </div>
@@ -3366,7 +3333,7 @@ body > .ContentArea > .container {
             <h3 class="edu-uc-info-card-title">Research Institutes</h3>
           </div>
           <p class="edu-uc-info-card-desc">
-       <a href="/en/hr-cert-prep/certification-guidelines">  Compare HRCI and SHRM requirements</a> to select your ideal credential.
+            View our <a href="/en/hr-cert-prep/certification-guidelines">HRCI and SHRM comparison chart</a> to understand the requirements and select your ideal credential.
           </p>
         </div>
       </div>
@@ -3541,7 +3508,7 @@ body > .ContentArea > .container {
         </a>
 
         <!-- Card 2: Chapter 2 -->
-        <a href="/en/resources_001/geth-facts-on-hr-certification_mvut1la4.html" class="edu-uc-res-card">
+        <a href="/en/resources_001/get-the-facts-on-hr-certification_mvut1la4.html" class="edu-uc-res-card">
           <div class="edu-uc-res-card-img">
             <img src="https://public-cdn.hr.com/remoteimages/website-images/2026_siteupdate/certification/article-02-get-facts.jpg" alt="The Facts on HR Certification" />
           </div>
@@ -3697,7 +3664,6 @@ body > .ContentArea > .container {
             <li><strong>Higher Compensation:</strong> Certified HR professionals earn an average of $10,000&ndash;$20,000+ more per year.</li>
             <li><strong>Increased Job Opportunities:</strong> Top employers filter resumes by credential status.</li>
             <li><strong>Improved Job Performance:</strong> Deepens practical mastery of federal laws, compliance, and strategic HR management.</li>
-            <li><strong>Faster Promotion:</strong> Certified professionals are 2.5&times; more likely to be promoted to executive roles.</li>
           </ul>
         </div>
       </div>
@@ -3792,15 +3758,6 @@ body > .ContentArea > .container {
         </div>
 
         <div class="edu-uc-seal-card">
-          <div class="edu-uc-seal-icon is-star">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-          </div>
-          <span>4.9/5 Rating (10,000+ Students)</span>
-        </div>
-
-        <div class="edu-uc-seal-card">
           <div class="edu-uc-seal-icon is-guarantee">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -3879,7 +3836,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (selectedYoe === '< 1 year' || selectedYoe === '<1 year' || selectedYoe === '0-1 year') {
         var aphr = document.getElementById('inlineCardAPHR');
         if (aphr) aphr.style.display = 'block';
-      } else if (selectedYoe === '1-2 year' || selectedYoe === '2-4 year') {
+      } else if (selectedYoe === '1-2 year' || selectedYoe === '2-4 year' ||
+        (selectedYoe === '4-5 year' && selectedEduc === "Bachelor's Degree") ||
+        (selectedYoe === '5-7 year' && selectedEduc === 'Other or No educational degrees or Diplomas')) {
         var phr = document.getElementById('inlineCardPHR');
         var shrmcp = document.getElementById('inlineCardSHRMCP');
         if (phr) phr.style.display = 'block';
@@ -4443,4 +4402,185 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 </script>
 
+<!-- Structured Data (Schema.org JSON-LD) for SEO / AI answer engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://www.hrcertprep.com/#organization",
+      "name": "HR.com HR Certification Exam Preparation",
+      "url": "https://www.hrcertprep.com/",
+      "parentOrganization": { "@type": "Organization", "name": "HR.com", "url": "https://www.hr.com/" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+1-877-472-6648 ext. 102",
+        "email": "certification@hr.com"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hrcertprep.com/en/why-certify#webpage",
+      "url": "https://www.hrcertprep.com/en/why-certify",
+      "name": "HR Certification: What You NEED to Know",
+      "description": "Discover the career benefits, the key choices to make, and valuable resources",
+      "isPartOf": { "@type": "WebSite", "name": "HR.com HR Certification Exam Preparation", "url": "https://www.hrcertprep.com/" },
+      "about": { "@id": "https://www.hrcertprep.com/#organization" },
+      "breadcrumb": { "@id": "https://www.hrcertprep.com/en/why-certify#breadcrumb" },
+      "video": { "@id": "https://www.hrcertprep.com/en/why-certify#hero-video" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hrcertprep.com/en/why-certify#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hrcertprep.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Why Certify", "item": "https://www.hrcertprep.com/en/why-certify" }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hrcertprep.com/en/why-certify#hero-video",
+      "name": "View Your HR Certification Options",
+      "description": "Certification Advisor Greg Osmond breaks down the pros and cons.",
+      "thumbnailUrl": "https://public-cdn.hr.com/remoteimages/website-images/2026_siteupdate/certification/intro-video-greg-11-sep-2026.jpg",
+      "contentUrl": "https://public-cdn.hr.com/remoteimages/website-images/2026_siteupdate/certification/HR.com_Cert_Prep_-_Complete_Certification_Guide_FINAL.mp4",
+      "uploadDate": "2026-09-11",
+      "publisher": { "@id": "https://www.hrcertprep.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.hrcertprep.com/en/why-certify#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What are the primary HR certification providers and options?", "acceptedAnswer": { "@type": "Answer", "text": "The two main organizations offering recognized HR certification are the Society for Human Resource Management (SHRM) and the HR Certification Institute (HRCI). SHRM offers the SHRM-CP (Certified Professional) and SHRM-SCP (Senior Certified Professional). HRCI offers the aPHR (Associate), PHR (Professional), SPHR (Senior Professional), and international designations (PHRi, SPHRi)." } },
+        { "@type": "Question", "name": "What percent of HR professionals are certified?", "acceptedAnswer": { "@type": "Answer", "text": "Payscale surveys indicate approximately 34.2% of HR professionals hold at least one certification. Among senior HR leaders (Managers, Directors, VPs, CHROs), certification rates exceed 50%." } },
+        { "@type": "Question", "name": "What are the main advantages of having HR certification?", "acceptedAnswer": { "@type": "Answer", "text": "The primary documented career advantages include: Higher Compensation: Certified HR professionals earn an average of $10,000–$20,000+ more per year. Increased Job Opportunities: Top employers filter resumes by credential status. Improved Job Performance: Deepens practical mastery of federal laws, compliance, and strategic HR management." } },
+        { "@type": "Question", "name": "How long does it take to prepare for an HR certification exam?", "acceptedAnswer": { "@type": "Answer", "text": "We recommend a minimum of 4 to 6 months of structured study (approximately 6–8 hours per week) to ensure comprehensive mastery and eliminate exam day anxiety." } },
+        { "@type": "Question", "name": "How does HR recertification work?", "acceptedAnswer": { "@type": "Answer", "text": "HR professionals must recertify every three years to maintain active status, typically by earning 60 pre-approved recertification credits (45 for aPHR) through webcasts, conferences, and courses — or by retaking the exam." } }
+      ]
+    }
+  ]
+}
+</script>
+
 </div><!-- /.edu-uc-page -->
+
+<!-- EMAIL LINK MENU (Dec 2026): clicking any email link shows "Open in email app" / "Copy email address" -->
+<style>
+  .edu-mailmenu { position: absolute !important; z-index: 99999 !important; min-width: 230px !important; background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 10px !important; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important; padding: 6px !important; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important; text-align: left !important; }
+  .edu-mailmenu-addr { display: block !important; padding: 6px 10px 8px !important; margin: 0 0 4px !important; border-bottom: 1px solid #E2E8F0 !important; font-size: 12.5px !important; font-weight: 600 !important; color: #64748B !important; word-break: break-all !important; }
+  .edu-mailmenu-btn { display: flex !important; align-items: center !important; gap: 10px !important; width: 100% !important; padding: 9px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #0F172A !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; text-align: left !important; text-decoration: none !important; text-transform: none !important; letter-spacing: normal !important; box-shadow: none !important; cursor: pointer !important; }
+  .edu-mailmenu-btn:hover, .edu-mailmenu-btn:focus-visible { background: #EFF6FF !important; color: #2563EB !important; outline: none !important; }
+  .edu-mailmenu-btn svg { flex-shrink: 0 !important; color: #2563EB !important; }
+  .edu-mailmenu-btn.is-copied, .edu-mailmenu-btn.is-copied svg { color: #15803D !important; }
+</style>
+<script>
+  (function () {
+    if (window.__eduMailMenu) return;
+    window.__eduMailMenu = true;
+
+    var ICON_MAIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>';
+    var ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    var ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    var menu = null, lastLink = null;
+
+    function closeMenu(returnFocus) {
+      if (!menu) return;
+      menu.parentNode.removeChild(menu);
+      menu = null;
+      if (returnFocus && lastLink) lastLink.focus();
+    }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openMenu(link) {
+      closeMenu(false);
+      lastLink = link;
+      var href = link.getAttribute('href');
+      var address = decodeURIComponent(href.replace(/^mailto:/i, '').split('?')[0]);
+
+      menu = document.createElement('div');
+      menu.className = 'edu-mailmenu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML =
+        '<span class="edu-mailmenu-addr"></span>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="open" role="menuitem">' + ICON_MAIL + '<span>Open in email app</span></button>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="copy" role="menuitem">' + ICON_COPY + '<span>Copy email address</span></button>';
+      menu.querySelector('.edu-mailmenu-addr').textContent = address;
+      document.body.appendChild(menu);
+
+      var r = link.getBoundingClientRect();
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      var left = r.left + window.pageXOffset;
+      var maxLeft = window.pageXOffset + document.documentElement.clientWidth - w - 8;
+      left = Math.max(window.pageXOffset + 8, Math.min(left, maxLeft));
+      var top = r.bottom + window.pageYOffset + 6;
+      if (r.bottom + h + 6 > window.innerHeight && r.top - h - 6 > 0) top = r.top + window.pageYOffset - h - 6;
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
+
+      menu.addEventListener('click', function (e) {
+        var btn = e.target.closest('.edu-mailmenu-btn');
+        if (!btn) return;
+        if (btn.getAttribute('data-act') === 'open') {
+          closeMenu(false);
+          window.location.href = href;
+        } else {
+          copyText(address, function () {
+            btn.classList.add('is-copied');
+            btn.innerHTML = ICON_CHECK + '<span>Copied!</span>';
+            setTimeout(function () { closeMenu(false); }, 1400);
+          });
+        }
+      });
+
+      menu.querySelector('.edu-mailmenu-btn').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (link) {
+        e.preventDefault();
+        if (menu && lastLink === link) { closeMenu(false); return; }
+        openMenu(link);
+        return;
+      }
+      if (menu && !menu.contains(e.target)) closeMenu(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!menu) return;
+      if (e.key === 'Escape') { closeMenu(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var items = menu.querySelectorAll('.edu-mailmenu-btn');
+        var i = Array.prototype.indexOf.call(items, document.activeElement);
+        i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[i].focus();
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('resize', function () { closeMenu(false); });
+  })();
+</script>
+<!-- END EMAIL LINK MENU -->

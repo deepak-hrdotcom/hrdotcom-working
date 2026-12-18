@@ -1,0 +1,949 @@
+<meta charset="utf-8">
+<title>Webcasts Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=block">
+<style>
+/* Layout: an editing-suite player for Video 1 (Webcasts). The stage, then the transport bar under it. */
+:root {
+  color-scheme: dark;
+  --bg: #0E0C22;
+  --panel: #17153B;
+  --ink: #F1EFFA;
+  --dim: #C9C6E4;
+  --line: #2F2A5C;
+  --accent: #8A63FF;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); padding: 20px 16px 28px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 14px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; }
+.name { font-weight: 800; font-size: clamp(22px, 3.4vw, 32px); letter-spacing: -0.02em; margin: 0; }
+.meta { color: var(--dim); font-size: 14px; margin: 0; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.bar button { font: 700 14px var(--font); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; cursor: pointer; }
+.bar button:hover { border-color: var(--dim); }
+.bar button:focus-visible, #scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+#play { min-width: 82px; background: var(--ink); color: #0E0C22; border-color: var(--ink); }
+#scrub { flex: 1 1 220px; min-width: 0; accent-color: var(--accent); }
+#time { font: 700 14px var(--font); font-variant-numeric: tabular-nums; color: var(--dim); min-width: 110px; text-align: right; }
+.note { color: var(--dim); font-size: 13px; margin: 0; max-width: 80ch; }
+body.render { padding: 0; }
+body.render .wrap { max-width: none; display: block; }
+body.render .top, body.render .bar, body.render .note { display: none; }
+body.render .stage { width: 1920px; height: 1080px; aspect-ratio: auto; border: 0; border-radius: 0; }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1 class="name">HR.com Webcasts · Video 1</h1>
+    <p class="meta" id="meta">v2 · Drawn in code + licensed stock footage · VO Emma Johnson · UI sound effects (music bed is mixed in at export)</p>
+  </div>
+  <div class="stage"><canvas id="stage" width="1920" height="1080" aria-label="HR.com Webcasts explainer animation"></canvas></div>
+  <div class="bar">
+    <button id="play" type="button">Play</button>
+    <input id="scrub" type="range" min="0" max="115" step="0.01" value="0" aria-label="Scrub timeline">
+    <span id="time">0.00 / 0.00</span>
+    <button id="sound" type="button" aria-pressed="true">Effects on</button>
+    <button id="vo" type="button" aria-pressed="true">Voiceover on</button>
+  </div>
+  <p class="note">The voiceover plays from ../vo/webcasts-vo-v1.mp3, offset by 2.5 s. Stock clip frames load from footage/. Render with ?render=1 (no player loop).</p>
+</div>
+
+<script>
+// =====================================================================================================
+// HR.com advertiser video 1: Webcasts. Clean Tech reference player (CM, SFX, composite) + the storyboard scenes,
+// retimed to the recorded VO. Every frame is a pure function of t; times are seconds.
+// =====================================================================================================
+const CM = (() => {
+  const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const span = (t, a, b) => clamp((t - a) / (b - a));
+  const rotl = (x, k) => (x << k) | (x >>> (32 - k));
+  const hash = (s) => { s = String(s); let h = 0x9e3779b1; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 0x85ebca6b); h ^= h >>> 13; } return h >>> 0; };
+  // xoshiro128** style generator, seeded from a number or string
+  const rng = (seed) => {
+    const s = typeof seed === 'number' ? seed >>> 0 : hash(seed);
+    let a = (s ^ 0xa5a5a5a5) >>> 0, b = (Math.imul(s, 0x27d4eb2d) >>> 0) || 1, c = (0x165667b1 ^ s) >>> 0, d = (rotl(s, 7) >>> 0) || 7;
+    const r = () => { const res = Math.imul(rotl(Math.imul(b, 5), 7), 9) >>> 0; const t = b << 9; c ^= a; d ^= b; b ^= c; a ^= d; c ^= t; d = rotl(d, 11); return res / 4294967296; };
+    for (let i = 0; i < 8; i++) r();
+    r.in = (lo, hi) => lo + r() * (hi - lo);
+    r.pick = (arr) => arr[(r() * arr.length) | 0];
+    return r;
+  };
+  // smooth 1D value noise, roughly -1..1
+  const noise1 = (seed) => { const r = rng(seed), v = Float32Array.from({ length: 256 }, () => r() * 2 - 1); return (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(v[i & 255], v[(i + 1) & 255], u); }; };
+  const ez = {
+    out3: (u) => 1 - Math.pow(1 - u, 3),
+    in3: (u) => u * u * u,
+    inout3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+    outExpo: (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
+    back: (u, s = 1.7) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2)),
+    spring: (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Math.cos(13 * u)),
+  };
+  const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  return { clamp, lerp, span, hash, rng, noise1, ez, layer };
+})();
+
+// =====================================================================================================
+// SFX: synthesized creator-edit sound kit. Plain Web Audio, no files.
+// voiceover mode keeps the music low under narration and plays sounds marked `soft` at 55%.
+// =====================================================================================================
+const SFX = (() => {
+  const SEMI = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
+  const hz = (n) => { if (typeof n === 'number') return n; const m = /^([A-G])(#|b)?(-?\d)$/.exec(n); return 440 * Math.pow(2, (SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] - 4) * 12) / 12); };
+
+  function kit(ac, o = {}) {
+    const VO = !!o.voiceover, SR = ac.sampleRate, T0 = o.from || 0, base = ac.currentTime + (o.lead || 0);
+    // snap every start a little past the sample grid (avoids level spikes on some browsers)
+    const at = (t) => (Math.round((base + (t - T0)) * SR) + 0.3) / SR;
+    const skip = (t, dur) => at(t) + dur < ac.currentTime || (t < T0 - 0.005 && dur < 1.2);
+
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 6; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15;
+    const master = ac.createGain(); master.gain.value = o.master == null ? 0.85 : o.master;
+    comp.connect(master); master.connect(o.dest || ac.destination);
+    const mk = (g) => { const n = ac.createGain(); n.gain.value = g; n.connect(comp); return n; };
+    const bus = { fx: mk(VO ? 0.78 : 0.95), music: mk(VO ? 0.3 : 0.62), amb: mk(0.45) };
+    const duckIn = ac.createGain(); duckIn.connect(bus.music);
+    const DUCKS = [];
+
+    // generated plate-style reverb
+    const verb = ac.createConvolver();
+    { const n = Math.floor(1.5 * SR), ir = ac.createBuffer(2, n, SR);
+      for (let ch = 0; ch < 2; ch++) { const r = CM.rng('plate' + ch), d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < n; i++) { const u = i / n; lp += (0.7 - 0.5 * u) * ((r() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - u, 2.6) * 0.9; } }
+      verb.buffer = ir; }
+    const verbIn = ac.createGain(); verbIn.gain.value = 0.8; verbIn.connect(verb); verb.connect(comp);
+
+    // seeded noise buffers
+    const NB = {};
+    { const n = Math.floor(2 * SR);
+      for (const kind of ['white', 'pink', 'brown']) {
+        const b = ac.createBuffer(1, n, SR), d = b.getChannelData(0), r = CM.rng('nz' + kind); let b0 = 0, b1 = 0, b2 = 0, br = 0;
+        for (let i = 0; i < n; i++) { const w = r() * 2 - 1;
+          if (kind === 'white') d[i] = w;
+          else if (kind === 'pink') { b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0527; d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.18; }
+          else { br = (br + 0.02 * w) / 1.02; d[i] = br * 3.4; } }
+        NB[kind] = b; } }
+
+    const ramp = (param, v, t) => { if (!Array.isArray(v)) { param.setValueAtTime(v, t); return; } param.setValueAtTime(v[0][1], t + v[0][0]); for (let i = 1; i < v.length; i++) param.exponentialRampToValueAtTime(Math.max(1e-3, v[i][1]), t + v[i][0]); };
+    const env = (g, t, peak, dur, a = 0.004, hold = 0) => {
+      a = Math.min(a, dur * 0.9); hold = Math.min(hold, dur - a);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a);
+      if (hold > 0) g.gain.setValueAtTime(peak, t + a + hold);
+      g.gain.exponentialRampToValueAtTime(1e-4, t + dur); g.gain.setValueAtTime(0, t + dur + 0.002);
+    };
+    const level = (p, d) => (p.gain == null ? d : p.gain) * (VO && p.soft ? 0.55 : 1);
+    const route = (node, p, t) => {
+      const pan = ac.createStereoPanner();
+      if (Array.isArray(p.pan)) { pan.pan.setValueAtTime(p.pan[0], t); pan.pan.linearRampToValueAtTime(p.pan[1], t + (p.dur || 0.2)); } else pan.pan.value = CM.clamp(p.pan || 0, -1, 1);
+      node.connect(pan); pan.connect(p.bus === 'music' ? duckIn : bus[p.bus || 'fx']);
+      if (p.verb) { const s = ac.createGain(); s.gain.value = p.verb; pan.connect(s); s.connect(verbIn); }
+    };
+    const filt = (p, t) => { if (!p.filter) return null; const f = ac.createBiquadFilter(); f.type = p.filter; f.Q.value = p.q == null ? 0.9 : p.q; ramp(f.frequency, p.ff == null ? 1200 : p.ff, t); return f; };
+
+    // primitive: oscillator voice. f may be a value or [[dt, hz], ...]
+    function voice(time, p) {
+      const dur = p.dur || 0.2; if (skip(time, dur)) return; const t = at(time);
+      const osc = ac.createOscillator(); osc.type = p.type || 'sine';
+      ramp(osc.frequency, Array.isArray(p.f) ? p.f.map(([d, v]) => [d, hz(v)]) : hz(p.f || 440), t);
+      const g = ac.createGain(); env(g, t, level(p, 0.3), dur, p.a, p.hold);
+      const f = filt(p, t); if (f) { osc.connect(f); f.connect(g); } else osc.connect(g);
+      route(g, p, t); osc.start(t); osc.stop(t + dur + 0.03);
+    }
+    // primitive: noise voice
+    function hiss(time, p) {
+      const dur = p.dur || 0.2; if (skip(time, dur)) return; const t = at(time);
+      const src = ac.createBufferSource(); src.buffer = NB[p.color || 'white']; src.loop = true; if (p.rate) src.playbackRate.value = p.rate;
+      const g = ac.createGain(); env(g, t, level(p, 0.3), dur, p.a, p.hold);
+      const f = filt(p, t); if (f) { src.connect(f); f.connect(g); } else src.connect(g);
+      route(g, p, t); src.start(t, CM.rng('off' + time)() * 1.5); src.stop(t + dur + 0.03);
+    }
+    function duck(t, depth = 0.5, hold = 0.25) { DUCKS.push({ t, depth, hold }); }
+
+    // ---------------- named sounds (creator-edit palette) ----------------
+    const S = {
+      // text slam: a tight low thump with a short papery crack
+      slam: (t, o) => { voice(t, { f: [[0, 150], [0.12, 52]], dur: 0.2, gain: 0.42 * o.g, pan: o.pan, soft: o.soft }); hiss(t, { dur: 0.07, filter: 'lowpass', ff: 2600, gain: 0.22 * o.g, pan: o.pan, soft: o.soft }); hiss(t, { dur: 0.012, filter: 'highpass', ff: 5000, gain: 0.12 * o.g, pan: o.pan, soft: o.soft }); },
+      // big drop: sub boom with a dark tail
+      boom: (t, o) => { voice(t, { f: [[0, 90], [0.08, 52], [1.6, 34]], dur: 1.7, gain: 0.7 * o.g, a: 0.006, hold: 0.12 }); hiss(t, { color: 'brown', dur: 0.6, filter: 'lowpass', ff: [[0, 600], [0.5, 90]], gain: 0.35 * o.g, verb: 0.3 }); duck(t, 0.7, 0.35); },
+      pop: (t, o) => { const f = o.f || 760; voice(t, { f: [[0, f * 1.7], [0.05, f]], dur: 0.08, gain: 0.22 * o.g, pan: o.pan, soft: o.soft }); hiss(t, { dur: 0.01, filter: 'highpass', ff: 4500, gain: 0.08 * o.g, pan: o.pan, soft: o.soft }); },
+      tick: (t, o) => hiss(t, { dur: 0.016, filter: 'bandpass', ff: o.f || 3800, q: 3, gain: 0.32 * o.g, pan: o.pan, soft: o.soft }),
+      click: (t, o) => { hiss(t, { dur: 0.012, filter: 'bandpass', ff: 3200, q: 2, gain: 0.35 * o.g, pan: o.pan }); hiss(t + 0.045, { dur: 0.01, filter: 'bandpass', ff: 2400, q: 2, gain: 0.22 * o.g, pan: o.pan }); },
+      whoosh: (t, o) => { const d = o.dur || 0.35, dir = o.dir || 1; hiss(t, { color: 'pink', dur: d, filter: 'bandpass', ff: [[0, 260], [d * 0.55, o.top || 3200], [d, 520]], q: 0.75, gain: 0.5 * o.g, a: d * 0.55, pan: [-0.7 * dir, 0.7 * dir], verb: 0.12, soft: o.soft }); hiss(t + d * 0.2, { dur: d * 0.6, filter: 'highpass', ff: [[0, 3000], [d * 0.6, 7000]], gain: 0.08 * o.g, a: d * 0.3, pan: [-0.4 * dir, 0.5 * dir], soft: o.soft }); },
+      riser: (t, o) => { const d = o.dur || 0.8; hiss(t, { color: 'pink', dur: d, filter: 'bandpass', ff: [[0, 300], [d, 5200]], q: 1.1, gain: 0.32 * o.g, a: d * 0.96, verb: 0.2, soft: o.soft }); voice(t, { type: 'sawtooth', f: [[0, 110], [d, 440]], dur: d, gain: 0.06 * o.g, a: d * 0.95, filter: 'lowpass', ff: [[0, 400], [d, 2400]], soft: o.soft }); },
+      glitch: (t, o) => { const r = CM.rng('gl' + t); for (let i = 0; i < 9; i++) voice(t + i * 0.021, { type: 'square', f: 180 + r() * 2200, dur: 0.018, gain: 0.07 * o.g, a: 0.001, hold: 0.012, pan: r() * 1.4 - 0.7 }); hiss(t, { dur: 0.2, filter: 'bandpass', ff: [[0, 4000], [0.2, 900]], q: 0.7, gain: 0.18 * o.g }); hiss(t + 0.1, { dur: 0.05, color: 'brown', gain: 0.25 * o.g }); },
+      ping: (t, o) => { voice(t, { f: 'E6', dur: 0.5, gain: 0.16 * o.g, a: 0.003, verb: 0.3, pan: o.pan }); voice(t + 0.11, { f: 'B6', dur: 0.7, gain: 0.14 * o.g, a: 0.003, verb: 0.35, pan: o.pan }); },
+      send: (t, o) => { voice(t, { f: [[0, 520], [0.11, 1500]], dur: 0.13, gain: 0.14 * o.g, pan: o.pan }); hiss(t, { dur: 0.1, filter: 'highpass', ff: [[0, 2000], [0.1, 6000]], gain: 0.07 * o.g, pan: o.pan }); },
+      keys: (t, o) => { const r = CM.rng('k' + t), end = t + (o.dur || 0.4); for (let x = t; x < end; x += 0.055 + r() * 0.035) { hiss(x, { dur: 0.014, filter: 'bandpass', ff: 3200 + r() * 900, q: 3, gain: 0.2 * o.g, pan: o.pan, soft: true }); voice(x, { f: 1900 + r() * 300, dur: 0.012, gain: 0.025 * o.g, pan: o.pan, soft: true }); } },
+      // highlighter / marker swipe: grainy felt drag
+      marker: (t, o) => { const d = o.dur || 0.25, r = CM.rng('m' + t); for (let x = 0; x < d; x += 0.022 + r() * 0.012) hiss(t + x, { dur: 0.03, filter: 'bandpass', ff: 1700 + r() * 900, q: 1.4, gain: 0.16 * o.g * (0.6 + r() * 0.5), pan: o.pan, soft: o.soft }); },
+      strike: (t, o) => { hiss(t, { dur: 0.15, filter: 'bandpass', ff: [[0, 1200], [0.15, 3200]], q: 1.2, gain: 0.3 * o.g, a: 0.02, pan: o.pan }); },
+      tapeStop: (t, o) => { voice(t, { type: 'sawtooth', f: [[0, 196], [0.62, 18]], dur: 0.66, gain: 0.22 * o.g, a: 0.004, hold: 0.3, filter: 'lowpass', ff: [[0, 1800], [0.6, 160]] }); voice(t, { f: [[0, 98], [0.62, 12]], dur: 0.66, gain: 0.3 * o.g, a: 0.004, hold: 0.3 }); hiss(t, { color: 'brown', dur: 0.5, filter: 'lowpass', ff: [[0, 900], [0.5, 120]], gain: 0.18 * o.g }); },
+      stamp: (t, o) => { voice(t, { f: [[0, 160], [0.18, 48]], dur: 0.28, gain: 0.6 * o.g }); hiss(t, { dur: 0.06, filter: 'bandpass', ff: 1300, q: 1.1, gain: 0.4 * o.g }); hiss(t + 0.004, { dur: 0.014, filter: 'highpass', ff: 4200, gain: 0.25 * o.g }); },
+      shimmer: (t, o) => { ['C6', 'E6', 'G6', 'B6', 'D7', 'E7'].forEach((n, i) => voice(t + i * 0.035, { f: n, dur: 0.75, gain: 0.045 * o.g, a: 0.003, verb: 0.45, pan: (i % 2 ? 0.35 : -0.35) })); },
+      sparkle: (t, o) => { const r = CM.rng('sp' + t); for (let i = 0; i < 5; i++) voice(t + i * 0.05, { f: 2400 + r() * 2400, dur: 0.25, gain: 0.03 * o.g, a: 0.002, verb: 0.4, pan: r() * 1.2 - 0.6 }); },
+    };
+    function play(name, t, opts = {}) { const fn = S[name]; if (!fn) throw new Error('unknown sound ' + name); fn(t, Object.assign({}, opts, { g: opts.gain == null ? 1 : opts.gain })); }
+
+    // ---------------- music: half-time beat with bass and soft pad ----------------
+    function music(t0, t1, p = {}) {
+      const bpm = p.bpm || 98, step = 60 / bpm / 4, bar = step * 16, g = p.gain == null ? 1 : p.gain;
+      const roots = p.roots || ['A1', 'F1', 'C2', 'G1'];
+      const pads = p.pads || [['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['C4', 'E4', 'G4'], ['G3', 'B3', 'D4']];
+      let bi = 0;
+      for (let tb = t0; tb < t1 - 0.05; tb += bar, bi++) {
+        const root = roots[bi % roots.length], pad = pads[bi % pads.length], blen = Math.min(bar, t1 - tb);
+        pad.forEach((n, k) => voice(tb, { type: 'triangle', f: n, dur: blen + 0.2, gain: 0.03 * g, a: 0.3, hold: blen - 0.5, filter: 'lowpass', ff: 1100, pan: (k - 1) * 0.35, verb: 0.3, bus: 'music' }));
+        for (let s = 0; s < 16; s++) {
+          const ts = tb + s * step; if (ts >= t1 - 0.02) break;
+          if (s === 0 || s === 10) { voice(ts, { f: [[0, 150], [0.09, 46]], dur: 0.32, gain: 0.5 * g, bus: 'music' }); hiss(ts, { dur: 0.012, filter: 'highpass', ff: 3000, gain: 0.05 * g, bus: 'music' }); }
+          if (s === 4 || s === 12) { hiss(ts, { dur: 0.16, filter: 'bandpass', ff: 1700, q: 0.8, gain: 0.26 * g, verb: 0.25, bus: 'music' }); hiss(ts + 0.008, { dur: 0.05, filter: 'highpass', ff: 4500, gain: 0.1 * g, bus: 'music' }); }
+          if (s % 2 === 0) hiss(ts, { dur: s % 4 === 2 ? 0.05 : 0.028, filter: 'highpass', ff: 7500, gain: (s % 4 === 2 ? 0.06 : 0.035) * g, bus: 'music' });
+          if ([0, 3, 6, 10, 14].includes(s)) voice(ts, { type: 'triangle', f: root, dur: step * 2.6, gain: 0.2 * g, a: 0.006, hold: step, filter: 'lowpass', ff: 380, bus: 'music' });
+        }
+      }
+    }
+    function drone(t0, t1, p = {}) { const d = t1 - t0, g = p.gain == null ? 1 : p.gain; voice(t0, { f: p.note || 'A1', dur: d, gain: 0.12 * g, a: d * 0.4, hold: d * 0.4, bus: 'music' }); hiss(t0, { color: 'pink', dur: d, filter: 'bandpass', ff: 900, q: 0.5, gain: 0.03 * g, a: d * 0.5, hold: d * 0.3, bus: 'amb' }); }
+    function finish() {
+      DUCKS.sort((a, b) => a.t - b.t);
+      for (const e of DUCKS) { const s = at(e.t); if (s + e.hold < ac.currentTime) continue; duckIn.gain.setTargetAtTime(1 - e.depth, Math.max(s, ac.currentTime), 0.008); duckIn.gain.setTargetAtTime(1, s + e.hold, 0.14); }
+    }
+    return { play, voice, hiss, music, drone, duck, finish, hz, vo: VO };
+  }
+  function live(score, from, opts = {}) {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const k = kit(ac, Object.assign({}, opts, { from: from || 0, lead: 0.04 })); score(k); k.finish();
+    return () => { try { ac.close(); } catch (e) {} };
+  }
+  async function render(score, dur, sr = 48000, opts = {}) {
+    const len = Math.ceil(dur * sr), ac = new OfflineAudioContext(2, len, sr);
+    const k = kit(ac, Object.assign({}, opts, { from: 0 })); score(k); k.finish();
+    const buf = await ac.startRendering(), L = buf.getChannelData(0), R = buf.getChannelData(1), inter = new Float32Array(len * 2);
+    let peak = 0; for (let i = 0; i < len; i++) { inter[2 * i] = L[i]; inter[2 * i + 1] = R[i]; peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
+    return { inter, peak, sr, frames: len };
+  }
+  return { kit, live, render, hz };
+})();
+
+// ---------- storyboard UI kit (Webcasts page tokens, Clean Tech helpers recolored) ----------
+const W = 1280, H = 720;
+const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, u) => a + (b - a) * u;
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const ez = {
+  in3: (u) => u * u * u,
+  out3: (u) => 1 - Math.pow(1 - u, 3),
+  inout3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  outExpo: (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
+  back: (u, s = 1.7) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2)),
+};
+const rng = (seed) => { let a = [...String(seed)].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0, 2166136261); return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+// Webcasts page tokens (000-advertise-redesign/pages/03-webcasts-virtual-events.html)
+const C = {
+  mist: '#F4F2FA', paper: '#FFFFFF', ink: '#16133A', navy: '#17153B', navy2: '#221A4A', mute: '#4E4A66', faint: '#8F8AA8', line: '#E4E2EE',
+  c: '#5B2EE0', cb: '#8A63FF', lav: '#C4B2FF', tint: '#F1ECFF', card: '#F7F5FD', onNavy: '#C9C6E4',
+  red: '#EF4A3D', amber: '#FDB414', green: '#94C83D', cyan: '#4AC4D6', ok: '#1F9D55', okSoft: '#E3F5EA', pink: '#E51069',
+};
+const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+const HEAD = (px, w = 800) => `${w} ${px}px ${FONT}`;
+const ITAL = (px, w = 800) => `italic ${w} ${px}px ${FONT}`;
+const BRAND4 = [C.red, C.amber, C.green, C.cyan];
+
+// ---------- UI kit (Clean Tech helpers, recolored) ----------
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const textW = (c, s, font) => { c.save(); c.font = font; c.letterSpacing = '0px'; const w = c.measureText(s).width; c.restore(); return w; };
+const pxOf = (font) => parseFloat(/(\d+)px/.exec(font)[1]);
+function rise(c, s, x, y, font, color, t0, t, o = {}) {
+  const w = textW(c, s, font); if (t < t0) return w;
+  const px = pxOf(font), e = ez.outExpo(span(t, t0, t0 + (o.dur || 0.5)));
+  c.save(); c.beginPath(); c.rect(x - 14, y - px * 1.02, w + 28, px * 1.36); c.clip();
+  c.globalAlpha *= Math.min(1, e * 1.6) * (o.alpha == null ? 1 : o.alpha); c.font = font; c.letterSpacing = '0px'; c.fillStyle = color; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillText(s, x, y + (1 - e) * px * 0.9); c.restore(); return w;
+}
+function pillBehind(c, box, font, p, color, pad = 16) {
+  if (p <= 0) return; const px = pxOf(font); c.save(); c.fillStyle = color; rr(c, box.x - pad, box.y - px * 0.9, (box.w + pad * 2) * ez.outExpo(p), px * 1.16, px * 0.28); c.fill(); c.restore();
+}
+// words: [[text, t0, color?]]; o.pill = { i0, i1, t0, color }
+function riseLine(c, words, x, y, font, color, t, o = {}) {
+  // a pill gets its own padding as extra room around its words, so it never touches the neighbours
+  const pp = o.pill ? (o.pill.pad || 16) : 0, gap = (i) => (o.pill && (i === o.pill.i0 || i === o.pill.i1 + 1) ? pp : 0);
+  const sp = textW(c, ' ', font), ws = words.map((w) => textW(c, w[0], font)), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1) + words.reduce((a, _, i) => a + (i ? gap(i) : 0), 0);
+  let cx = o.align === 'center' ? x - tot / 2 : x; const boxes = [];
+  words.forEach((w, i) => { if (i) cx += gap(i); boxes.push({ x: cx, w: ws[i], y }); cx += ws[i] + sp; });
+  let p = 0;
+  if (o.pill) { const P = o.pill; p = span(t, P.t0, P.t0 + 0.4); if (p > 0) { const b0 = boxes[P.i0], b1 = boxes[P.i1]; pillBehind(c, { x: b0.x, w: b1.x + b1.w - b0.x, y }, font, p, P.color || C.c, P.pad || 16); } }
+  words.forEach(([s, t0, col], i) => { let cc = col || color; if (o.pill && i >= o.pill.i0 && i <= o.pill.i1 && p > 0.5) cc = o.pill.ink || '#fff'; rise(c, s, boxes[i].x, y, font, cc, t0, t, { alpha: o.alpha }); });
+  return boxes;
+}
+const typed = (full, t, a, b) => full.slice(0, Math.floor(full.length * span(t, a, b)));
+function softCard(c, x, y, w, h, r, o = {}) {
+  c.save(); c.shadowColor = o.shadow || 'rgba(22,19,58,0.12)'; c.shadowBlur = o.blur == null ? 44 : o.blur; c.shadowOffsetY = o.offY == null ? 16 : o.offY;
+  c.fillStyle = o.fill || C.paper; rr(c, x, y, w, h, r); c.fill(); c.restore();
+  if (o.border !== false) { c.save(); c.strokeStyle = o.border || 'rgba(22,19,58,0.08)'; c.lineWidth = 1.5; rr(c, x, y, w, h, r); c.stroke(); c.restore(); }
+}
+function label(c, s, x, y, px, color, align = 'left', alpha = 1) {
+  if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; c.font = HEAD(px, 800); c.letterSpacing = Math.round(px * 0.16) + 'px'; c.fillStyle = color; c.textAlign = align; c.fillText(s.toUpperCase(), x, y); c.restore();
+}
+// the brand four-dot mark before an eyebrow label
+function eyebrow(c, text, x, y, px, color, alpha = 1, align = 'left') {
+  if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; c.font = HEAD(px, 800); c.letterSpacing = Math.round(px * 0.18) + 'px';
+  const s = text.toUpperCase(), tw = c.measureText(s).width, r = px * 0.3, gap = px * 0.82, dw = gap * 3 + r * 2, total = dw + px * 0.7 + tw;
+  const x0 = align === 'center' ? x - total / 2 : x;
+  BRAND4.forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(x0 + r + i * gap, y - px * 0.36, r, 0, 7); c.fill(); });
+  c.fillStyle = color; c.textAlign = 'left'; c.fillText(s, x0 + dw + px * 0.7, y); c.restore();
+}
+function checkMark(c, x, y, r, p, fill = C.ok) {
+  if (p <= 0) return; const s = ez.back(clamp(p), 2.2); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = fill; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.24; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-r * 0.42, 0.02 * r); c.lineTo(-r * 0.1, r * 0.32); c.lineTo(r * 0.45, -r * 0.3); c.stroke(); c.restore();
+}
+function cursorArrow(c, x, y, s = 1.4) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 6; c.shadowOffsetY = 2;
+  c.fillStyle = '#111'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 22); c.lineTo(5.5, 17); c.lineTo(9.5, 26); c.lineTo(13, 24.5); c.lineTo(9, 15.5); c.lineTo(16, 15.5); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.stroke(); c.restore();
+}
+function chip(c, s, x, y, px, bg, fg, padX = 16, h = px * 2) {
+  const w = textW(c, s, HEAD(px, 800)) + padX * 2; c.save(); c.fillStyle = bg; rr(c, x, y, w, h, h / 2); c.fill(); c.font = HEAD(px, 800); c.fillStyle = fg; c.textBaseline = 'middle'; c.fillText(s, x + padX, y + h / 2 + px * 0.04); c.restore(); return w;
+}
+function avatar(c, x, y, r, ini, bg, fg, ring = '#fff') {
+  c.save(); c.fillStyle = bg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.lineWidth = Math.max(2, r * 0.1); c.strokeStyle = ring; c.stroke();
+  c.fillStyle = fg; c.font = HEAD(Math.round(r * 0.68), 800); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ini, x, y + r * 0.05); c.restore();
+}
+const AVP = [['JM', C.c, '#fff'], ['AR', C.cyan, C.ink], ['KL', C.amber, C.ink], ['SP', C.red, '#fff'], ['DN', C.green, C.ink], ['TV', C.cb, '#fff']];
+function personIcon(c, cx, cy, s, col) {
+  c.fillStyle = col; c.beginPath(); c.arc(cx, cy - s * 0.2, s * 0.17, 0, 7); c.fill();
+  rr(c, cx - s * 0.27, cy + s * 0.02, s * 0.54, s * 0.4, [s * 0.2, s * 0.2, s * 0.05, s * 0.05]); c.fill();
+}
+// drawn portrait placeholder (the build may swap in a stock photo)
+function drawPerson(c, x, y, r) {
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#E4DCFF'; c.fill(); c.clip();
+  c.fillStyle = C.c; c.beginPath(); c.ellipse(x, y + r * 0.98, r * 0.74, r * 0.55, 0, 0, 7); c.fill();
+  c.fillStyle = '#7A4A2E'; rr(c, x - r * 0.12, y + r * 0.1, r * 0.24, r * 0.32, r * 0.08); c.fill();
+  c.beginPath(); c.ellipse(x, y - r * 0.1, r * 0.3, r * 0.36, 0, 0, 7); c.fill();
+  c.fillStyle = '#24160F'; c.beginPath(); c.ellipse(x, y - r * 0.3, r * 0.36, r * 0.26, 0, Math.PI, 0); c.fill();
+  [[-0.3, -0.18], [0.3, -0.18], [-0.18, -0.5], [0.12, -0.52]].forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx * r, y + dy * r, r * 0.13, 0, 7); c.fill(); });
+  c.fillStyle = '#fff'; rr(c, x - r * 0.16, y + r * 0.44, r * 0.32, r * 0.1, r * 0.05); c.fill();
+  c.restore(); c.save(); c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.restore();
+}
+// the "Your slides" thumbnail from the page's dashboard mockup
+function drawSlide(c, x, y, w, h, o = {}) {
+  c.save(); rr(c, x, y, w, h, o.r || 16); c.clip();
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#2A1F6E'); g.addColorStop(1, C.c); c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.globalAlpha = 0.22; c.fillStyle = C.cyan; c.beginPath(); c.arc(x + w * 0.9, y + h * 0.08, h * 0.5, 0, 7); c.fill();
+  c.fillStyle = C.pink; c.globalAlpha = 0.16; c.beginPath(); c.arc(x + w * 0.05, y + h * 1.05, h * 0.42, 0, 7); c.fill(); c.globalAlpha = 1;
+  if (o.tag) label(c, o.tag, x + w * 0.07, y + h * 0.24, Math.max(16, Math.round(h * 0.09)), 'rgba(255,255,255,0.85)');
+  const by = y + h * (o.tag ? 0.42 : 0.26);
+  c.fillStyle = 'rgba(255,255,255,0.9)'; rr(c, x + w * 0.07, by, w * 0.62, h * 0.07, h * 0.035); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.45)'; rr(c, x + w * 0.07, by + h * 0.13, w * 0.4, h * 0.07, h * 0.035); c.fill();
+  const px = Math.max(14, Math.round(h * 0.085)), lw = textW(c, 'Your logo', HEAD(px, 800)) + px * 1.2, lh = px * 1.7;
+  c.fillStyle = '#fff'; rr(c, x + w - lw - w * 0.04, y + h - lh - h * 0.07, lw, lh, 8); c.fill();
+  c.font = HEAD(px, 800); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText('Your logo', x + w - lw - w * 0.04 + px * 0.6, y + h - lh / 2 - h * 0.07 + 1);
+  c.restore();
+}
+const bez = (p0, p1, p2, p3, u) => { const v = 1 - u; return [v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0], v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]]; };
+function dashedPath(c, pts, p, t, col = 'rgba(91,46,224,0.6)') {
+  if (p <= 0) return; const m = Math.max(2, Math.ceil(pts.length * p));
+  c.save(); c.strokeStyle = col; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([2, 11]); c.lineDashOffset = -t * 40;
+  c.beginPath(); pts.slice(0, m).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();
+}
+function travelDot(c, [x, y], col = C.c) {
+  const g = c.createRadialGradient(x, y, 0, x, y, 30); g.addColorStop(0, 'rgba(91,46,224,0.4)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 30, 0, 7); c.fill();
+  c.fillStyle = col; c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill();
+}
+const gradH = (c, x0, x1, a, b) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+
+// ---------- backgrounds ----------
+function bgLight(c, t) {
+  c.fillStyle = C.mist; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(1090 + Math.sin(t * 0.3) * 60, 70, 0, 1090, 70, 760); g.addColorStop(0, 'rgba(91,46,224,0.11)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(150, 690, 0, 150, 690, 620); g2.addColorStop(0, 'rgba(74,196,214,0.10)'); g2.addColorStop(1, 'rgba(74,196,214,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(22,19,58,0.075)'; const off = (t * 6) % 32;
+  for (let y = 16; y < H; y += 32) for (let x = 16 - off; x < W; x += 32) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+}
+function bgNavy(c, t) {
+  c.fillStyle = C.navy; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(640 + Math.sin(t * 0.25) * 80, -40, 0, 640, -40, 900); g.addColorStop(0, 'rgba(91,46,224,0.55)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(1180, 720, 0, 1180, 720, 560); g2.addColorStop(0, 'rgba(74,196,214,0.16)'); g2.addColorStop(1, 'rgba(74,196,214,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  const g3 = c.createRadialGradient(80, 700, 0, 80, 700, 480); g3.addColorStop(0, 'rgba(229,16,105,0.10)'); g3.addColorStop(1, 'rgba(229,16,105,0)'); c.fillStyle = g3; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,255,0.055)'; const off = (t * 6) % 32;
+  for (let y = 16; y < H; y += 32) for (let x = 16 - off; x < W; x += 32) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+}
+function vignette(c, dark) {
+  const v = c.createRadialGradient(640, 360, 380, 640, 360, 820); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, dark ? 'rgba(0,0,0,0.28)' : 'rgba(22,19,58,0.07)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+// gentle push-in over the beat
+function cam(c, t, dur) { const z = 1 + 0.025 * ez.inout3(span(t, 0, dur)); c.translate(640, 360); c.scale(z, z); c.translate(-640, -360); }
+
+// =====================================================================================================
+// TIMING. VO starts at OFF. Scene times are written as VO word times (seconds in webcasts-vo-v1.mp3, from
+// vo/webcasts-vo-v1.script-aligned.json) and turned into beat-local time with q(v) = v + OFF - beat start.
+// =====================================================================================================
+const OFF = 2.5;
+const V = (v) => v + OFF;           // VO time -> video time
+const BA = {};                      // beat start (video time), filled from BEATS
+const at = (k) => (v) => v + OFF - BA[k];
+function track(K, t) {
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t <= b[0]) { const e = ez.inout3((t - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], e)); } }
+  return K[K.length - 1].slice(1);
+}
+let LOGO = null;
+
+// ---------- stock footage (licensed Freepik clips; 30 fps frames in footage/<name>/0001.jpg, loaded on demand) ----------
+const FOOT = { presenter: 300, meeting: 307, expert: 352, audience: 207 };
+const FCACHE = new Map(), FUSE = [];
+const fkey = (n, i) => n + '/' + String(i).padStart(4, '0');
+function fLoad(n, i) {
+  const k = fkey(n, i); let e = FCACHE.get(k);
+  if (!e) { const img = new Image(); img.src = 'footage/' + k + '.jpg'; e = { img, ok: false }; e.p = img.decode().then(() => { e.ok = true; }).catch(() => {}); FCACHE.set(k, e); if (FCACHE.size > 200) FCACHE.delete(FCACHE.keys().next().value); }
+  return e;
+}
+// clip n at clip time u (s), cover-fit into a rounded rect; falls back to the nearest loaded earlier frame
+function footage(c, n, u, x, y, w, h, r) {
+  const N = FOOT[n], i = 1 + Math.min(N - 1, Math.max(0, Math.floor(u * 30)));
+  FUSE.push([n, i]); let e = fLoad(n, i);
+  if (!RENDER) for (let j = 1; j <= 8 && i + j <= N; j++) fLoad(n, i + j);
+  if (!e.ok) for (let j = i - 1; j >= Math.max(1, i - 45); j--) { const f = FCACHE.get(fkey(n, j)); if (f && f.ok) { e = f; break; } }
+  c.save(); rr(c, x, y, w, h, r); c.clip(); c.fillStyle = C.navy2; c.fillRect(x, y, w, h);
+  if (e.ok) { const iw = e.img.naturalWidth, ih = e.img.naturalHeight, s = Math.max(w / iw, h / ih); c.drawImage(e.img, x + (w - iw * s) / 2, y + (h - ih * s) / 2, iw * s, ih * s); }
+  c.restore();
+}
+
+// =====================================================================================================
+// SCENES (t = seconds from the beat's start)
+// =====================================================================================================
+// 1 · Open (navy)
+// The 2.5 s before the VO: eyebrow, then the headline line by line, then the webcast player slides in with the presenter clip.
+const OPEN_PLAYER = 1.75;
+function sceneOpen(c, t) {
+  const q = at('open'); cam(c, t, 9.6);
+  // webcast player (stock footage) on the right
+  const pe = ez.outExpo(span(t, OPEN_PLAYER, OPEN_PLAYER + 0.8)); if (pe > 0) {
+    c.save(); c.globalAlpha = pe; c.translate((1 - pe) * 90, 0);
+    softCard(c, 676, 150, 528, 352, 24, { shadow: 'rgba(0,0,0,0.4)', blur: 60, offY: 24, border: false });
+    footage(c, 'presenter', t - OPEN_PLAYER, 690, 164, 500, 281, 14);
+    const px = 712, py = 474; c.fillStyle = C.c; c.beginPath(); c.arc(px, py, 15, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(px - 4, py - 7); c.lineTo(px + 7, py); c.lineTo(px - 4, py + 7); c.closePath(); c.fill();
+    const pr = 0.06 + 0.5 * span(t, OPEN_PLAYER, q(7.07) + 0.6); c.fillStyle = '#E4DCFF'; rr(c, 742, py - 4, 340, 8, 4); c.fill(); c.fillStyle = gradH(c, 742, 1082, C.c, C.cyan); rr(c, 742, py - 4, 340 * pr, 8, 4); c.fill();
+    c.fillStyle = '#fff'; c.strokeStyle = C.c; c.lineWidth = 3; c.beginPath(); c.arc(742 + 340 * pr, py, 7, 0, 7); c.fill(); c.stroke();
+    BRAND4.forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(1112 + i * 18, py, 5.5, 0, 7); c.fill(); });
+    c.restore();
+  }
+  // attendees joining around the player
+  [[676, 214], [1206, 196], [1218, 430], [700, 520]].forEach(([x, y], i) => {
+    const t0 = q(4.14) + i * 0.18, s = ez.back(span(t, t0, t0 + 0.45)); if (s <= 0) return; const [ini, bg, fg] = AVP[(i + 1) % 6];
+    c.save(); c.translate(x, y + Math.sin(t * 1.1 + i) * 5); c.scale(s, s); avatar(c, 0, 0, 30, ini, bg, fg, C.navy); c.restore();
+  });
+  eyebrow(c, 'HR.com Webcasts', 92, 206, 20, C.onNavy, span(t, 0.25, 0.65));
+  const F = HEAD(70);
+  riseLine(c, [['Share', 0.7], ['thought', 0.85]], 90, 296, F, '#fff', t);
+  riseLine(c, [['leadership.', 1.1]], 90, 380, F, '#fff', t);
+  const b = riseLine(c, [['Gather', 1.45], ['leads.', 1.6]], 90, 464, F, '#fff', t);
+  const p = ez.inout3(span(t, q(5.5), q(6.1)));
+  if (p > 0) { const x0 = b[0].x, x1 = b[1].x + b[1].w; c.save(); c.beginPath(); c.rect(x0 - 10, 464 - 80, (x1 - x0 + 20) * p, 110); c.clip(); riseLine(c, [['Gather', 0], ['leads.', 0]], 90, 464, F, gradH(c, x0, x1, '#B9A4FF', C.cyan), 9); c.restore(); }
+  const cs = ez.back(span(t, q(1.96), q(1.96) + 0.45), 2); if (cs > 0) {
+    const s = 'A turnkey solution', w = textW(c, s, HEAD(26, 700)) + 92; c.save(); c.translate(90 + w / 2, 556); c.scale(cs, cs);
+    c.fillStyle = '#fff'; rr(c, -w / 2, -29, w, 58, 29); c.fill(); checkMark(c, -w / 2 + 32, 0, 15, 1); c.font = HEAD(26, 700); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 60, 2); c.restore();
+  }
+}
+// 2 · Targeting
+function sceneTarget(c, t) {
+  const q = at('target'); cam(c, t, 4.2);
+  riseLine(c, [['We', q(7.42)], ['target', q(7.58)], ['an', q(7.86)], ['audience', q(8.08)]], 90, 146, HEAD(78), C.ink, t, { pill: { i0: 3, i1: 3, t0: q(8.08) + 0.3 } });
+  const e1 = ez.outExpo(span(t, q(8.9), q(8.9) + 0.5)); if (e1 > 0) {
+    c.save(); c.globalAlpha = e1; c.translate(0, (1 - e1) * 40); softCard(c, 90, 205, 500, 165, 24); label(c, 'Your topic', 124, 250, 19, C.mute);
+    const p = ez.out3(span(t, q(9.05), q(9.85))); c.fillStyle = '#CFC5F0'; rr(c, 124, 288, Math.max(12, 360 * p), 16, 8); c.fill(); c.fillStyle = '#E2DDF3'; rr(c, 124, 318, Math.max(12, 250 * p), 16, 8); c.fill();
+    if (t < q(10.0) && Math.floor(t * 2.4) % 2 === 0) { c.fillStyle = C.c; c.fillRect(130 + 360 * p, 282, 3, 28); }
+    c.restore();
+  }
+  const e2 = ez.outExpo(span(t, q(9.7), q(9.7) + 0.5)); if (e2 > 0) {
+    c.save(); c.globalAlpha = e2; c.translate(0, (1 - e2) * 40); softCard(c, 90, 390, 500, 240, 24); label(c, 'Customer profile', 124, 435, 19, C.mute);
+    [[124, 466, 150], [290, 466, 120], [426, 466, 130], [124, 532, 190], [330, 532, 140]].forEach(([x, y, w], i) => {
+      const t0 = q(9.95) + i * 0.12, k = ez.back(span(t, t0, t0 + 0.4), 2); if (k <= 0) return;
+      c.save(); c.translate(x + w / 2, y + 24); c.scale(k, k); c.fillStyle = C.tint; rr(c, -w / 2, -24, w, 48, 24); c.fill();
+      c.fillStyle = [C.c, C.cb, C.cyan, C.amber, C.green][i]; c.beginPath(); c.arc(-w / 2 + 22, 0, 7, 0, 7); c.fill(); c.fillStyle = '#CFC5F0'; rr(c, -w / 2 + 38, -6, w - 58, 12, 6); c.fill(); c.restore();
+    });
+    c.restore();
+  }
+  const path = Array.from({ length: 30 }, (_, i) => [604 + i * 6, 430]);
+  dashedPath(c, path, span(t, q(10.3), q(10.6)), t);
+  if (t > q(10.6)) travelDot(c, path[Math.floor(((t - q(10.6)) * 0.9 % 1) * 29)]);
+  const e3 = ez.outExpo(span(t, q(8.2), q(8.2) + 0.5)); if (e3 > 0) {
+    c.save(); c.globalAlpha = e3; c.translate((1 - e3) * 60, 0); softCard(c, 790, 205, 400, 425, 24); label(c, 'Target audience', 824, 250, 19, C.mute);
+    const cx = 990, cy = 440; [[150, C.tint], [108, '#E4DCFF'], [66, C.lav], [26, C.c]].forEach(([r, col], i) => { const k = ez.out3(span(t, q(8.3) + i * 0.1, q(8.8) + i * 0.1)); c.fillStyle = col; c.beginPath(); c.arc(cx, cy, r * k, 0, 7); c.fill(); });
+    [-70, 10, 95, 165, 230, 300].forEach((a, i) => {
+      const r0 = i % 2 ? 108 : 150, k = ez.out3(span(t, q(10.35) + i * 0.08, q(10.95) + i * 0.08)); if (k <= 0) return; const rad = lerp(230, r0, k), A = (a * Math.PI) / 180;
+      c.save(); c.globalAlpha *= k; avatar(c, cx + Math.cos(A) * rad, cy + Math.sin(A) * rad, 24, ...AVP[i]); c.restore();
+    });
+    checkMark(c, cx, cy, 24, span(t, q(10.95), q(10.95) + 0.3));
+    c.restore();
+  }
+}
+// 3 · Up a notch
+function sceneNotch(c, t) {
+  const q = at('notch'); cam(c, t, 4.8);
+  [[40, C.lav], [72, C.cb], [104, C.c]].forEach(([h, col], i) => { const k = ez.back(span(t, q(13.0) + i * 0.15, q(13.4) + i * 0.15), 1.6); if (k <= 0) return; c.fillStyle = col; rr(c, 562 + i * 58, 214 - h * k, 44, h * k, 10); c.fill(); });
+  const a = ez.back(span(t, q(13.55), q(13.9)), 2); if (a > 0) { c.save(); c.translate(700, 96); c.scale(a, a); c.strokeStyle = C.c; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, 14); c.lineTo(0, -14); c.moveTo(-11, -3); c.lineTo(0, -14); c.lineTo(11, -3); c.stroke(); c.restore(); }
+  const F = HEAD(90);
+  riseLine(c, [['Take', q(11.92)], ['your', q(12.06)], ['webcast', q(12.22)]], 640, 344, F, C.ink, t, { align: 'center' });
+  riseLine(c, [['programs', q(12.68)], ['up', q(13.12)], ['a', q(13.42)], ['notch,', q(13.58)]], 640, 452, F, C.ink, t, { align: 'center', pill: { i0: 1, i1: 3, t0: q(13.75) } });
+  const k = ez.back(span(t, q(14.42), q(14.42) + 0.45), 2); if (k > 0) {
+    const s = 'HR.com can help', w = textW(c, s, HEAD(32, 800)) + 150; c.save(); c.translate(640, 556); c.scale(k, k);
+    softCard(c, -w / 2, -34, w, 68, 34, { blur: 30, offY: 10 }); BRAND4.forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(-w / 2 + 34 + i * 18, 0, 6.5, 0, 7); c.fill(); });
+    c.font = HEAD(32, 800); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 116, 2); c.restore();
+  }
+}
+// 4 · Community (Isotype)
+const ISO_COLS = (() => { const r = rng('iso'), cols = []; for (let i = 0; i < 100; i++) { const v = r(); cols.push(v < 0.1 ? BRAND4[(r() * 4) | 0] : v < 0.28 ? C.c : v < 0.6 ? C.cb : C.lav); } return cols; })();
+function sceneCommunity(c, t) {
+  const q = at('community'); cam(c, t, 5.2);
+  eyebrow(c, 'Our HR community', 90, 196, 20, C.c, span(t, q(17.0), q(17.3)));
+  rise(c, 'Close to', 90, 272, HEAD(44, 700), C.mute, q(17.92), t);
+  const c0 = q(17.95), c1 = q(18.75), v = 2 * ez.out3(span(t, c0, c1)), done = t >= c1, pop = done ? 1 + 0.08 * Math.sin(Math.PI * span(t, c1, c1 + 0.3)) : 1;
+  if (t > c0) { c.save(); c.translate(84, 470); c.scale(pop, pop); c.font = HEAD(230); c.fillStyle = C.c; c.fillText(done ? '2M' : v.toFixed(1) + 'M', 0, 0); c.restore(); }
+  rise(c, 'HR professionals', 90, 546, HEAD(42, 800), C.ink, q(19.1), t);
+  for (let row = 0; row < 10; row++) for (let col = 0; col < 10; col++) {
+    const i = row * 10 + col, t0 = 0.25 + row * 0.17 + col * 0.015, s = ez.back(span(t, t0, t0 + 0.35), 2); if (s <= 0) continue;
+    const x = 686 + col * 52, y = 140 + row * 52, lit = t > q(18.8) + (i % 7) * 0.05;
+    c.save(); c.translate(x, y); c.scale(s, s); personIcon(c, 0, 0, 46, lit ? ISO_COLS[i] : '#D9D0F7'); c.restore();
+  }
+}
+// 5 · Decision makers, free registration, credits
+function sceneRegister(c, t) {
+  const q = at('register'); cam(c, t, 10.7);
+  riseLine(c, [['Register', q(26.66)], ['for', q(27.02)], ['free.', q(27.26)]], 90, 146, HEAD(78), C.ink, t, { pill: { i0: 2, i1: 2, t0: q(27.4), color: C.ok } });
+  const e = ez.outExpo(span(t, q(23.3), q(23.3) + 0.6)); if (e > 0) {
+    c.save(); c.globalAlpha = e; c.translate(0, (1 - e) * 60);
+    softCard(c, 90, 190, 640, 486, 24);
+    [0, 1, 2].forEach((i) => { c.fillStyle = C.line; c.beginPath(); c.arc(120 + i * 20, 222, 6, 0, 7); c.fill(); });
+    c.font = HEAD(20, 800); c.fillStyle = C.ink; c.fillText('Webcast registration', 190, 229); c.fillStyle = C.line; c.fillRect(90, 250, 640, 1.5);
+    drawSlide(c, 120, 272, 580, 176, { tag: 'Your slides' });
+    [[120, q(26.2), q(26.7)], [420, q(26.7), q(27.2)]].forEach(([x, a, b]) => {
+      c.fillStyle = '#E2DDF3'; rr(c, x, 478, 110, 10, 5); c.fill(); c.fillStyle = C.card; rr(c, x, 500, 280, 58, 12); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
+      const p = ez.out3(span(t, a, b)); if (p > 0) { c.fillStyle = '#CFC5F0'; rr(c, x + 18, 522, 180 * p, 14, 7); c.fill(); }
+    });
+    const ck = q(27.8), click = span(t, ck, ck + 0.2), sc = 1 - 0.06 * Math.sin(Math.PI * click);
+    c.save(); c.translate(245, 612); c.scale(sc, sc); const g = gradH(c, -125, 125, C.pink, C.red); c.fillStyle = g; c.shadowColor = 'rgba(229,16,105,0.45)'; c.shadowBlur = 24; c.shadowOffsetY = 10; rr(c, -125, -32, 250, 64, 32); c.fill(); c.shadowColor = 'transparent';
+    c.font = HEAD(26, 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Register', 0, 2); c.restore();
+    if (t > ck && t < ck + 0.7) { const u = span(t, ck, ck + 0.7); c.strokeStyle = `rgba(229,16,105,${1 - u})`; c.lineWidth = 3; c.beginPath(); c.arc(245, 612, 30 + 50 * u, 0, 7); c.stroke(); }
+    const fk = ez.back(span(t, q(27.4), q(27.4) + 0.4), 2); if (fk > 0) { c.save(); c.translate(445, 612); c.scale(fk, fk); chip(c, 'Free', -46, -22, 22, C.okSoft, C.ok, 22, 44); c.restore(); }
+    c.restore();
+  }
+  const cp = track([[q(26.4), 680, 700], [q(27.2), 640, 650], [q(27.72), 252, 618]], t); if (t > q(26.4)) cursorArrow(c, cp[0], cp[1]);
+  const d = ez.outExpo(span(t, q(21.8), q(21.8) + 0.6)); if (d > 0) {
+    c.save(); c.globalAlpha = d; c.translate((1 - d) * 60, 0); softCard(c, 770, 190, 420, 230, 24);
+    footage(c, 'meeting', t - q(21.8), 784, 204, 392, 160, 14); label(c, 'HR decision makers', 800, 400, 18, C.mute);
+    c.restore();
+  }
+  const m = ez.outExpo(span(t, q(28.54), q(28.54) + 0.6)); if (m > 0) {
+    c.save(); c.globalAlpha = m; c.translate((1 - m) * 60, 0); softCard(c, 770, 440, 420, 236, 24);
+    c.save(); c.translate(842, 566);
+    c.fillStyle = C.red; c.beginPath(); c.moveTo(-26, 10); c.lineTo(-38, 62); c.lineTo(-20, 52); c.lineTo(-8, 66); c.lineTo(2, 14); c.fill();
+    c.fillStyle = C.c; c.beginPath(); c.moveTo(26, 10); c.lineTo(38, 62); c.lineTo(20, 52); c.lineTo(8, 66); c.lineTo(-2, 14); c.fill();
+    c.fillStyle = C.amber; c.beginPath(); c.arc(0, 0, 40, 0, 7); c.fill(); c.strokeStyle = 'rgba(22,19,58,0.25)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 29, 0, 7); c.stroke();
+    c.fillStyle = C.ink; c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 7 : 16, A = -Math.PI / 2 + (i * Math.PI) / 5; c.lineTo(Math.cos(A) * r, Math.sin(A) * r); } c.closePath(); c.fill(); c.restore();
+    label(c, 'Attendees earn', 912, 520, 18, C.mute); c.font = HEAD(32, 800); c.fillStyle = C.ink; c.fillText('Certification', 912, 566); c.fillText('credits', 912, 606);
+    checkMark(c, 1150, 482, 20, span(t, q(29.96), q(29.96) + 0.3));
+    c.restore();
+  }
+}
+// 6 · 400+ registrations
+const REG_C0 = 32.0, REG_C1 = 32.9;
+function sceneRegs(c, t) {
+  const q = at('regs'); cam(c, t, 5.6);
+  eyebrow(c, 'We average', 90, 196, 20, C.c, span(t, q(31.75), q(32.05)));
+  const c0 = q(REG_C0), c1 = q(REG_C1), n = Math.round(400 * ez.out3(span(t, c0, c1))), done = t >= c1, pop = done ? 1 + 0.08 * Math.sin(Math.PI * span(t, c1, c1 + 0.3)) : 1;
+  if (t > c0) { c.save(); c.translate(84, 400); c.scale(pop, pop); c.font = HEAD(200); c.fillStyle = C.c; c.fillText(n + (done ? '+' : ''), 0, 0); c.restore(); }
+  rise(c, 'registrations', 90, 474, HEAD(50, 800), C.ink, q(33.3), t);
+  rise(c, 'spanning the full spectrum', 90, 538, HEAD(30, 600), C.mute, q(34.38), t);
+  rise(c, 'of human capital', 90, 578, HEAD(30, 600), C.mute, q(35.6), t);
+  const e = ez.outExpo(span(t, q(33.6), q(33.6) + 0.5)); if (e <= 0) return;
+  c.save(); c.globalAlpha = e; c.translate((1 - e) * 60, 0); softCard(c, 700, 140, 490, 460, 24); label(c, 'Registrants', 734, 186, 18, C.mute);
+  const cols = [C.c, C.cb, C.cyan, C.green, C.amber], p = span(t, q(34.66), q(35.5));
+  c.save(); rr(c, 734, 212, 422, 26, 13); c.clip(); c.fillStyle = '#EEEAF8'; c.fillRect(734, 212, 422, 26); cols.forEach((col, i) => { const w = 422 / 5, fill = clamp(p * 5 - i); c.fillStyle = col; c.fillRect(734 + i * w, 212, w * fill + 1, 26); }); c.restore();
+  const r = rng('spectrum');
+  for (let i = 0; i < 18; i++) {
+    const col = i % 5, x = 734 + (col + 0.5) * (422 / 5) + (r() - 0.5) * 40, y = 300 + Math.floor(i / 5) * 72 + (r() - 0.5) * 16, t0 = q(34.9) + i * 0.06, k = ez.back(span(t, t0, t0 + 0.4), 2); if (k <= 0) continue;
+    c.save(); c.translate(x, y); c.scale(k, k); const [ini] = AVP[i % 6]; avatar(c, 0, 0, 28, ini, cols[col], col >= 2 ? C.ink : '#fff'); c.restore();
+  }
+  c.restore();
+}
+// 7 · Promotion
+const CHANNELS = [
+  { x: 60, y: 140, sub: 'Weekly', title: ['General Ebulletin'], col: C.red, ink: '#fff', icon: 'mail', v: 44.88, from: [470, 300], to: [420, 205] },
+  { x: 60, y: 440, sub: 'Targeted', title: ['HR Excellence', 'newsletters'], col: C.amber, ink: C.ink, icon: 'news', v: 46.64, from: [470, 400], to: [420, 505] },
+  { x: 860, y: 140, sub: '', title: ['Onsite marketing'], col: C.green, ink: C.ink, icon: 'screen', v: 49.66, from: [810, 300], to: [860, 205] },
+  { x: 860, y: 440, sub: 'Many channels', title: ['Social media'], col: C.cyan, ink: C.ink, icon: 'share', v: 50.88, from: [810, 400], to: [860, 505] },
+];
+function channelIcon(c, kind, x, y, col) {
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 3; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (kind === 'mail') { rr(c, x - 15, y - 11, 30, 22, 4); c.stroke(); c.beginPath(); c.moveTo(x - 13, y - 8); c.lineTo(x, y + 2); c.lineTo(x + 13, y - 8); c.stroke(); }
+  if (kind === 'news') { rr(c, x - 13, y - 15, 26, 30, 4); c.stroke(); [-7, -1, 5].forEach((dy, i) => { c.beginPath(); c.moveTo(x - 7, y + dy); c.lineTo(x + (i === 2 ? 2 : 7), y + dy); c.stroke(); }); }
+  if (kind === 'screen') { rr(c, x - 16, y - 13, 32, 20, 4); c.stroke(); c.beginPath(); c.moveTo(x, y + 7); c.lineTo(x, y + 13); c.moveTo(x - 8, y + 13); c.lineTo(x + 8, y + 13); c.stroke(); }
+  if (kind === 'share') { const P = [[-10, 0], [9, -10], [9, 10]]; c.beginPath(); c.moveTo(x - 10, y); c.lineTo(x + 9, y - 10); c.moveTo(x - 10, y); c.lineTo(x + 9, y + 10); c.stroke(); P.forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx, y + dy, 5, 0, 7); c.fill(); }); }
+  c.restore();
+}
+function scenePromo(c, t) {
+  const q = at('promo'); cam(c, t, 16.7);
+  eyebrow(c, 'Webcast promotions', 640, 84, 20, C.c, span(t, q(41.1), q(41.5)), 'center');
+  const s = ez.outExpo(span(t, q(37.3), q(37.3) + 0.6)); if (s > 0) { c.save(); c.globalAlpha = s; c.translate(640, 345); c.scale(lerp(0.9, 1, s), lerp(0.9, 1, s)); c.shadowColor = 'rgba(91,46,224,0.35)'; c.shadowBlur = 50; c.shadowOffsetY = 20; c.fillStyle = C.c; rr(c, -170, -100, 340, 200, 18); c.fill(); c.shadowColor = 'transparent'; drawSlide(c, -170, -100, 340, 200, { tag: 'Your slides', r: 18 }); c.restore(); }
+  CHANNELS.forEach((ch, i) => {
+    const t0 = q(ch.v);
+    const pts = Array.from({ length: 31 }, (_, k) => bez(ch.from, [lerp(ch.from[0], ch.to[0], 0.5), ch.from[1]], [lerp(ch.from[0], ch.to[0], 0.5), ch.to[1]], ch.to, k / 30));
+    dashedPath(c, pts, span(t, t0 - 0.2, t0 + 0.3), t);
+    if (t > t0 + 0.3) travelDot(c, pts[Math.floor((((t - t0) * 0.8 + i * 0.25) % 1) * 30)]);
+    const e = ez.back(span(t, t0, t0 + 0.45), 1.6); if (e <= 0) return;
+    c.save(); c.translate(ch.x + 180, ch.y + 65); c.scale(e, e); c.translate(-(ch.x + 180), -(ch.y + 65));
+    softCard(c, ch.x, ch.y, 360, 130, 22); c.fillStyle = ch.col; c.beginPath(); c.arc(ch.x + 54, ch.y + 65, 30, 0, 7); c.fill(); channelIcon(c, ch.icon, ch.x + 54, ch.y + 65, ch.ink);
+    const two = ch.title.length > 1; if (ch.sub) label(c, ch.sub, ch.x + 104, ch.y + (two ? 38 : 52), 17, C.mute);
+    c.font = HEAD(28, 800); c.fillStyle = C.ink; ch.title.forEach((ln, k) => c.fillText(ln, ch.x + 104, ch.y + (two ? 76 + k * 32 : ch.sub ? 92 : 75)));
+    checkMark(c, ch.x + 340, ch.y + 20, 15, span(t, t0 + 0.6, t0 + 0.9));
+    c.restore();
+  });
+  const ie = ez.outExpo(span(t, q(43.34), q(43.34) + 0.5)); if (ie > 0) {
+    c.save(); c.globalAlpha = ie; c.translate(0, (1 - ie) * 40); softCard(c, 470, 482, 340, 150, 22); label(c, 'Impressions', 500, 522, 17, C.mute);
+    const prog = 0.18 + 0.82 * CHANNELS.reduce((a, ch) => a + span(t, q(ch.v), q(ch.v) + 0.8), 0) / 4;
+    const P = Array.from({ length: 21 }, (_, k) => { const u = k / 20; return [500 + u * 240, 612 - u * u * 58 - Math.sin(k * 1.7) * 4 * u]; }), m = Math.max(2, Math.ceil(P.length * prog));
+    c.beginPath(); P.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineTo(P[m - 1][0], 616); c.lineTo(500, 616); c.closePath(); c.fillStyle = 'rgba(138,99,255,0.16)'; c.fill();
+    c.beginPath(); P.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.strokeStyle = C.c; c.lineWidth = 4; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
+    const [ex, ey] = P[m - 1]; c.fillStyle = C.c; c.beginPath(); c.arc(ex, ey, 7, 0, 7); c.fill();
+    c.fillStyle = C.tint; c.beginPath(); c.arc(774, 524, 20, 0, 7); c.fill(); c.strokeStyle = C.c; c.lineWidth = 3.5; c.beginPath(); c.moveTo(774, 534); c.lineTo(774, 514); c.moveTo(766, 521); c.lineTo(774, 513); c.lineTo(782, 521); c.stroke();
+    c.restore();
+  }
+}
+// 8 · Dashboard, leads, buyer intent (Software Walkthrough)
+const DASH_CUR = [[0, 1240, 760], [58.6, 1240, 760], [59.4, 300, 250], [61.6, 300, 250], [62.2, 860, 240], [62.9, 860, 240], [63.5, 420, 470], [65.0, 420, 470], [65.6, 1128, 476]];
+function sceneDash(c, t) {
+  const q = at('dash'); cam(c, t, 15.2);
+  const e = ez.outExpo(span(t, 0.2, 0.9)); if (e <= 0) return;
+  c.save(); c.globalAlpha = e; c.translate(0, (1 - e) * 80);
+  softCard(c, 70, 36, 1140, 590, 26, { blur: 60, offY: 24, shadow: 'rgba(22,19,58,0.18)' });
+  [0, 1, 2].forEach((i) => { c.fillStyle = C.line; c.beginPath(); c.arc(104 + i * 22, 67, 7, 0, 7); c.fill(); });
+  c.font = HEAD(24, 800); c.fillStyle = C.ink; c.fillText('Your webcast dashboard', 176, 76);
+  { const s = 'Registration open', w = textW(c, s, HEAD(18, 800)) + 52; c.fillStyle = C.tint; rr(c, 1180 - w, 50, w, 36, 18); c.fill(); c.fillStyle = C.cb; c.beginPath(); c.arc(1180 - w + 20, 68, 5, 0, 7); c.fill(); c.font = HEAD(18, 800); c.fillStyle = C.c; c.fillText(s, 1180 - w + 34, 75); }
+  c.fillStyle = C.line; c.fillRect(70, 98, 1140, 1.5);
+  const card = (x, y, w, h) => { c.fillStyle = C.card; rr(c, x, y, w, h, 16); c.fill(); };
+  card(100, 116, 250, 176); label(c, 'Registrants', 122, 152, 17, C.mute); c.font = HEAD(56); c.fillStyle = C.ink; c.fillText('400+', 122, 214);
+  { const S = [[0, 26], [15, 24], [30, 25], [45, 19], [60, 20], [75, 13], [90, 14], [105, 7], [120, 3]].map(([x, y]) => [122 + x * 1.72, 226 + y * 1.7]), m = Math.max(2, Math.ceil(S.length * span(t, q(56.5), q(57.6))));
+    c.beginPath(); S.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineTo(S[m - 1][0], 277); c.lineTo(122, 277); c.closePath(); c.fillStyle = 'rgba(138,99,255,0.14)'; c.fill();
+    c.beginPath(); S.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.strokeStyle = C.c; c.lineWidth = 4; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); }
+  card(370, 116, 250, 176); label(c, 'Promotion reach', 392, 152, 17, C.mute); c.font = HEAD(56); c.fillStyle = C.ink; c.fillText('2M', 392, 214); c.font = HEAD(22, 600); c.fillStyle = C.mute; c.fillText('HR professionals', 392, 254);
+  card(650, 116, 530, 216); label(c, 'Audience poll', 672, 152, 17, C.mute); c.fillStyle = '#CFC5F0'; rr(c, 672, 172, 360, 10, 5); c.fill();
+  [[74, C.c], [48, C.cb], [26, C.lav]].forEach(([v, col], i) => { const y = 204 + i * 40, p = ez.out3(span(t, q(56.9) + i * 0.15, q(58.1) + i * 0.15)); c.fillStyle = '#E9E4F8'; rr(c, 672, y, 400, 16, 8); c.fill(); c.fillStyle = col; rr(c, 672, y, Math.max(16, 400 * v / 100 * p), 16, 8); c.fill(); });
+  card(100, 312, 520, 298); label(c, 'Lead list', 122, 348, 17, C.mute); chip(c, 'Export', 512, 326, 17, C.tint, C.c, 16, 32);
+  [['JM', 0.62, 0.84, 3], ['AR', 0.48, 0.72, 2], ['KL', 0.56, 0.66, 3], ['SP', 0.44, 0.78, 1]].forEach(([ini, a, b, lvl], i) => {
+    const y = 372 + i * 58; if (i) { c.fillStyle = '#ECE9F6'; c.fillRect(122, y - 6, 476, 1.5); }
+    c.fillStyle = '#E4DCFF'; c.beginPath(); c.arc(144, y + 22, 21, 0, 7); c.fill(); c.font = HEAD(15, 800); c.fillStyle = C.c; c.textAlign = 'center'; c.fillText(ini, 144, y + 28); c.textAlign = 'left';
+    c.fillStyle = '#CFC5F0'; rr(c, 180, y + 10, 260 * a, 9, 5); c.fill(); c.fillStyle = '#E2DDF3'; rr(c, 180, y + 28, 260 * b, 9, 5); c.fill();
+    const t0 = q(64.6) + i * 0.2, k = ez.back(span(t, t0, t0 + 0.4), 2); if (k > 0) { c.save(); c.translate(560, y + 22); c.scale(k, k); c.fillStyle = C.tint; rr(c, -30, -18, 60, 36, 18); c.fill(); [0, 1, 2].forEach((j) => { c.fillStyle = j < lvl ? C.c : '#D9D0F7'; rr(c, -14 + j * 11, 6 - (j + 1) * 6, 7, (j + 1) * 6 + 2, 2); c.fill(); }); c.restore(); }
+  });
+  card(650, 352, 530, 258); label(c, 'Lead integration', 672, 388, 17, C.mute);
+  [0, 1, 2].forEach((i) => { const y = 432 + i * 46; c.fillStyle = '#fff'; rr(c, 676, y, 150, 36, 18); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.fillStyle = AVP[i][1]; c.beginPath(); c.arc(696, y + 18, 9, 0, 7); c.fill(); c.fillStyle = '#E2DDF3'; rr(c, 714, y + 13, 90, 10, 5); c.fill(); });
+  const flow = Array.from({ length: 25 }, (_, k) => [840 + k * 4.5, 478]); dashedPath(c, flow, span(t, q(65.6), q(66.0)), t);
+  if (t > q(66.0)) travelDot(c, flow[Math.floor((((t - q(66.0)) * 1.1) % 1) * 24)]);
+  c.fillStyle = '#fff'; rr(c, 960, 410, 196, 140, 18); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
+  c.save(); c.translate(1058, 452); c.fillStyle = C.c; c.beginPath(); c.ellipse(0, -10, 24, 8, 0, 0, 7); c.fill(); c.fillRect(-24, -10, 48, 26); c.beginPath(); c.ellipse(0, 16, 24, 8, 0, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(0, 2, 24, 8, 0, 0, Math.PI); c.stroke(); c.restore();
+  c.fillStyle = '#CFC5F0'; rr(c, 1004, 506, 108, 12, 6); c.fill();
+  checkMark(c, 1150, 414, 18, span(t, q(66.3), q(66.3) + 0.3));
+  c.restore();
+  const sp = span(t, q(64.4), q(64.4) + 0.5); if (sp > 0) {
+    c.save(); c.fillStyle = `rgba(22,19,58,${0.3 * sp})`; c.beginPath(); c.rect(0, 0, W, H); c.roundRect(94, 306, 532, 310, 20); c.roundRect(644, 346, 542, 270, 20); c.fill('evenodd'); c.restore();
+    c.save(); c.strokeStyle = `rgba(138,99,255,${sp})`; c.lineWidth = 3; rr(c, 94, 306, 532, 310, 20); c.stroke(); rr(c, 644, 346, 542, 270, 20); c.stroke(); c.restore();
+  }
+  const cp = track(DASH_CUR.map(([v, x, y], i) => [i ? q(v) : 0, x, y]), t); cursorArrow(c, cp[0], cp[1]);
+  const pe = ez.back(span(t, q(64.45), q(64.45) + 0.4), 1.6); if (pe > 0) {
+    c.save(); c.translate(70, 674); c.scale(pe, pe);
+    const s1 = 'Buyer intent data', s2 = 'No additional cost', w1 = textW(c, s1, HEAD(22, 800)), w2 = textW(c, s2, HEAD(22, 800)), qq = span(t, q(67.16), q(67.16) + 0.4), w = 40 + w1 + (qq > 0 ? (52 + w2) * ez.outExpo(qq) : 0) + 20;
+    c.fillStyle = C.navy; rr(c, 0, -26, w, 52, 26); c.fill(); c.save(); rr(c, 0, -26, w, 52, 26); c.clip();
+    c.font = HEAD(22, 800); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(s1, 24, 1);
+    if (qq > 0) { checkMark(c, 24 + w1 + 30, 0, 13, qq, C.ok); c.fillStyle = '#B8F0C8'; c.fillText(s2, 24 + w1 + 52, 1); }
+    c.restore(); c.restore();
+  }
+}
+// 9 · Expert, start to finish
+const EXPERT_ITEMS = [['Content', 73.4], ['Promotions', 74.2], ['Presentation', 75.04]];
+function sceneExpert(c, t) {
+  const q = at('expert'); cam(c, t, 13.4);
+  riseLine(c, [['From', 0.3], ['start', 0.4], ['to', 0.5], ['finish.', 0.6]], 90, 140, HEAD(78), C.ink, t, { pill: { i0: 3, i1: 3, t0: q(81.0) } });
+  const e = ez.outExpo(span(t, q(69.9), q(69.9) + 0.6)); if (e > 0) {
+    c.save(); c.globalAlpha = e; c.translate((1 - e) * -60, 0); softCard(c, 90, 196, 560, 170, 24); footage(c, 'expert', t - q(69.9), 106, 212, 246, 138, 14);
+    c.font = HEAD(30, 800); c.fillStyle = C.ink; c.fillText('HR.com webcast', 376, 274); c.fillText('expert', 376, 314); c.restore();
+  }
+  const a = ez.outExpo(span(t, q(76.3), q(76.3) + 0.5)); if (a > 0) {
+    c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 40); softCard(c, 90, 386, 560, 180, 24); footage(c, 'audience', t - q(76.3), 106, 402, 246, 148, 14);
+    label(c, 'The HR audience', 376, 466, 18, C.mute);
+    checkMark(c, 396, 512, 18, span(t, q(77.42), q(77.42) + 0.3)); c.restore();
+  }
+  const l = ez.outExpo(span(t, q(72.4), q(72.4) + 0.6)); if (l > 0) {
+    c.save(); c.globalAlpha = l; c.translate((1 - l) * 60, 0); softCard(c, 690, 196, 500, 370, 24);
+    EXPERT_ITEMS.forEach(([s, v], i) => {
+      const y = 300 + i * 104; if (i) { c.fillStyle = '#EFECF7'; c.fillRect(722, y - 60, 436, 1.5); }
+      c.strokeStyle = C.line; c.lineWidth = 3; c.beginPath(); c.arc(744, y - 11, 20, 0, 7); c.stroke(); checkMark(c, 744, y - 11, 21, span(t, q(v), q(v) + 0.3));
+      c.font = HEAD(34, 700); c.fillStyle = C.ink; c.fillText(s, 782, y);
+    });
+    c.restore();
+  }
+  const rp = span(t, q(78.4), q(81.1)), re = span(t, q(70.2), q(70.2) + 0.5); if (re > 0) {
+    c.save(); c.globalAlpha = re; c.fillStyle = '#E4DCFF'; rr(c, 120, 617, 1040, 8, 4); c.fill(); c.fillStyle = gradH(c, 120, 1160, C.c, C.cyan); rr(c, 120, 617, Math.max(8, 1040 * ez.inout3(rp)), 8, 4); c.fill();
+    [[120, 'Start', 'left'], [1160, 'Finish', 'right']].forEach(([x, s, al], i) => { c.fillStyle = i && rp < 1 ? '#E4DCFF' : C.c; c.beginPath(); c.arc(x, 621, 12, 0, 7); c.fill(); c.font = HEAD(24, 800); c.fillStyle = C.ink; c.textAlign = al; c.fillText(s, x, 672); });
+    c.textAlign = 'left'; if (rp > 0 && rp < 1) travelDot(c, [120 + 1040 * ez.inout3(rp), 621]);
+    checkMark(c, 1160, 621, 16, span(t, q(81.1), q(81.1) + 0.3));
+    c.restore();
+  }
+}
+// 10 · Client quote (Quote Cinema, recolored light). Full Kore quote, word for word, in three pages, each word timed to the VO.
+const QW = [['The', 84.12], ['constant', 84.28], ['communication', 84.7], ['and', 85.34], ['swift', 85.82], ['and', 86.26], ['effective', 86.5], ['responsiveness', 86.94], ['from', 87.58], ['our', 87.92], ['Account', 88.1], ['manager', 88.36], ['absolutely', 88.78], ['exceeded', 89.44], ['expectations.', 90.24], ['15/10!', 91.62],
+  ['The', 93.02], ['quality', 93.18], ['content', 93.56], ['and', 94.08], ['number', 94.36], ['of', 94.6], ['items', 94.82], ['we', 95.1], ['got', 95.26], ['with', 95.44], ['our', 95.62], ['package', 95.74], ['was', 96.1], ['a', 96.38], ['pleasant', 96.64], ['surprise.', 96.86],
+  ['We', 97.94], ['were', 98.06], ['able', 98.2], ['to', 98.44], ['meet', 98.64], ['our', 98.78], ['main', 98.96], ['marketing', 99.26], ['goal', 99.6], ['while', 100], ['bringing', 100.28], ['HR', 100.58], ['and', 101.12], ['recruiters', 101.38], ['education', 101.84], ['and', 102.34], ['awareness', 102.68], ['about', 103.1], ['how', 103.58], ['AI', 103.84], ['can', 104.24], ['help', 104.5], ['their', 104.74], ['business.', 104.92]];
+const QPAGES = [[0, 15], [16, 31], [32, 55]], QKEY = new Set([12, 13, 14, 30, 31, 38, 39, 40]), QSTAT = 15;
+const QPX = 46, QLH = 66, QX0 = 214, QMAXW = 990;
+let QLAY = null;
+function quoteLayout(c) {
+  if (QLAY) return QLAY; QLAY = [];
+  const sp = textW(c, ' ', HEAD(QPX, 700));
+  QPAGES.forEach(([i0, i1]) => {
+    const items = []; let cx = QX0, line = 0;
+    for (let i = i0; i <= i1; i++) {
+      const f = QKEY.has(i) ? ITAL(QPX, 800) : HEAD(QPX, 700), w = textW(c, QW[i][0], f) + (i === QSTAT ? 30 : 0);
+      if (cx + w > QX0 + QMAXW) { cx = QX0; line++; }
+      items.push({ i, x: cx, line, w, f }); cx += w + sp + (i === QSTAT ? 6 : 0);
+    }
+    const n = line + 1, y0 = 318 - ((n - 1) * QLH) / 2;
+    items.forEach((it) => (it.y = y0 + it.line * QLH));
+    QLAY.push(items);
+  });
+  return QLAY;
+}
+function sceneQuote(c, t) {
+  const q = at('quote'); cam(c, t, 24.4);
+  [[300 + Math.sin(t * 0.4) * 120, 200, 'rgba(138,99,255,0.16)'], [1000 + Math.cos(t * 0.3) * 120, 560, 'rgba(74,196,214,0.14)']].forEach(([x, y, col]) => { const g = c.createRadialGradient(x, y, 0, x, y, 460); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+  const out = span(t, q(83.75), q(84.15));
+  if (out < 1) { c.save(); c.globalAlpha = 1 - out; c.translate(0, -50 * ez.inout3(out)); const F = HEAD(78);
+    riseLine(c, [['See', q(81.98)], ['what', q(82.18)], ['some', q(82.34)], ['of', q(82.5)]], 640, 330, F, C.ink, t, { align: 'center' });
+    riseLine(c, [['our', q(82.62)], ['clients', q(82.74)], ['have', q(83.04)], ['to', q(83.26)], ['say.', q(83.42)]], 640, 432, F, C.ink, t, { align: 'center' }); c.restore(); }
+  if (t < q(83.9)) return;
+  // one testimonial in three pages: the opening mark on page 1 only, the closing mark after the last word, page dots
+  const pg0 = (p) => q(QW[QPAGES[p][0]][1]) - 0.55, m1 = span(t, pg0(1), pg0(1) + 0.4);
+  if (m1 < 1) { c.save(); c.globalAlpha = span(t, q(83.9), q(84.4)) * (1 - m1); c.font = HEAD(240); c.fillStyle = gradH(c, 70, 200, C.c, C.cyan); c.fillText('“', 64, 300); c.restore(); }
+  { const pa = span(t, q(83.9), q(84.4)), cur = t >= pg0(2) + 0.2 ? 2 : t >= pg0(1) + 0.2 ? 1 : 0;
+    c.save(); c.globalAlpha = pa; for (let i = 0; i < 3; i++) { const on = i === cur, x = 1066 + i * 30; c.fillStyle = on ? C.c : C.lav; rr(c, x - (on ? 6 : 0), 600, on ? 22 : 10, 10, 5); c.fill(); } c.restore(); }
+  const lay = quoteLayout(c);
+  { const last = lay[2][lay[2].length - 1], t0 = q(QW[last.i][1]) + 0.35, k = ez.back(span(t, t0, t0 + 0.5), 1.8);
+    if (k > 0) { c.save(); c.translate(last.x + last.w + 14, last.y - 34); c.scale(k, k); c.font = HEAD(120); c.fillStyle = gradH(c, 0, 60, C.c, C.cyan); c.textBaseline = 'top'; c.fillText('”', 0, -18); c.restore(); } }
+  QPAGES.forEach(([i0], p) => {
+    const next = QPAGES[p + 1], o0 = next ? q(QW[next[0]][1]) - 0.55 : Infinity, ou = span(t, o0, o0 + 0.4);
+    if (t < q(QW[i0][1]) - 0.2 || ou >= 1) return;
+    c.save(); c.globalAlpha = 1 - ou; c.translate(0, -40 * ez.inout3(ou));
+    lay[p].forEach(({ i, x, y, w, f }) => {
+      const s = QW[i][0], t0 = q(QW[i][1]) - 0.08;
+      if (i === QSTAT) { const pk = ez.back(span(t, t0, t0 + 0.4), 2); if (pk > 0) { c.save(); c.translate(x + w / 2, y - QPX * 0.34); c.scale(pk, pk); c.fillStyle = C.c; rr(c, -w / 2, -QPX * 0.72, w, QPX * 1.44, QPX * 0.4); c.fill(); c.font = HEAD(QPX, 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, 2); c.restore(); } }
+      else rise(c, s, x, y, f, QKEY.has(i) ? C.c : C.ink, t0, t, { dur: 0.6 });
+    });
+    c.restore();
+  });
+  const a = ez.outExpo(span(t, q(85.2), q(85.2) + 0.6)); if (a > 0) {
+    c.save(); c.globalAlpha = a; c.translate((1 - a) * -40, 0); c.fillStyle = C.c; rr(c, QX0, 560, 64, 5, 3); c.fill();
+    c.font = HEAD(30, 800); c.fillStyle = C.ink; c.fillText('Shaun Fiedler', QX0, 610); c.font = HEAD(24, 600); c.fillStyle = C.mute; c.fillText('Revenue Marketing Manager, Kore', QX0, 646); c.restore();
+  }
+}
+// 11 · CTA (navy)
+function sceneCTA(c, t) {
+  const q = at('cta'); cam(c, t, 8.9);
+  eyebrow(c, 'Contact sales consultants today', 640, 128, 20, C.onNavy, span(t, q(107.92), q(108.3)), 'center');
+  const F = HEAD(100);
+  riseLine(c, [['So', q(106.22)], ["let's", q(106.38)]], 640, 250, F, '#fff', t, { align: 'center' });
+  const b = riseLine(c, [['get', q(106.72)], ['started!', q(106.82)]], 640, 356, F, '#fff', t, { align: 'center' });
+  const g = ez.inout3(span(t, q(107.0), q(107.6))); if (g > 0) { const x0 = b[0].x, x1 = b[1].x + b[1].w; c.save(); c.beginPath(); c.rect(x0 - 10, 240, (x1 - x0 + 20) * g, 150); c.clip(); riseLine(c, [['get', 0], ['started!', 0]], 640, 356, F, gradH(c, x0, x1, '#B9A4FF', C.cyan), 9, { align: 'center' }); c.restore(); }
+  const k = ez.back(span(t, q(109.7), q(109.7) + 0.45), 1.8); if (k > 0) {
+    const s = 'sales@hr.com', tw = textW(c, s, HEAD(50, 800)), w = tw + 150; c.save(); c.translate(640, 452); c.scale(k, k);
+    c.shadowColor = 'rgba(229,16,105,0.6)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = gradH(c, -w / 2, w / 2, C.pink, C.red); rr(c, -w / 2, -48, w, 96, 48); c.fill(); c.shadowColor = 'transparent';
+    const ix = -w / 2 + 62; c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineJoin = 'round'; rr(c, ix - 20, -14, 40, 28, 5); c.stroke(); c.beginPath(); c.moveTo(ix - 17, -10); c.lineTo(ix, 3); c.lineTo(ix + 17, -10); c.stroke();
+    c.font = HEAD(50, 800); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 104, 3); c.restore();
+  }
+  const l = ez.out3(span(t, q(110.5), q(110.5) + 0.6)); if (l > 0 && LOGO) {
+    c.save(); c.globalAlpha = l; c.translate(0, (1 - l) * 20); c.fillStyle = '#fff'; rr(c, 512, 548, 256, 120, 20); c.fill();
+    c.drawImage(LOGO, 60, 110, 1560, 680, 528, 560, 224, 98); c.restore();
+  }
+}
+
+// =====================================================================================================
+// BEATS and CUTS. Each beat starts ~0.35 s before its first VO word; the cut type follows the storyboard's
+// "Gets here by" note.
+// =====================================================================================================
+const BEATS = [
+  { k: 'open', a: 0, dark: true, draw: sceneOpen },
+  { k: 'target', a: V(7.07), draw: sceneTarget, cut: { type: 'lift', d: 0.6 } },
+  { k: 'notch', a: V(11.03), draw: sceneNotch, cut: { type: 'push', d: 0.5 } },
+  { k: 'community', a: V(15.38), draw: sceneCommunity, cut: { type: 'push', d: 0.4 } },
+  { k: 'register', a: V(20.5), draw: sceneRegister, cut: { type: 'zoom', d: 0.6, x: 946, y: 400 } },
+  { k: 'regs', a: V(31.15), draw: sceneRegs, cut: { type: 'push', d: 0.5 } },
+  { k: 'promo', a: V(36.75), draw: scenePromo, cut: { type: 'push', d: 0.5 } },
+  { k: 'dash', a: V(53.4), draw: sceneDash, cut: { type: 'zoom', d: 0.6, x: 640, y: 345 } },
+  { k: 'expert', a: V(68.6), draw: sceneExpert, cut: { type: 'push', d: 0.5 } },
+  { k: 'quote', a: V(81.65), draw: sceneQuote, cut: { type: 'up', d: 0.6 } },
+  { k: 'cta', a: V(105.9), dark: true, draw: sceneCTA, cut: { type: 'cover', d: 0.6 } },
+];
+BEATS.forEach((B) => (BA[B.k] = B.a));
+const CUTS = BEATS.slice(1).map((B) => Object.assign({ t: B.a - (B.cut.type === 'zoom' ? 0.15 : 0) }, B.cut));
+const DURATION = +(V(111.56) + 4.2).toFixed(2);
+
+// ---------- compositor (render scale S: the 1280x720 design is drawn at 1920x1080) ----------
+const S = 1.5;
+const LA = CM.layer(W * S, H * S), LB = CM.layer(W * S, H * S);
+function drawBeat(c, i, t) { const B = BEATS[i]; (B.dark ? bgNavy : bgLight)(c, t); c.save(); B.draw(c, t - B.a); c.restore(); }
+function sceneLayer(L, i, t) { const x = L.getContext('2d'); x.setTransform(S, 0, 0, S, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, W, H); drawBeat(x, i, t); return L; }
+function composite(ctx, t) {
+  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  let idx = 0; for (const c of CUTS) if (t >= c.t) idx++;
+  const cut = CUTS.find((c) => t >= c.t && t < c.t + c.d);
+  if (!cut) { ctx.save(); drawBeat(ctx, idx, t); ctx.restore(); return BEATS[idx].dark; }
+  const u = (t - cut.t) / cut.d, e = ez.inout3(u), A = sceneLayer(LA, idx - 1, t), B = sceneLayer(LB, idx, t);
+  ctx.fillStyle = C.navy; ctx.fillRect(0, 0, W, H);
+  if (cut.type === 'push') {
+    const s = 1 - 0.05 * Math.sin(Math.PI * u);
+    for (const [L, off] of [[A, -e * W], [B, (1 - e) * W]]) { ctx.save(); ctx.translate(640 + off, 360); ctx.scale(s, s); ctx.drawImage(L, -640, -360, W, H); ctx.restore(); }
+  } else if (cut.type === 'zoom') {
+    const z = lerp(1, 3.2, ez.in3(clamp(u / 0.65))); ctx.save(); ctx.globalAlpha = 1 - span(u, 0.38, 0.65); ctx.translate(cut.x, cut.y); ctx.scale(z, z); ctx.drawImage(A, -cut.x, -cut.y, W, H); ctx.restore();
+    const zb = lerp(1.1, 1, ez.out3(span(u, 0.35, 1))); ctx.save(); ctx.globalAlpha = span(u, 0.35, 0.72); ctx.translate(640, 360); ctx.scale(zb, zb); ctx.drawImage(B, -640, -360, W, H); ctx.restore();
+  } else if (cut.type === 'up') {
+    ctx.drawImage(A, 0, -60 * e, W, H); ctx.save(); ctx.globalAlpha = e; ctx.drawImage(B, 0, 70 * (1 - e), W, H); ctx.restore();
+  } else if (cut.type === 'lift') {
+    // the navy scene lifts like a curtain onto the light scene
+    ctx.drawImage(B, 0, 30 * (1 - e), W, H); ctx.save(); ctx.shadowColor = 'rgba(22,19,58,0.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12; ctx.drawImage(A, 0, -H * e, W, H); ctx.restore();
+  } else if (cut.type === 'cover') {
+    // the navy scene wipes up over the light scene
+    ctx.drawImage(A, 0, -60 * e, W, H); ctx.fillStyle = `rgba(22,19,58,${0.3 * e})`; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.shadowColor = 'rgba(22,19,58,0.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = -12; ctx.drawImage(B, 0, H * (1 - e), W, H); ctx.restore();
+  }
+  return BEATS[u < 0.5 ? idx - 1 : idx].dark;
+}
+function explainer(ctx, t) { const dark = composite(ctx, t); ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1; vignette(ctx, dark); }
+
+// =================================== SOUND SCORE ===================================
+// UI effects only, mixed for narration (no pad or music: music is added in Premiere). Small glassy ticks as words
+// rise, swipes for pills, pops for cards, chimes for checks, soft keys and clicks, and smooth whooshes on cuts.
+function scoreSound(k) {
+  { const k0 = k, G = 2.1; k = Object.assign({}, k0, { voice: (t, p) => k0.voice(t, Object.assign({}, p, { gain: (p.gain == null ? 0.3 : p.gain) * G })), hiss: (t, p) => k0.hiss(t, Object.assign({}, p, { gain: (p.gain == null ? 0.3 : p.gain) * G })), play: (n, t, o = {}) => k0.play(n, t, Object.assign({}, o, { gain: (o.gain == null ? 1 : o.gain) * G })) }); }
+  const rise1 = (t, pan = 0, g = 1) => { k.voice(t, { f: [[0, 760], [0.05, 1150]], dur: 0.07, gain: 0.07 * g, pan, soft: true }); k.hiss(t, { dur: 0.012, filter: 'highpass', ff: 6000, gain: 0.05 * g, pan, soft: true }); };
+  const swipe = (t, pan = 0) => { k.hiss(t, { dur: 0.24, filter: 'bandpass', ff: [[0, 2400], [0.22, 6200]], q: 1.2, gain: 0.14, a: 0.08, pan }); k.voice(t + 0.12, { f: 'E6', dur: 0.5, gain: 0.05, verb: 0.35, pan }); };
+  const chime = (t, pan = 0, g = 1) => { k.voice(t, { f: 'C6', dur: 0.5, gain: 0.08 * g, a: 0.003, verb: 0.3, pan }); k.voice(t + 0.07, { f: 'G6', dur: 0.6, gain: 0.07 * g, a: 0.003, verb: 0.3, pan }); };
+  const pop = (t, f = 760, g = 0.5, pan = 0) => k.play('pop', t, { f, gain: g, pan });
+  const soft = (t, dir = 1, g = 0.25) => k.play('whoosh', t, { dur: 0.5, gain: g, dir, top: 1600, soft: true });
+  const beat = (key, local) => BA[key] + local;
+  // cuts
+  CUTS.forEach((c) => {
+    if (c.type === 'push') k.play('whoosh', c.t, { dur: c.d, gain: 0.5, dir: 1, top: 2400 });
+    else if (c.type === 'zoom') { k.play('riser', c.t - 0.5, { dur: 0.55, gain: 0.4 }); k.play('whoosh', c.t + 0.1, { dur: 0.45, gain: 0.45, dir: -1, top: 3000 }); }
+    else if (c.type === 'up') soft(c.t, 1, 0.3);
+    else k.play('whoosh', c.t, { dur: c.d, gain: 0.5, dir: -1, top: 2000 });
+  });
+  // 1 open
+  rise1(0.25, -0.3, 0.6); [0.7, 0.85, 1.1, 1.45, 1.6].forEach((t, i) => rise1(t, i % 2 ? -0.2 : -0.4));
+  k.play('whoosh', OPEN_PLAYER - 0.1, { dur: 0.6, gain: 0.3, dir: -1, top: 1800, soft: true }); pop(OPEN_PLAYER + 0.35, 700, 0.35, 0.4);
+  pop(V(1.96), 820, 0.55, -0.3); chime(V(1.96) + 0.15, -0.3, 0.7);
+  for (let i = 0; i < 4; i++) pop(V(4.14) + i * 0.18, 600 + i * 80, 0.25, [-0.1, 0.6, 0.6, -0.1][i]);
+  swipe(V(5.5), 0.1);
+  // 2 target
+  [7.42, 7.58, 7.86, 8.08].forEach((v) => rise1(V(v), -0.3)); swipe(V(8.08) + 0.3, -0.3);
+  pop(V(8.2), 700, 0.4, 0.5); pop(V(8.9), 720, 0.35, -0.5);
+  k.play('keys', V(9.05), { dur: 0.8, gain: 0.7, pan: -0.4 });
+  for (let i = 0; i < 5; i++) pop(V(9.95) + i * 0.12, 800 + i * 60, 0.3, -0.4);
+  k.play('tick', V(10.3), { f: 5000, gain: 0.3, soft: true }); chime(V(10.95), 0.5);
+  // 3 notch
+  for (let i = 0; i < 3; i++) pop(V(13.0) + i * 0.15, 600 + i * 160, 0.45, 0.1);
+  [11.92, 12.06, 12.22, 12.68, 13.12, 13.42, 13.58].forEach((v) => rise1(V(v)));
+  swipe(V(13.75)); pop(V(14.42), 880, 0.5);
+  // 4 community
+  for (let r = 0; r < 10; r++) k.play('tick', beat('community', 0.25 + r * 0.17), { f: 3600 + r * 80, gain: 0.25, pan: 0.4, soft: true });
+  rise1(V(17.0), -0.4, 0.6); rise1(V(17.92), -0.4);
+  { let last = ''; for (let t = V(17.95); t <= V(18.75); t += 1 / 60) { const v = (2 * ez.out3(span(t, V(17.95), V(18.75)))).toFixed(1); if (v !== last) { k.play('tick', t, { f: 2600 + v * 600, gain: 0.35, pan: -0.4, soft: true }); last = v; } } }
+  pop(V(18.75), 980, 0.5, -0.4); k.play('sparkle', V(18.8), { gain: 0.6 }); rise1(V(19.1), -0.4);
+  // 5 register
+  soft(V(21.8), -1); pop(V(22.1), 760, 0.3, 0.5);
+  soft(V(23.3), 1, 0.3);
+  k.play('keys', V(26.2), { dur: 1.0, gain: 0.7, pan: -0.3 });
+  [26.66, 27.02, 27.26].forEach((v) => rise1(V(v), -0.3)); swipe(V(27.4), -0.2); pop(V(27.4), 900, 0.4, -0.1);
+  k.play('click', V(27.8), { gain: 0.8, pan: -0.3 });
+  soft(V(28.54), -1); chime(V(29.96), 0.5);
+  // 6 registrations
+  rise1(V(31.75), -0.4, 0.6);
+  for (let t = V(REG_C0); t < V(REG_C1); t += 1 / 24) k.play('tick', t, { f: 2600 + 2400 * span(t, V(REG_C0), V(REG_C1)), gain: 0.3, pan: -0.4, soft: true });
+  pop(V(REG_C1), 980, 0.55, -0.4); rise1(V(33.3), -0.4);
+  soft(V(33.6), -1); rise1(V(34.38), -0.4, 0.7); rise1(V(35.6), -0.4, 0.7);
+  k.hiss(V(34.66), { dur: 0.84, filter: 'bandpass', ff: [[0, 1200], [0.8, 3800]], q: 1.4, gain: 0.05, a: 0.3, pan: 0.4, soft: true });
+  for (let i = 0; i < 18; i += 2) pop(V(34.9) + i * 0.06, 700 + (i % 5) * 80, 0.18, 0.4);
+  // 7 promotion
+  k.play('whoosh', V(37.3), { dur: 0.5, gain: 0.3, dir: 1, top: 1800, soft: true });
+  rise1(V(41.1), 0, 0.7); pop(V(43.34), 700, 0.4);
+  CHANNELS.forEach((ch) => { const pan = ch.x < 600 ? -0.5 : 0.5; k.hiss(V(ch.v) - 0.2, { dur: 0.5, filter: 'bandpass', ff: [[0, 1500], [0.5, 3500]], q: 1.4, gain: 0.05, a: 0.2, pan, soft: true }); pop(V(ch.v), 760, 0.5, pan); chime(V(ch.v) + 0.6, pan, 0.8); });
+  // 8 dashboard
+  for (let i = 0; i < 3; i++) k.play('tick', V(56.9) + i * 0.15, { f: 4200, gain: 0.3, pan: 0.4, soft: true });
+  k.hiss(V(56.5), { dur: 1.1, filter: 'bandpass', ff: [[0, 1500], [1.1, 3500]], q: 1.4, gain: 0.04, a: 0.4, pan: -0.4, soft: true });
+  [59.4, 62.2, 63.5, 65.6].forEach((v) => k.play('click', V(v), { gain: 0.6, pan: 0 }));
+  k.hiss(V(64.4), { dur: 0.4, filter: 'lowpass', ff: 900, gain: 0.08, a: 0.15, soft: true });
+  pop(V(64.45), 820, 0.45, -0.5); for (let i = 0; i < 4; i++) pop(V(64.6) + i * 0.2, 760 + i * 80, 0.3, -0.2);
+  k.play('send', V(65.6), { gain: 0.9, pan: 0.4 }); chime(V(66.3), 0.5); chime(V(67.16), -0.4); k.voice(V(67.16) + 0.14, { f: 'C7', dur: 0.7, gain: 0.04, a: 0.003, verb: 0.35, pan: -0.4 });
+  // 9 expert
+  [0.3, 0.4, 0.5, 0.6].forEach((t) => rise1(beat('expert', t), -0.3));
+  soft(V(69.9), -1); soft(V(72.4), 1, 0.2);
+  EXPERT_ITEMS.forEach(([, v]) => chime(V(v), 0.4));
+  soft(V(76.3), -1, 0.2); pop(V(76.6), 760, 0.3, -0.4); chime(V(77.42), -0.3);
+  k.play('riser', V(78.4), { dur: 2.7, gain: 0.12, soft: true }); swipe(V(81.0), -0.3); chime(V(81.1), 0.6);
+  // 10 quote
+  [81.98, 82.18, 82.34, 82.5, 82.62, 82.74, 83.04, 83.26, 83.42].forEach((v) => rise1(V(v), 0, 0.6));
+  soft(V(83.75), 1, 0.2); k.play('ping', V(91.62), { gain: 0.7 }); chime(V(85.2), -0.3, 0.5);
+  [QPAGES[1][0], QPAGES[2][0]].forEach((i) => soft(V(QW[i][1]) - 0.55, 1, 0.15));
+  // 11 CTA
+  [106.22, 106.38, 106.72, 106.82].forEach((v) => rise1(V(v))); swipe(V(107.0)); rise1(V(107.92), 0, 0.6);
+  pop(V(109.7), 900, 0.55); chime(V(109.85)); k.play('sparkle', V(109.9), { gain: 0.8 });
+  ['F4', 'A4', 'C5', 'E5'].forEach((n, i) => k.voice(V(110.5) + i * 0.06, { f: n, dur: 1.8, gain: 0.04, a: 0.01, verb: 0.4, pan: (i - 1.5) * 0.25 }));
+}
+
+// =================================== PLAYER ===================================
+const RENDER = /[?&]render=1/.test(location.search);
+if (RENDER) document.body.classList.add('render');
+const cvs = document.getElementById('stage'), ctx = cvs.getContext('2d');
+window.seek = (t) => explainer(ctx, clamp(t, 0, DURATION));
+// render: draw, wait for any footage frames this frame needs, then draw again
+window.seekAsync = async (t) => { FUSE.length = 0; window.seek(t); const need = FUSE.map(([n, i]) => fLoad(n, i)); if (need.some((e) => !e.ok)) { await Promise.all(need.map((e) => e.p)); window.seek(t); } };
+window.DURATION = DURATION;
+window.scoreSound = scoreSound;
+window.SFX = SFX;
+window.VO_OFFSET = OFF;
+window.BEATS_INFO = BEATS.map((B) => ({ k: B.k, a: B.a }));
+
+const ui = { play: document.getElementById('play'), scrub: document.getElementById('scrub'), time: document.getElementById('time'), sound: document.getElementById('sound'), vo: document.getElementById('vo') };
+let T = 0, playing = false, last = 0, soundOn = true, voOn = true, stopSound = null;
+const voAudio = RENDER ? null : new Audio('../vo/webcasts-vo-v1.mp3');
+const fmt = (t) => t.toFixed(2) + ' / ' + DURATION.toFixed(2);
+function draw() { window.seek(T); ui.scrub.value = T; ui.time.textContent = fmt(T); }
+function syncVO() { if (!voAudio) return; if (!playing || !voOn || T < OFF) { voAudio.pause(); return; } if (voAudio.paused) { try { voAudio.currentTime = T - OFF; voAudio.play().catch(() => {}); } catch (e) {} } }
+function startAudio() { stopAudio(); if (!playing) return; if (soundOn) stopSound = SFX.live(scoreSound, T, { voiceover: true }); syncVO(); }
+function stopAudio() { if (stopSound) { stopSound(); stopSound = null; } if (voAudio) voAudio.pause(); }
+function setPlaying(p) { playing = p; ui.play.textContent = p ? 'Pause' : 'Play'; last = performance.now(); if (p) startAudio(); else stopAudio(); }
+function tick(now) {
+  if (playing) { T += (now - last) / 1000; last = now; if (T >= DURATION) { T = DURATION; setPlaying(false); } syncVO(); draw(); }
+  requestAnimationFrame(tick);
+}
+ui.scrub.max = DURATION;
+ui.play.addEventListener('click', () => { if (!playing && T >= DURATION) T = 0; setPlaying(!playing); });
+ui.scrub.addEventListener('input', () => { T = parseFloat(ui.scrub.value); draw(); if (playing) startAudio(); });
+ui.sound.addEventListener('click', () => { soundOn = !soundOn; ui.sound.setAttribute('aria-pressed', soundOn); ui.sound.textContent = soundOn ? 'Effects on' : 'Effects off'; if (playing) startAudio(); });
+ui.vo.addEventListener('click', () => { voOn = !voOn; ui.vo.setAttribute('aria-pressed', voOn); ui.vo.textContent = voOn ? 'Voiceover on' : 'Voiceover off'; if (playing) startAudio(); });
+(async () => {
+  const logo = new Image(); logo.src = 'hrcom-logo.png';
+  try {
+    await Promise.all(['500', '600', '700', '800'].map((w) => document.fonts.load(`${w} 40px "Plus Jakarta Sans"`, 'AaZz09')).concat([document.fonts.load('italic 800 40px "Plus Jakarta Sans"'), document.fonts.load('italic 700 40px "Plus Jakarta Sans"')]));
+    await document.fonts.ready;
+  } catch (e) {}
+  try { await logo.decode(); LOGO = logo; } catch (e) {}
+  window.__fontOK = document.fonts.check('800 40px "Plus Jakarta Sans"');
+  T = RENDER ? 0 : 6.8; draw(); window.__ready = true;
+  if (!RENDER) requestAnimationFrame((n) => { last = n; tick(n); });
+})();
+</script>

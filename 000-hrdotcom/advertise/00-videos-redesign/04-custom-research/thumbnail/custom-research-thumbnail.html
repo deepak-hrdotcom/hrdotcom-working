@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custom Research thumbnail</title>
+<!-- YouTube thumbnail (1280x720) and the two page 5 posters for Video 4, Custom Research:
+     #hero 1120x700 (hero video frame, 16:10) and #card 760x570 (Custom Research card + sticky stage, 4:3). Both posters have NO text
+     (the page has copy beside both frames).
+     Same family as Videos 1-3 (navy, dot grid, Plus Jakarta Sans, a white card with the person breaking out of its top), its own look:
+     a research card (chart bars), the real report covers from the brief fanned beside her, the teal check seal of the video's open,
+     a teal/cyan glow.
+     Words: only the video's own words: eyebrow "HR.com's custom research" and "Position your brand as an industry authority."
+     (the open; gradient on "industry authority." as in the video).
+     Page 5 safe zones: hero, on desktop the report fan image covers x < 460, y > 400 and the play button + "Watch the video" cover
+     x > 670, y > 545; card, the play button + label sit bottom-left (x < 480, y > 420 at phone width).
+     Photo: Freepik 17726425 (licensed stock, not AI), background removed with Magnific.
+     Render: SPDIR=<folder with puppeteer-core> node render-thumb.mjs out -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=block">
+<style>
+  :root {
+    --ink: #16133A; --navy: #17153B; --navy2: #221A4A; --onNavy: #C9C6E4;
+    --c: #0A7F8B; --cb: #4AC4D6; --violet: #8A63FF; --red: #EF4A3D; --amber: #FDB414; --green: #94C83D; --cyan: #4AC4D6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0a1f; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 24px; display: grid; gap: 24px; justify-content: start; }
+  .art { position: relative; overflow: hidden; background:
+      radial-gradient(52% 78% at 78% 34%, rgba(74, 196, 214, .40), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(10, 127, 139, .30), transparent 70%),
+      radial-gradient(40% 50% at 30% 0%, rgba(138, 99, 255, .25), transparent 70%),
+      linear-gradient(160deg, #1F2350 0%, var(--navy) 50%, #0F0D2C 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .16;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+  #thumb { width: 1280px; height: 720px; }
+  #hero { width: 1120px; height: 700px; }
+  #card { width: 760px; height: 570px; }
+
+  .eyebrow { position: absolute; display: flex; align-items: center; gap: 14px; color: var(--onNavy); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .dots { display: flex; gap: 6px; } .dots i { border-radius: 50%; display: block; }
+  .head { position: absolute; color: #fff; font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
+  .grad { background: linear-gradient(90deg, #7FE0EC, #B9A4FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card { position: absolute; background: #fff; border-radius: 26px; box-shadow: 0 40px 80px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); }
+  .screen { position: absolute; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(80% 95% at 50% 20%, #FFFFFF 0%, #E3F6F9 45%, #A6E3EC 100%); }
+  .screen::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(10,127,139,.2) 1.3px, transparent 1.5px); background-size: 22px 22px; }
+  .bar { position: absolute; bottom: 0; border-radius: 8px 8px 0 0; }
+  .person { position: absolute; }
+  .cover { position: absolute; border-radius: 6px; box-shadow: 0 26px 40px -14px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.5); }
+  .ring { position: absolute; border-radius: 50%; border: 2px dashed rgba(74, 196, 214, .7); }
+  svg.seal { position: absolute; overflow: visible; filter: drop-shadow(0 16px 22px rgba(0,0,0,.5)); }
+</style>
+</head>
+<body>
+<div id="thumb" class="art"></div>
+<div id="hero" class="art"></div>
+<div id="card" class="art"></div>
+<script>
+const IMG = 'presenter-cutout-2000.webp', IW = 2000, IH = 3000;
+// points in the 2000px cutout: top of the hair, centre of the face, head band (breaks out above the card)
+const HEAD_TOP = 223, FACE_X = 843, HEADX = [110, 1090];
+const BRAND4 = ['--red', '--amber', '--green', '--cyan'];
+const el = (p, tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? v + 'px' : v]));
+
+function eyebrow(root, x, y, fs) {
+  const e = el(root, 'div', 'eyebrow', px({ left: x, top: y, fontSize: fs }));
+  const d = el(e, 'span', 'dots'); BRAND4.forEach((c) => el(d, 'i', '', px({ background: `var(${c})`, width: fs * 0.55, height: fs * 0.55 })));
+  el(e, 'span', '', {}, 'HR.com’s custom research');
+}
+function headline(root, x, y, fs) {
+  el(root, 'div', 'head', px({ left: x, top: y, fontSize: fs }), 'Position your brand<br>as an <span class="grad">industry</span><br><span class="grad">authority.</span>');
+}
+// real report cover with a shadow, rotated deg around its centre
+function cover(root, src, cx, cy, w, deg) {
+  const h = w * 828 / 640; const i = el(root, 'img', 'cover', px({ left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `rotate(${deg}deg)` })); i.src = src; return i;
+}
+// teal starburst seal with a white check (the video's seal())
+function seal(root, x, y, r, col = '#4AC4D6') {
+  let pts = ''; for (let i = 0; i < 28; i++) { const A = (i / 28) * Math.PI * 2, R = i % 2 ? r * 0.88 : r; pts += `${(Math.cos(A) * R).toFixed(1)},${(Math.sin(A) * R).toFixed(1)} `; }
+  el(root, 'div', '', px({ position: 'absolute', left: x, top: y, width: 0, height: 0 }),
+    `<svg class="seal" width="1" height="1"><polygon points="${pts}" fill="${col}"/>
+      <circle r="${r * 0.7}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/>
+      <path d="M${-r * .32} 0 L${-r * .08} ${r * .24} L${r * .36} ${-r * .24}" fill="none" stroke="#fff" stroke-width="${r * .16}" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+}
+// Research card: title strip, chart bars at the back of the screen, the person standing in it with her head above the card.
+function research(root, { L, T, W, H, pad, strip, headTop, scale, cx, bars = 'right' }) {
+  el(root, 'div', 'card', px({ left: L, top: T, width: W, height: H }));
+  const d = el(root, 'div', 'dots', px({ position: 'absolute', left: L + 24, top: T + strip / 2 - 6 }));
+  ['#EF4A3D', '#FDB414', '#94C83D'].forEach((c) => el(d, 'i', '', px({ background: c, width: 12, height: 12 })));
+  el(root, 'div', '', px({ position: 'absolute', left: L + 100, top: T + strip / 2 - 6, width: W * 0.32, height: 12, borderRadius: 6, background: '#E1E8EB' }));
+  const sL = L + pad, sT = T + strip, sW = W - 2 * pad, sB = T + H - pad;
+  const scr = el(root, 'div', 'screen', px({ left: sL, top: sT, width: sW, height: sB - sT }));
+  // rising chart bars behind her (the report's data), teal family with one violet
+  const hs = [0.34, 0.5, 0.44, 0.66, 0.82], cols = ['#A6E3EC', '#4AC4D6', '#7FD3E0', '#0A7F8B', '#8A63FF'], bw = sW * 0.075;
+  const x0 = bars === 'right' ? sW * 0.5 : sW * 0.06;
+  hs.forEach((h, i) => el(scr, 'span', 'bar', px({ left: x0 + i * bw * 1.32, width: bw, height: (sB - sT) * h, background: cols[i], opacity: 0.85 })));
+  const s = scale, w = IW * s, h = IH * s, x = cx - FACE_X * s, y = headTop - HEAD_TOP * s;
+  const img = el(root, 'img', 'person', px({ left: x, top: y, width: w, height: h })); img.src = IMG;
+  const sR = sL + sW, hz0 = x + HEADX[0] * s, hz1 = x + HEADX[1] * s;
+  const pts = [[hz0, -2000], [hz1, -2000], [hz1, T], [sR, T], [sR, sB], [sL, sB], [sL, T], [hz0, T]];
+  img.style.clipPath = 'polygon(' + pts.map(([X, Y]) => (X - x) + 'px ' + (Y - y) + 'px').join(',') + ')';
+}
+
+// ---------- YouTube thumbnail 1280x720 ----------
+{
+  const R = document.getElementById('thumb');
+  el(R, 'div', 'ring', px({ left: 1080, top: 40, width: 220, height: 220 }));
+  eyebrow(R, 74, 196, 20);
+  headline(R, 70, 248, 70);
+  cover(R, 'img/rr04-p01.jpg', 1176, 262, 150, 11);
+  cover(R, 'img/rr01-p01.jpg', 1192, 352, 150, 4);
+  research(R, { L: 760, T: 214, W: 400, H: 440, pad: 14, strip: 50, headTop: 104, scale: 0.215, cx: 912 });
+  cover(R, 'img/rr05-p01.jpg', 1178, 548, 164, -6);
+  seal(R, 760, 540, 50);
+}
+// ---------- Page 5 hero poster 1120x700 (16:10), no text ----------
+{
+  const R = document.getElementById('hero');
+  el(R, 'div', 'ring', px({ left: 900, top: -60, width: 260, height: 260 }));
+  // no report covers here: on desktop the page lays its own report fan (research_report-v2.webp) over the bottom-left
+  research(R, { L: 420, T: 190, W: 480, H: 480, pad: 14, strip: 52, headTop: 74, scale: 0.24, cx: 610, bars: 'right' });
+  seal(R, 420, 290, 56);
+}
+// ---------- Page 5 card poster 760x570 (4:3), no text; play button bottom-left ----------
+{
+  const R = document.getElementById('card');
+  el(R, 'div', 'ring', px({ left: -70, top: -70, width: 220, height: 220 }));
+  cover(R, 'img/rr04-p01.jpg', 170, 200, 170, -12);
+  cover(R, 'img/rr01-p01.jpg', 230, 260, 170, -4);
+  research(R, { L: 330, T: 170, W: 380, H: 380, pad: 12, strip: 46, headTop: 66, scale: 0.2, cx: 500, bars: 'right' });
+  seal(R, 710, 260, 46);
+}
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

@@ -119,7 +119,11 @@ export default function Wizard({ onHome }) {
   const [subjErr, setSubjErr] = useState('');
   const [startedAt, setStartedAt] = useState(0);
   const elapsed = useElapsed(busy || saveState.busy || designBusy || subjBusy || !!tweakBusy, startedAt);
-  const sessionPrev = useRef([]); // emails made in this session for the same series (no Drive lookup needed)
+  const sessionPrev = useRef([]); // earlier emails of this series: made in this session, or loaded from Drive
+  // Series email 2+: the earlier email's Drive folder, picked on the Series step
+  // state: idle | listing | listed | loading | loaded | error. loaded = its webcast details were filled in.
+  const [earlier, setEarlier] = useState({ state: 'idle', folders: [], filter: '', folderId: '', folderUrl: '', folderName: '', from: '', loaded: false, note: '', err: '' });
+  const [autoGen, setAutoGen] = useState(false); // generate as soon as the loaded data has rendered
   const genCount = useRef(0); // bumps on every generation so the brand form reloads its values
 
   const sampleThumbs = useMemo(() => {
@@ -161,14 +165,18 @@ export default function Wizard({ onHome }) {
         ...(custom
           ? { variant: 'custom', designSummary: custom.summary }
           : { variant: VARIANT_KEYS[job.variantIndex], variantIndex: job.variantIndex }),
-        brand: job.brand ? { primary: job.brand.primary, secondary: job.brand.secondary, dark: job.brand.dark, fontFamily: job.brand.fontFamily, site: design.clientUrl } : null,
+        brand: job.brand ? { primary: job.brand.primary, secondary: job.brand.secondary, dark: job.brand.dark, fontFamily: job.brand.fontFamily, serif: !!job.brand.serif, googleFontsUrl: job.brand.googleFontsUrl || '', brandName: job.brand.brandName || '', site: design.clientUrl } : null,
         copy: { preheader: job.copy.preheader, intro: job.copy.intro, learnings: job.copy.learnings },
+        // Everything a later email in the series needs, so it can skip the Design, Details and Webcast steps
+        webcast: { title: webcast.title, dateTime: webcast.dateTime, description: webcast.description, learnings: webcast.learnings, hosts: webcast.hosts, sponsorLogo: webcast.sponsorLogo, sponsorName: webcast.sponsorName, creditValue: webcast.creditValue, veUrl: webcast.veUrl },
+        details,
+        designChoice: { kind: design.kind, mode: design.mode, colorSource: design.colorSource, brief: design.brief, clientUrl: design.clientUrl },
         // Later emails in the series read these back, so their review screen can show them too
         ...(job.subjectSource === 'new' ? { subjectLines: job.subjectLines } : {}),
         ...(tweaks.length ? { designTweaks: tweaks.map((t) => t.request) } : {}),
       },
     });
-  }, [job, webcast, eventType, details, series, design.clientUrl, tweaks]);
+  }, [job, webcast, eventType, details, series, design, tweaks]);
 
   // ------------------------------------------------------------ generate
   async function generate({ keepDesign = false } = {}) {
@@ -177,7 +185,7 @@ export default function Wizard({ onHome }) {
     setError('');
     setSaveState({ busy: false, result: null, error: '' });
     setProgress([]);
-    const folder = mkFolder(dateIso, webcast.title);
+    const folder = earlier.folderName || mkFolder(dateIso, webcast.title);
     setNames({ folder, file: mkFile(dateIso, webcast.title, eventType, series.n, series.m) });
     try {
       // 1. Branding (runs alongside the rest)
@@ -203,9 +211,9 @@ export default function Wizard({ onHome }) {
 
       // 2. Earlier emails in the series
       let previous = keepDesign && job ? job.previous : sessionPrev.current;
-      let folderId = job?.folderId || null;
-      let folderUrl = job?.folderUrl || '';
-      if (series.n > 1 && !previous.length && !(keepDesign && job)) {
+      let folderId = job?.folderId || earlier.folderId || null;
+      let folderUrl = job?.folderUrl || earlier.folderUrl || '';
+      if (series.n > 1 && !previous.length && !folderId && !(keepDesign && job)) {
         setProg('Finding earlier emails in Google Drive', 'run');
         const look = await api('lookup', { eventType, folderName: folder });
         previous = look.files;
@@ -341,7 +349,7 @@ export default function Wizard({ onHome }) {
       title: webcast.title,
       speakers: (webcast.hosts || []).filter((h) => h.name || h.image).length || 1,
       dateTime: eventType === 'ondemand' ? '' : webcast.dateTime,
-      credits: !!details.credit,
+      credits: !!details.credit && !details.hideCredits,
       brand: job.brand ? `${job.brand.brandName || 'client'} ${job.brand.primary}${job.brand.fontFamily ? `, font ${job.brand.fontFamily}` : ''}` : '',
     };
   }
@@ -427,15 +435,81 @@ export default function Wizard({ onHome }) {
     setJob((j) => ({ ...j, previous: sessionPrev.current }));
     setSaveState({ busy: false, result: null, error: '' });
     setDesign((d) => ({ ...d, mode: d.mode === 'pick' ? 'auto' : d.mode }));
-    setStep(4);
+    // Same webcast, details and design settings: go straight to the new email
+    setAutoGen(true);
   }
+
+  // ------------------------------------------------------------ series email 2+: load the earlier email
+  async function listFolders() {
+    setEarlier((e) => ({ ...e, state: 'listing', err: '' }));
+    setStartedAt(nowMs());
+    try {
+      const r = await api('folders', { eventType });
+      setEarlier((e) => ({ ...e, state: 'listed', folders: r.folders }));
+    } catch (err) {
+      setEarlier((e) => ({ ...e, state: 'error', err: err.message }));
+    }
+  }
+
+  async function loadEarlier(f) {
+    setEarlier((e) => ({ ...e, state: 'loading', folderId: f.id, folderUrl: f.url, folderName: f.name, from: '', loaded: false, note: '', err: '' }));
+    setStartedAt(nowMs());
+    try {
+      const look = await api('lookup', { eventType, folderId: f.id });
+      const files = look.files || [];
+      sessionPrev.current = files;
+      setJob(null);
+      // The newest email that saved its webcast details (emails made before that was added don't have them)
+      const src = files.filter((x) => x.recipe?.webcast?.title)
+        .sort((a, b) => (b.recipe.series?.n || 0) - (a.recipe.series?.n || 0))[0];
+      const base = { state: 'loaded', folderUrl: look.folderUrl || f.url };
+      if (!files.length) {
+        setEarlier((e) => ({ ...e, ...base, note: 'No emails found in this folder. Continue with Next and fill in the steps as usual; this email is saved into the same folder.' }));
+        return;
+      }
+      const r = (src || files.find((x) => x.recipe) || {}).recipe || {};
+      const choice = r.designChoice;
+      const brand = r.brand && isHex(r.brand.primary) ? r.brand : null;
+      if (choice) {
+        // A hand-picked template isn't repeated: the app picks one the series hasn't used
+        setDesign((d) => ({ ...d, ...choice, brief: { ...d.brief, ...choice.brief }, mode: choice.mode === 'pick' ? 'auto' : choice.mode, pinned: false, clientBrand: brand }));
+      } else if (brand) {
+        setDesign((d) => ({ ...d, kind: 'template', mode: 'client', pinned: false, clientUrl: brand.site || '', clientBrand: brand }));
+      }
+      if (!src) {
+        setEarlier((e) => ({ ...e, ...base, note: `Found ${files.length} earlier email(s), but they were made before the app saved webcast details. Click Next and paste the webcast page data once.` }));
+        return;
+      }
+      setWebcast({ eventType, missing: [], description: '', learnings: [], hosts: [], sponsorLogo: '', sponsorName: '', creditValue: '', veUrl: '', ...r.webcast });
+      setDetails((d) => ({ ...d, ...r.details }));
+      setEarlier((e) => ({ ...e, ...base, loaded: true, from: src.name }));
+      setAutoGen(true);
+    } catch (err) {
+      setEarlier((e) => ({ ...e, state: 'error', err: err.message }));
+    }
+  }
+
+  // List the folders as soon as the Series step asks for an earlier email
+  useEffect(() => {
+    if (step === 1 && series.n > 1 && eventType && earlier.state === 'idle' && !sessionPrev.current.length) listFolders();
+  }, [step, series.n, eventType, earlier.state]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Runs after the loaded data has rendered, so generate() sees it
+  useEffect(() => {
+    if (!autoGen || !webcast) return;
+    setAutoGen(false);
+    setMaxStep(5);
+    setStepRaw(5);
+    generate();
+  }, [autoGen, webcast]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ------------------------------------------------------------ import
   function applyImport(text) {
     try {
       const d = parseImport(text);
-      if (webcast && webcast.title !== d.title) {
-        // A different webcast: forget the previous one's series and results
+      // A different webcast: forget the previous one's series and results. Not when a series
+      // folder was picked: then it's the same webcast's page re-pasted (the title may have been edited).
+      if (webcast && webcast.title !== d.title && !earlier.folderId) {
         sessionPrev.current = [];
         setJob(null);
       }
@@ -509,7 +583,14 @@ export default function Wizard({ onHome }) {
             <h2>What type of webcast is this email for?</h2>
             <div className="wz-cards">
               {EVENT_TYPES.map((t) => (
-                <button key={t.id} className={`wz-card ${eventType === t.id ? 'on' : ''}`} onClick={() => { setEventType(t.id); setJob(null); }}>
+                <button key={t.id} className={`wz-card ${eventType === t.id ? 'on' : ''}`} onClick={() => {
+                  if (t.id !== eventType) {
+                    sessionPrev.current = [];
+                    setEarlier((e) => ({ ...e, state: 'idle', folders: [], folderId: '', folderUrl: '', folderName: '', from: '', loaded: false, note: '', err: '' }));
+                  }
+                  setEventType(t.id);
+                  setJob(null);
+                }}>
                   <strong>{t.name}</strong><span>{t.hint}</span>
                 </button>
               ))}
@@ -527,6 +608,36 @@ export default function Wizard({ onHome }) {
             </div>
             {series.m < series.n && <p className="wz-warn">The email number can't be higher than the series total.</p>}
             <p className="wz-help">{series.n === 1 ? 'Email 1 also gets 10 subject line options, saved as a doc in the folder.' : "This email shows email 1's subject lines. If email 1's can't be found, it writes 10 and saves the doc."}</p>
+            {series.n > 1 && series.m >= series.n && (
+              <div className="wz-box wz-earlier">
+                {sessionPrev.current.length > 0 && earlier.state === 'idle' ? (
+                  <p className="wz-ok">Using the {sessionPrev.current.length} earlier email(s) made in this session.</p>
+                ) : (
+                  <>
+                    <h3>Which webcast is this for? <small>Pick the folder of the earlier email. The app loads its details, design and branding, then goes straight to the review.</small></h3>
+                    {earlier.state === 'listing' && <p className="wz-note">Reading the {TEMPLATES[eventType].name} folders in Google Drive… {elapsed}s</p>}
+                    {earlier.err && <p className="wz-err">{earlier.err}</p>}
+                    {(earlier.state === 'listed' || ((earlier.state === 'error' || earlier.state === 'loaded') && earlier.folders.length > 0)) && (
+                      <>
+                        <input className="wz-filter" value={earlier.filter} onChange={(e) => setEarlier((x) => ({ ...x, filter: e.target.value }))} placeholder="Filter by webcast name or date" />
+                        <div className="wz-folders">
+                          {earlier.folders.filter((f) => f.name.toLowerCase().includes(earlier.filter.trim().toLowerCase())).map((f) => (
+                            <button key={f.id} className={earlier.folderId === f.id ? 'on' : ''} onClick={() => loadEarlier(f)}>{f.name}</button>
+                          ))}
+                          {earlier.folders.length === 0 && <small className="wz-note">No webcast folders found.</small>}
+                        </div>
+                      </>
+                    )}
+                    {earlier.state === 'loading' && <p className="wz-note">Loading the emails in "{earlier.folderName}"… {elapsed}s</p>}
+                    {earlier.state === 'loaded' && earlier.note && <p className="wz-warn">{earlier.note} <a href={earlier.folderUrl} target="_blank" rel="noreferrer">Open folder ↗</a></p>}
+                    {earlier.state !== 'listing' && earlier.state !== 'loading' && (
+                      <button className="wz-secondary" onClick={listFolders}>↻ Refresh list</button>
+                    )}
+                    <small className="wz-note">Folder not listed? Click Next and fill in the steps as usual.</small>
+                  </>
+                )}
+              </div>
+            )}
           </section>
         )}
 
@@ -649,6 +760,7 @@ export default function Wizard({ onHome }) {
         {step === 4 && (
           <section>
             <h2>Webcast page content</h2>
+            {earlier.loaded && <p className="wz-ok">Loaded from the earlier email ({earlier.from}). Paste the page again only if something on it changed.</p>}
             <p className="wz-help">On the hr.com webcast page, click <strong>📋 Grab Webcast</strong>, then come back and press the button. <a href="/bookmarklet.html" target="_blank" rel="noreferrer">Install the bookmarklet ↗</a></p>
             <button className="wz-primary" onClick={pasteFromClipboard}>Paste from Webcast Page</button>
             <details className="wz-manual">
@@ -693,12 +805,25 @@ export default function Wizard({ onHome }) {
               {job && !busy && (
                 <>
                   {missing.length > 0 && <p className="wz-warn">Still empty: {missing.join(', ')}. Fill them in under Email details below.</p>}
+                  {earlier.loaded && <p className="wz-note">Details, design settings and branding loaded from {earlier.from}. Webcast page changed? <button className="wz-link" onClick={() => setStep(4)}>Paste it again</button></p>}
 
                   <div className="wz-box">
                     <details open={missing.length > 0}>
                       <summary><h3>Email details</h3> <small className="wz-note">Title, date, logo, speakers, links and credits. Edits show in the preview right away.</small></summary>
                       <DetailsEditor eventType={eventType} webcast={webcast} setWebcast={setWebcast} details={details} setDetails={setDetails} />
                     </details>
+                  </div>
+
+                  <div className="wz-box">
+                    <h3>Credit section</h3>
+                    {details.credit ? (
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                        <input type="checkbox" checked={!details.hideCredits} onChange={(e) => setDetails((d) => ({ ...d, hideCredits: !e.target.checked }))} />
+                        Show the credit section <small>({details.credit.trim() || 'custom'})</small>
+                      </label>
+                    ) : (
+                      <small className="wz-note">No credits picked, so this email has no credit section. Pick one under Email details to add it.</small>
+                    )}
                   </div>
 
                   <div className="wz-box">
@@ -920,6 +1045,13 @@ const CSS = `
 .wz-box { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
 .wz-box h3 { margin: 0 0 4px; font-size: 15px; }
 .wz-box h3 small { font-weight: 500; color: #94A3B8; font-size: 12px; }
+.wz-earlier { max-width: 680px; margin-top: 18px; }
+.wz-earlier h3 small { display: block; margin-top: 4px; }
+.wz-filter { width: 100%; margin: 10px 0 8px; }
+.wz-folders { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; margin-bottom: 10px; }
+.wz-folders button { text-align: left; border: 1px solid #E2E8F0; background: #fff; border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer; color: #1E293B; }
+.wz-folders button:hover { border-color: #93C5FD; }
+.wz-folders button.on { background: #02588E; border-color: #02588E; color: #fff; }
 .wz-prog { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
 .wz-prog li { padding: 6px 0 6px 24px; position: relative; display: flex; flex-direction: column; gap: 2px; }
 .wz-prog li small { color: #64748B; }

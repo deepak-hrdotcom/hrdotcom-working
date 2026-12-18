@@ -1,0 +1,735 @@
+<title>Webcasts Video Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=block">
+<style>
+/* Layout: a production storyboard sheet. Header with the run sheet, a proportional timeline, a two-column grid of 16:9 stills with their notes, then open items. Colors follow the redesigned Webcasts page. */
+:root {
+  --bg: #F4F2FA;
+  --surface: #FFFFFF;
+  --ink: #16133A;
+  --muted: #4E4A66;
+  --line: #E4E2EE;
+  --accent: #5B2EE0;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F1ECFF;
+  --navy: #17153B;
+  --flag-bg: #FFF3D6;
+  --flag-ink: #6E4700;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #100E27; --surface: #1A1740; --ink: #F1EFFA; --muted: #C9C6E4; --line: #2F2A5C;
+    --accent: #B9A4FF; --accent-ink: #16133A; --accent-soft: #2A2262; --navy: #0B0A1E; --flag-bg: #3A2E0E; --flag-ink: #FDD27A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #100E27; --surface: #1A1740; --ink: #F1EFFA; --muted: #C9C6E4; --line: #2F2A5C;
+  --accent: #B9A4FF; --accent-ink: #16133A; --accent-soft: #2A2262; --navy: #0B0A1E; --flag-bg: #3A2E0E; --flag-ink: #FDD27A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; padding-inline: 16px; padding-block: 28px 56px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: #EF4A3D; } .dots i:nth-child(2) { background: #FDB414; } .dots i:nth-child(3) { background: #94C83D; } .dots i:nth-child(4) { background: #4AC4D6; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 10px 0 0; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.lede { margin: 12px 0 0; max-width: 68ch; color: var(--muted); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.facts li { padding: 6px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.facts b { color: var(--accent); font-weight: 800; }
+
+/* timeline */
+.tl { display: grid; gap: 8px; }
+.tl__bar { display: flex; height: 44px; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.tl__seg { position: relative; display: grid; place-items: center; min-width: 0; color: #fff; font-size: 12px; font-weight: 800; text-decoration: none; border-right: 2px solid var(--bg); font-variant-numeric: tabular-nums; }
+.tl__seg:last-child { border-right: 0; }
+.tl__seg:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.tl__scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tl__key { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.tl__key span { display: inline-flex; align-items: center; gap: 6px; }
+.tl__key i { width: 12px; height: 12px; border-radius: 4px; display: block; }
+
+/* beats */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.beat { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -36px rgba(22, 19, 58, .45); overflow: hidden; scroll-margin-top: 16px; }
+.still { position: relative; margin: 0; background: #17153B; }
+.still canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.meta { display: grid; gap: 14px; padding: 18px 20px 22px; min-width: 0; }
+.meta__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+.meta h2 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800; flex: 1 1 auto; min-width: 0; }
+.time { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+dl { display: grid; gap: 10px; margin: 0; }
+dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 520px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+dt { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding-top: 2px; }
+dd { margin: 0; min-width: 0; }
+dd.vo { font-weight: 600; }
+dd.vo q { quotes: "\201C" "\201D"; }
+.flag { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 6px; background: var(--flag-bg); color: var(--flag-ink); font-size: 12px; font-weight: 800; }
+
+/* open items */
+.panel { background: var(--surface); border-radius: 20px; box-shadow: 0 0 0 1px var(--line); padding: 24px clamp(18px, 3vw, 32px); display: grid; gap: 14px; }
+.panel h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.panel ol, .panel ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 86ch; }
+.panel li::marker { color: var(--accent); font-weight: 800; }
+.panel strong { font-weight: 800; }
+.quote-edit { margin: 6px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; }
+.quote-edit s { color: var(--muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 980px) { .two { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>HR.com advertiser videos · Video 1 of 6</p>
+    <h1>Webcasts video storyboard</h1>
+    <p class="lede">Eleven beats for the new Webcasts explainer, drawn in the final style: the calm Clean Tech look recolored to the Webcasts page, with navy scenes for the open and the close. Each still shows the end of its beat. Voiceover is the approved script, word for word.</p>
+    <ul class="facts">
+      <li>Length <b>about 1:53</b></li>
+      <li><b>11</b> beats</li>
+      <li>VO <b>Emma Johnson</b>, 258 words at about 155 wpm</li>
+      <li><b>1920×1080</b>, 30 fps, MP4 for YouTube</li>
+      <li>Captions as a separate <b>.srt</b></li>
+    </ul>
+  </header>
+
+  <section class="tl" aria-label="Timeline">
+    <div class="tl__bar" id="tlbar"></div>
+    <div class="tl__scale"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span id="tlend">1:53</span></div>
+    <div class="tl__key"><span><i style="background:#17153B"></i>Navy scene</span><span><i style="background:#5B2EE0"></i>Light scene</span><span><i style="background:#2C9C9F"></i>Product proof (dashboard)</span><span><i style="background:#C0386B"></i>Client quote</span></div>
+  </section>
+
+  <section class="grid" id="beats" aria-label="Storyboard panels"></section>
+
+  <div class="two">
+    <section class="panel" aria-labelledby="flags-title">
+      <h2 id="flags-title">Facts and assumptions to confirm</h2>
+      <ol>
+        <li><strong>Registrations: 400+ vs 300+.</strong> The script says "We average 400 plus registrations". The Webcasts page says "an average of 300+ registrants per webcast" and its dashboard mockup shows 300+. The VO and the dashboard still use 400+ as written. The PMs need to confirm one number for the video and the page.</li>
+        <li><strong>Community size.</strong> "Close to 2 million HR professionals" is used as written; it matches the page ("close to 2 Million HR professionals").</li>
+        <li><strong>Testimonial.</strong> Kore (Shaun Fiedler, Revenue Marketing Manager), the 2024 webcast quote, edited down with its own words as Sue Kelley asked. Emma reads it aloud. Sue should confirm the cut:
+          <p class="quote-edit">The constant communication and swift and effective responsiveness from our Account manager absolutely exceeded expectations. 15/10! <s>The quality content and number of items we got with our package was a pleasant surprise.</s> We were able to meet our main marketing goal<s> while bringing HR and recruiters education and awareness about how AI can help their business</s>.</p>
+        </li>
+        <li><strong>One comma.</strong> The script line "your content promotions and presentation" is read as "your content, promotions and presentation" (the old video read it that way too).</li>
+        <li><strong>No invented words on screen.</strong> Every on-screen word comes from the script or the Webcasts page; each panel lists its source. Where a screen needs content (topic, profile, form fields, lead names), it shows placeholder bars like the page's dashboard mockup. Avatar initials are the ones on the page mockup.</li>
+        <li><strong>Webcast expert: HR.com or third party?</strong> The script says "An HR.com webcast expert". The page says "HR.com will provide you with a third party expert who will work with you to build your content and presentation". The video follows the script; the PMs should confirm which is right.</li>
+        <li><strong>"Lead integration"</strong> is shown as leads flowing into an unlabeled database icon. The Webcasts script and page don't say where leads go (the Buyer Activation script says "to your CRM"), so the CRM isn't named.</li>
+        <li><strong>Certification credits</strong> are shown generically; no SHRM or HRCI names, since the script doesn't name them.</li>
+        <li><strong>Script source.</strong> The Google Doc couldn't be re-read today (the connector returned "not found"), so this uses the copy saved on 2026-12-07. Please flag any script edits made since.</li>
+        <li><strong>Length.</strong> About 1:53 is longer than the 60–90 s landing-page norm because the approved script and a read-aloud quote need it. A 30–45 s cut-down can follow once the PMs agree on what to trim.</li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="next-title">
+      <h2 id="next-title">After your OK</h2>
+      <ol>
+        <li>Record the full VO with Emma Johnson and check every word with Whisper.</li>
+        <li>Retime the beats to the real VO, then build the animation from this page's drawing code, with sound.</li>
+        <li>Render 1080p MP4, plus the .srt captions, YouTube chapters and a thumbnail.</li>
+        <li>Swap the video id on the Webcasts page.</li>
+      </ol>
+      <h2>Style in one line</h2>
+      <ul>
+        <li>Plus Jakarta Sans, mist and white cards, violet <span style="white-space:nowrap">#5B2EE0</span> as the accent, the four brand dots for color, navy for the open and the CTA, and the page's own dashboard mockup as product proof.</li>
+        <li>The expert avatar is drawn for now. The build can use a stock photo, keeping the cast mixed by ethnicity, age and gender.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>
+// =====================================================================================================
+// Storyboard stills for Video 1 (Webcasts). Every scene is a pure function of local time (seconds from
+// the beat's start), so the build reuses these functions as they are. Canvas is 1280x720 (render scales to 1080p).
+// =====================================================================================================
+const W = 1280, H = 720;
+const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, u) => a + (b - a) * u;
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const ez = {
+  out3: (u) => 1 - Math.pow(1 - u, 3),
+  inout3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  outExpo: (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
+  back: (u, s = 1.7) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2)),
+};
+const rng = (seed) => { let a = [...String(seed)].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0, 2166136261); return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+// Webcasts page tokens (000-advertise-redesign/pages/03-webcasts-virtual-events.html)
+const C = {
+  mist: '#F4F2FA', paper: '#FFFFFF', ink: '#16133A', navy: '#17153B', navy2: '#221A4A', mute: '#4E4A66', faint: '#8F8AA8', line: '#E4E2EE',
+  c: '#5B2EE0', cb: '#8A63FF', lav: '#C4B2FF', tint: '#F1ECFF', card: '#F7F5FD', onNavy: '#C9C6E4',
+  red: '#EF4A3D', amber: '#FDB414', green: '#94C83D', cyan: '#4AC4D6', ok: '#1F9D55', okSoft: '#E3F5EA', pink: '#E51069',
+};
+const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+const HEAD = (px, w = 800) => `${w} ${px}px ${FONT}`;
+const ITAL = (px, w = 800) => `italic ${w} ${px}px ${FONT}`;
+const BRAND4 = [C.red, C.amber, C.green, C.cyan];
+
+// ---------- UI kit (Clean Tech helpers, recolored) ----------
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const textW = (c, s, font) => { c.save(); c.font = font; c.letterSpacing = '0px'; const w = c.measureText(s).width; c.restore(); return w; };
+const pxOf = (font) => parseFloat(/(\d+)px/.exec(font)[1]);
+function rise(c, s, x, y, font, color, t0, t, o = {}) {
+  const w = textW(c, s, font); if (t < t0) return w;
+  const px = pxOf(font), e = ez.outExpo(span(t, t0, t0 + (o.dur || 0.5)));
+  c.save(); c.beginPath(); c.rect(x - 14, y - px * 1.02, w + 28, px * 1.36); c.clip();
+  c.globalAlpha *= Math.min(1, e * 1.6) * (o.alpha == null ? 1 : o.alpha); c.font = font; c.letterSpacing = '0px'; c.fillStyle = color; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillText(s, x, y + (1 - e) * px * 0.9); c.restore(); return w;
+}
+function pillBehind(c, box, font, p, color, pad = 16) {
+  if (p <= 0) return; const px = pxOf(font); c.save(); c.fillStyle = color; rr(c, box.x - pad, box.y - px * 0.9, (box.w + pad * 2) * ez.outExpo(p), px * 1.16, px * 0.28); c.fill(); c.restore();
+}
+// words: [[text, t0, color?]]; o.pill = { i0, i1, t0, color }
+function riseLine(c, words, x, y, font, color, t, o = {}) {
+  // a pill gets its own padding as extra room around its words, so it never touches the neighbours
+  const pp = o.pill ? (o.pill.pad || 16) : 0, gap = (i) => (o.pill && (i === o.pill.i0 || i === o.pill.i1 + 1) ? pp : 0);
+  const sp = textW(c, ' ', font), ws = words.map((w) => textW(c, w[0], font)), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1) + words.reduce((a, _, i) => a + (i ? gap(i) : 0), 0);
+  let cx = o.align === 'center' ? x - tot / 2 : x; const boxes = [];
+  words.forEach((w, i) => { if (i) cx += gap(i); boxes.push({ x: cx, w: ws[i], y }); cx += ws[i] + sp; });
+  let p = 0;
+  if (o.pill) { const P = o.pill; p = span(t, P.t0, P.t0 + 0.4); if (p > 0) { const b0 = boxes[P.i0], b1 = boxes[P.i1]; pillBehind(c, { x: b0.x, w: b1.x + b1.w - b0.x, y }, font, p, P.color || C.c, P.pad || 16); } }
+  words.forEach(([s, t0, col], i) => { let cc = col || color; if (o.pill && i >= o.pill.i0 && i <= o.pill.i1 && p > 0.5) cc = o.pill.ink || '#fff'; rise(c, s, boxes[i].x, y, font, cc, t0, t, { alpha: o.alpha }); });
+  return boxes;
+}
+const typed = (full, t, a, b) => full.slice(0, Math.floor(full.length * span(t, a, b)));
+function softCard(c, x, y, w, h, r, o = {}) {
+  c.save(); c.shadowColor = o.shadow || 'rgba(22,19,58,0.12)'; c.shadowBlur = o.blur == null ? 44 : o.blur; c.shadowOffsetY = o.offY == null ? 16 : o.offY;
+  c.fillStyle = o.fill || C.paper; rr(c, x, y, w, h, r); c.fill(); c.restore();
+  if (o.border !== false) { c.save(); c.strokeStyle = o.border || 'rgba(22,19,58,0.08)'; c.lineWidth = 1.5; rr(c, x, y, w, h, r); c.stroke(); c.restore(); }
+}
+function label(c, s, x, y, px, color, align = 'left', alpha = 1) {
+  if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; c.font = HEAD(px, 800); c.letterSpacing = Math.round(px * 0.16) + 'px'; c.fillStyle = color; c.textAlign = align; c.fillText(s.toUpperCase(), x, y); c.restore();
+}
+// the brand four-dot mark before an eyebrow label
+function eyebrow(c, text, x, y, px, color, alpha = 1, align = 'left') {
+  if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; c.font = HEAD(px, 800); c.letterSpacing = Math.round(px * 0.18) + 'px';
+  const s = text.toUpperCase(), tw = c.measureText(s).width, r = px * 0.3, gap = px * 0.82, dw = gap * 3 + r * 2, total = dw + px * 0.7 + tw;
+  const x0 = align === 'center' ? x - total / 2 : x;
+  BRAND4.forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(x0 + r + i * gap, y - px * 0.36, r, 0, 7); c.fill(); });
+  c.fillStyle = color; c.textAlign = 'left'; c.fillText(s, x0 + dw + px * 0.7, y); c.restore();
+}
+function checkMark(c, x, y, r, p, fill = C.ok) {
+  if (p <= 0) return; const s = ez.back(clamp(p), 2.2); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = fill; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.24; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-r * 0.42, 0.02 * r); c.lineTo(-r * 0.1, r * 0.32); c.lineTo(r * 0.45, -r * 0.3); c.stroke(); c.restore();
+}
+function cursorArrow(c, x, y, s = 1.4) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 6; c.shadowOffsetY = 2;
+  c.fillStyle = '#111'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 22); c.lineTo(5.5, 17); c.lineTo(9.5, 26); c.lineTo(13, 24.5); c.lineTo(9, 15.5); c.lineTo(16, 15.5); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.stroke(); c.restore();
+}
+function chip(c, s, x, y, px, bg, fg, padX = 16, h = px * 2) {
+  const w = textW(c, s, HEAD(px, 800)) + padX * 2; c.save(); c.fillStyle = bg; rr(c, x, y, w, h, h / 2); c.fill(); c.font = HEAD(px, 800); c.fillStyle = fg; c.textBaseline = 'middle'; c.fillText(s, x + padX, y + h / 2 + px * 0.04); c.restore(); return w;
+}
+function avatar(c, x, y, r, ini, bg, fg, ring = '#fff') {
+  c.save(); c.fillStyle = bg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.lineWidth = Math.max(2, r * 0.1); c.strokeStyle = ring; c.stroke();
+  c.fillStyle = fg; c.font = HEAD(Math.round(r * 0.68), 800); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ini, x, y + r * 0.05); c.restore();
+}
+const AVP = [['JM', C.c, '#fff'], ['AR', C.cyan, C.ink], ['KL', C.amber, C.ink], ['SP', C.red, '#fff'], ['DN', C.green, C.ink], ['TV', C.cb, '#fff']];
+function personIcon(c, cx, cy, s, col) {
+  c.fillStyle = col; c.beginPath(); c.arc(cx, cy - s * 0.2, s * 0.17, 0, 7); c.fill();
+  rr(c, cx - s * 0.27, cy + s * 0.02, s * 0.54, s * 0.4, [s * 0.2, s * 0.2, s * 0.05, s * 0.05]); c.fill();
+}
+// drawn portrait placeholder (the build may swap in a stock photo)
+function drawPerson(c, x, y, r) {
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#E4DCFF'; c.fill(); c.clip();
+  c.fillStyle = C.c; c.beginPath(); c.ellipse(x, y + r * 0.98, r * 0.74, r * 0.55, 0, 0, 7); c.fill();
+  c.fillStyle = '#7A4A2E'; rr(c, x - r * 0.12, y + r * 0.1, r * 0.24, r * 0.32, r * 0.08); c.fill();
+  c.beginPath(); c.ellipse(x, y - r * 0.1, r * 0.3, r * 0.36, 0, 0, 7); c.fill();
+  c.fillStyle = '#24160F'; c.beginPath(); c.ellipse(x, y - r * 0.3, r * 0.36, r * 0.26, 0, Math.PI, 0); c.fill();
+  [[-0.3, -0.18], [0.3, -0.18], [-0.18, -0.5], [0.12, -0.52]].forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx * r, y + dy * r, r * 0.13, 0, 7); c.fill(); });
+  c.fillStyle = '#fff'; rr(c, x - r * 0.16, y + r * 0.44, r * 0.32, r * 0.1, r * 0.05); c.fill();
+  c.restore(); c.save(); c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.restore();
+}
+// the "Your slides" thumbnail from the page's dashboard mockup
+function drawSlide(c, x, y, w, h, o = {}) {
+  c.save(); rr(c, x, y, w, h, o.r || 16); c.clip();
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#2A1F6E'); g.addColorStop(1, C.c); c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.globalAlpha = 0.22; c.fillStyle = C.cyan; c.beginPath(); c.arc(x + w * 0.9, y + h * 0.08, h * 0.5, 0, 7); c.fill();
+  c.fillStyle = C.pink; c.globalAlpha = 0.16; c.beginPath(); c.arc(x + w * 0.05, y + h * 1.05, h * 0.42, 0, 7); c.fill(); c.globalAlpha = 1;
+  if (o.tag) label(c, o.tag, x + w * 0.07, y + h * 0.24, Math.max(16, Math.round(h * 0.09)), 'rgba(255,255,255,0.85)');
+  const by = y + h * (o.tag ? 0.42 : 0.26);
+  c.fillStyle = 'rgba(255,255,255,0.9)'; rr(c, x + w * 0.07, by, w * 0.62, h * 0.07, h * 0.035); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.45)'; rr(c, x + w * 0.07, by + h * 0.13, w * 0.4, h * 0.07, h * 0.035); c.fill();
+  const px = Math.max(14, Math.round(h * 0.085)), lw = textW(c, 'Your logo', HEAD(px, 800)) + px * 1.2, lh = px * 1.7;
+  c.fillStyle = '#fff'; rr(c, x + w - lw - w * 0.04, y + h - lh - h * 0.07, lw, lh, 8); c.fill();
+  c.font = HEAD(px, 800); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText('Your logo', x + w - lw - w * 0.04 + px * 0.6, y + h - lh / 2 - h * 0.07 + 1);
+  c.restore();
+}
+const bez = (p0, p1, p2, p3, u) => { const v = 1 - u; return [v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0], v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]]; };
+function dashedPath(c, pts, p, t, col = 'rgba(91,46,224,0.6)') {
+  if (p <= 0) return; const m = Math.max(2, Math.ceil(pts.length * p));
+  c.save(); c.strokeStyle = col; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([2, 11]); c.lineDashOffset = -t * 40;
+  c.beginPath(); pts.slice(0, m).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();
+}
+function travelDot(c, [x, y], col = C.c) {
+  const g = c.createRadialGradient(x, y, 0, x, y, 30); g.addColorStop(0, 'rgba(91,46,224,0.4)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 30, 0, 7); c.fill();
+  c.fillStyle = col; c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill();
+}
+const gradH = (c, x0, x1, a, b) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+
+// ---------- backgrounds ----------
+function bgLight(c, t) {
+  c.fillStyle = C.mist; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(1090 + Math.sin(t * 0.3) * 60, 70, 0, 1090, 70, 760); g.addColorStop(0, 'rgba(91,46,224,0.11)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(150, 690, 0, 150, 690, 620); g2.addColorStop(0, 'rgba(74,196,214,0.10)'); g2.addColorStop(1, 'rgba(74,196,214,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(22,19,58,0.075)'; const off = (t * 6) % 32;
+  for (let y = 16; y < H; y += 32) for (let x = 16 - off; x < W; x += 32) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+}
+function bgNavy(c, t) {
+  c.fillStyle = C.navy; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(640 + Math.sin(t * 0.25) * 80, -40, 0, 640, -40, 900); g.addColorStop(0, 'rgba(91,46,224,0.55)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(1180, 720, 0, 1180, 720, 560); g2.addColorStop(0, 'rgba(74,196,214,0.16)'); g2.addColorStop(1, 'rgba(74,196,214,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  const g3 = c.createRadialGradient(80, 700, 0, 80, 700, 480); g3.addColorStop(0, 'rgba(229,16,105,0.10)'); g3.addColorStop(1, 'rgba(229,16,105,0)'); c.fillStyle = g3; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,255,0.055)'; const off = (t * 6) % 32;
+  for (let y = 16; y < H; y += 32) for (let x = 16 - off; x < W; x += 32) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+}
+function vignette(c, dark) {
+  const v = c.createRadialGradient(640, 360, 380, 640, 360, 820); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, dark ? 'rgba(0,0,0,0.28)' : 'rgba(22,19,58,0.07)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+// gentle push-in over the beat
+function cam(c, t, dur) { const z = 1 + 0.025 * ez.inout3(span(t, 0, dur)); c.translate(640, 360); c.scale(z, z); c.translate(-640, -360); }
+
+// =====================================================================================================
+// SCENES (t = seconds from the beat's start)
+// =====================================================================================================
+// 1 · Open (navy)
+function sceneOpen(c, t) {
+  cam(c, t, 8.6);
+  [[118, 150], [1162, 168], [86, 548], [1194, 520], [250, 660], [1036, 662]].forEach(([x, y], i) => {
+    const t0 = 5.6 + i * 0.15, s = ez.back(span(t, t0, t0 + 0.45)); if (s <= 0) return; const [ini, bg, fg] = AVP[(i + 1) % 6];
+    c.save(); c.translate(x, y + Math.sin(t * 1.1 + i) * 5); c.scale(s, s); avatar(c, 0, 0, 34, ini, bg, fg, 'rgba(255,255,255,0.3)'); c.restore();
+  });
+  eyebrow(c, 'HR.com Webcasts', 640, 168, 22, C.onNavy, span(t, 0.3, 0.7), 'center');
+  const F = HEAD(96);
+  riseLine(c, [['Share', 0.55], ['thought', 0.68]], 640, 296, F, '#fff', t, { align: 'center' });
+  riseLine(c, [['leadership.', 0.82]], 640, 400, F, '#fff', t, { align: 'center' });
+  const b = riseLine(c, [['Gather', 1.0], ['leads.', 1.1]], 640, 504, F, '#fff', t, { align: 'center' });
+  const p = ez.inout3(span(t, 6.3, 7.0));
+  if (p > 0) { const x0 = b[0].x, x1 = b[1].x + b[1].w; c.save(); c.beginPath(); c.rect(x0 - 10, 504 - 110, (x1 - x0 + 20) * p, 150); c.clip(); riseLine(c, [['Gather', 0], ['leads.', 0]], 640, 504, F, gradH(c, x0, x1, '#B9A4FF', C.cyan), 9, { align: 'center' }); c.restore(); }
+  const cs = ez.back(span(t, 2.3, 2.75), 2); if (cs > 0) {
+    const s = 'A turnkey solution', w = textW(c, s, HEAD(28, 700)) + 96; c.save(); c.translate(640, 590); c.scale(cs, cs);
+    c.fillStyle = '#fff'; rr(c, -w / 2, -30, w, 60, 30); c.fill(); checkMark(c, -w / 2 + 34, 0, 16, 1); c.font = HEAD(28, 700); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 64, 2); c.restore();
+  }
+}
+// 2 · Targeting
+function sceneTarget(c, t) {
+  cam(c, t, 4.8);
+  riseLine(c, [['We', 0.1], ['target', 0.2], ['an', 0.3], ['audience', 0.4]], 90, 146, HEAD(78), C.ink, t, { pill: { i0: 3, i1: 3, t0: 2.2 } });
+  const e1 = ez.outExpo(span(t, 0.3, 0.8)); if (e1 > 0) {
+    c.save(); c.globalAlpha = e1; c.translate(0, (1 - e1) * 40); softCard(c, 90, 205, 500, 165, 24); label(c, 'Your topic', 124, 250, 19, C.mute);
+    // placeholder bars, as in the page mockup (no invented topic text)
+    const p = ez.out3(span(t, 0.7, 1.6)); c.fillStyle = '#CFC5F0'; rr(c, 124, 288, Math.max(12, 360 * p), 16, 8); c.fill(); c.fillStyle = '#E2DDF3'; rr(c, 124, 318, Math.max(12, 250 * p), 16, 8); c.fill();
+    if (t < 1.9 && Math.floor(t * 2.4) % 2 === 0) { c.fillStyle = C.c; c.fillRect(130 + 360 * p, 282, 3, 28); }
+    c.restore();
+  }
+  const e2 = ez.outExpo(span(t, 1.1, 1.6)); if (e2 > 0) {
+    c.save(); c.globalAlpha = e2; c.translate(0, (1 - e2) * 40); softCard(c, 90, 390, 500, 240, 24); label(c, 'Customer profile', 124, 435, 19, C.mute);
+    [[124, 466, 150], [290, 466, 120], [426, 466, 130], [124, 532, 190], [330, 532, 140]].forEach(([x, y, w], i) => {
+      const k = ez.back(span(t, 1.4 + i * 0.18, 1.8 + i * 0.18), 2); if (k <= 0) return;
+      c.save(); c.translate(x + w / 2, y + 24); c.scale(k, k); c.fillStyle = C.tint; rr(c, -w / 2, -24, w, 48, 24); c.fill();
+      c.fillStyle = [C.c, C.cb, C.cyan, C.amber, C.green][i]; c.beginPath(); c.arc(-w / 2 + 22, 0, 7, 0, 7); c.fill(); c.fillStyle = '#CFC5F0'; rr(c, -w / 2 + 38, -6, w - 58, 12, 6); c.fill(); c.restore();
+    });
+    c.restore();
+  }
+  const path = Array.from({ length: 30 }, (_, i) => [604 + i * 6, 430]);
+  dashedPath(c, path, span(t, 2.2, 2.6), t);
+  if (t > 2.6) travelDot(c, path[Math.floor(((t - 2.6) * 0.9 % 1) * 29)]);
+  const e3 = ez.outExpo(span(t, 2.4, 2.9)); if (e3 > 0) {
+    c.save(); c.globalAlpha = e3; c.translate((1 - e3) * 60, 0); softCard(c, 790, 205, 400, 425, 24); label(c, 'Target audience', 824, 250, 19, C.mute);
+    const cx = 990, cy = 440; [[150, C.tint], [108, '#E4DCFF'], [66, C.lav], [26, C.c]].forEach(([r, col], i) => { const k = ez.out3(span(t, 2.6 + i * 0.1, 3.1 + i * 0.1)); c.fillStyle = col; c.beginPath(); c.arc(cx, cy, r * k, 0, 7); c.fill(); });
+    [-70, 10, 95, 165, 230, 300].forEach((a, i) => {
+      const r0 = i % 2 ? 108 : 150, k = ez.out3(span(t, 2.9 + i * 0.1, 3.7 + i * 0.1)); if (k <= 0) return; const rad = lerp(230, r0, k), A = (a * Math.PI) / 180;
+      c.save(); c.globalAlpha *= k; avatar(c, cx + Math.cos(A) * rad, cy + Math.sin(A) * rad, 24, ...AVP[i]); c.restore();
+    });
+    checkMark(c, cx, cy, 24, span(t, 3.9, 4.2));
+    c.restore();
+  }
+}
+// 3 · Up a notch
+function sceneNotch(c, t) {
+  cam(c, t, 5.5);
+  [[40, C.lav], [72, C.cb], [104, C.c]].forEach(([h, col], i) => { const k = ez.back(span(t, 0.2 + i * 0.15, 0.6 + i * 0.15), 1.6); if (k <= 0) return; c.fillStyle = col; rr(c, 562 + i * 58, 214 - h * k, 44, h * k, 10); c.fill(); });
+  const a = ez.back(span(t, 0.8, 1.15), 2); if (a > 0) { c.save(); c.translate(700, 96); c.scale(a, a); c.strokeStyle = C.c; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, 14); c.lineTo(0, -14); c.moveTo(-11, -3); c.lineTo(0, -14); c.lineTo(11, -3); c.stroke(); c.restore(); }
+  const F = HEAD(90);
+  riseLine(c, [['Take', 0.3], ['your', 0.4], ['webcast', 0.5]], 640, 344, F, C.ink, t, { align: 'center' });
+  riseLine(c, [['programs', 0.65], ['up', 0.8], ['a', 0.85], ['notch,', 0.9]], 640, 452, F, C.ink, t, { align: 'center', pill: { i0: 1, i1: 3, t0: 3.4 } });
+  const k = ez.back(span(t, 4.4, 4.85), 2); if (k > 0) {
+    const s = 'HR.com can help', w = textW(c, s, HEAD(32, 800)) + 150; c.save(); c.translate(640, 556); c.scale(k, k);
+    softCard(c, -w / 2, -34, w, 68, 34, { blur: 30, offY: 10 }); BRAND4.forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(-w / 2 + 34 + i * 18, 0, 6.5, 0, 7); c.fill(); });
+    c.font = HEAD(32, 800); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 116, 2); c.restore();
+  }
+}
+// 4 · Community (Isotype)
+function sceneCommunity(c, t) {
+  cam(c, t, 5.1);
+  eyebrow(c, 'Our HR community', 90, 196, 20, C.c, span(t, 0.1, 0.4));
+  rise(c, 'Close to', 90, 272, HEAD(44, 700), C.mute, 0.2, t);
+  const v = 2 * ez.out3(span(t, 0.4, 3.0)), done = t >= 3.0, pop = done ? 1 + 0.08 * Math.sin(Math.PI * span(t, 3.0, 3.3)) : 1;
+  if (t > 0.4) { c.save(); c.translate(84, 470); c.scale(pop, pop); c.font = HEAD(230); c.fillStyle = C.c; c.fillText(done ? '2M' : v.toFixed(1) + 'M', 0, 0); c.restore(); }
+  rise(c, 'HR professionals', 90, 546, HEAD(42, 800), C.ink, 0.5, t);
+  const r = rng('iso'); const cols = [];
+  for (let i = 0; i < 100; i++) { const q = r(); cols.push(q < 0.1 ? BRAND4[(r() * 4) | 0] : q < 0.28 ? C.c : q < 0.6 ? C.cb : C.lav); }
+  for (let row = 0; row < 10; row++) for (let col = 0; col < 10; col++) {
+    const i = row * 10 + col, t0 = 0.3 + row * 0.2 + col * 0.015, s = ez.back(span(t, t0, t0 + 0.35), 2); if (s <= 0) continue;
+    const x = 686 + col * 52, y = 140 + row * 52, lit = t > 3.2 + (i % 7) * 0.05;
+    c.save(); c.translate(x, y); c.scale(s, s); personIcon(c, 0, 0, 46, lit ? cols[i] : '#D9D0F7'); c.restore();
+  }
+}
+// 5 · Decision makers, free registration, credits
+function sceneRegister(c, t) {
+  cam(c, t, 12.9);
+  riseLine(c, [['Register', 6.7], ['for', 6.8], ['free.', 6.9]], 90, 146, HEAD(78), C.ink, t, { pill: { i0: 2, i1: 2, t0: 7.4, color: C.ok } });
+  const e = ez.outExpo(span(t, 0.8, 1.4)); if (e > 0) {
+    c.save(); c.globalAlpha = e; c.translate(0, (1 - e) * 60);
+    softCard(c, 90, 190, 640, 486, 24);
+    [0, 1, 2].forEach((i) => { c.fillStyle = C.line; c.beginPath(); c.arc(120 + i * 20, 222, 6, 0, 7); c.fill(); });
+    c.font = HEAD(20, 800); c.fillStyle = C.ink; c.fillText('Webcast registration', 190, 229); c.fillStyle = C.line; c.fillRect(90, 250, 640, 1.5);
+    drawSlide(c, 120, 272, 580, 176, { tag: 'Your slides' });
+    [[120, 7.6, 8.3], [420, 8.4, 9.1]].forEach(([x, a, b]) => {
+      c.fillStyle = '#E2DDF3'; rr(c, x, 478, 110, 10, 5); c.fill(); c.fillStyle = C.card; rr(c, x, 500, 280, 58, 12); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
+      const p = ez.out3(span(t, a, b)); if (p > 0) { c.fillStyle = '#CFC5F0'; rr(c, x + 18, 522, 180 * p, 14, 7); c.fill(); }
+    });
+    const click = span(t, 9.6, 9.8), sc = 1 - 0.06 * Math.sin(Math.PI * click);
+    c.save(); c.translate(245, 612); c.scale(sc, sc); const g = gradH(c, -125, 125, C.pink, C.red); c.fillStyle = g; c.shadowColor = 'rgba(229,16,105,0.45)'; c.shadowBlur = 24; c.shadowOffsetY = 10; rr(c, -125, -32, 250, 64, 32); c.fill(); c.shadowColor = 'transparent';
+    c.font = HEAD(26, 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Register', 0, 2); c.restore();
+    if (t > 9.6 && t < 10.3) { const u = span(t, 9.6, 10.3); c.strokeStyle = `rgba(229,16,105,${1 - u})`; c.lineWidth = 3; c.beginPath(); c.arc(245, 612, 30 + 50 * u, 0, 7); c.stroke(); }
+    const fk = ez.back(span(t, 7.4, 7.8), 2); if (fk > 0) { c.save(); c.translate(445, 612); c.scale(fk, fk); chip(c, 'Free', -46, -22, 22, C.okSoft, C.ok, 22, 44); c.restore(); }
+    c.restore();
+  }
+  const cp = track([[0, 680, 700], [8.9, 640, 650], [9.5, 252, 618]], t); if (t > 8.6) cursorArrow(c, cp[0], cp[1]);
+  const d = ez.outExpo(span(t, 0.4, 1.0)); if (d > 0) {
+    c.save(); c.globalAlpha = d; c.translate((1 - d) * 60, 0); softCard(c, 770, 190, 420, 230, 24); label(c, 'HR decision makers', 800, 234, 18, C.mute);
+    AVP.slice(0, 5).forEach(([ini, bg, fg], i) => { const k = ez.back(span(t, 1.0 + i * 0.12, 1.4 + i * 0.12), 2); if (k <= 0) return; c.save(); c.translate(838 + i * 56, 304); c.scale(k, k); avatar(c, 0, 0, 34, ini, bg, fg); c.restore(); });
+    c.restore();
+  }
+  const m = ez.outExpo(span(t, 10.2, 10.8)); if (m > 0) {
+    c.save(); c.globalAlpha = m; c.translate((1 - m) * 60, 0); softCard(c, 770, 440, 420, 236, 24);
+    c.save(); c.translate(842, 566);
+    c.fillStyle = C.red; c.beginPath(); c.moveTo(-26, 10); c.lineTo(-38, 62); c.lineTo(-20, 52); c.lineTo(-8, 66); c.lineTo(2, 14); c.fill();
+    c.fillStyle = C.c; c.beginPath(); c.moveTo(26, 10); c.lineTo(38, 62); c.lineTo(20, 52); c.lineTo(8, 66); c.lineTo(-2, 14); c.fill();
+    c.fillStyle = C.amber; c.beginPath(); c.arc(0, 0, 40, 0, 7); c.fill(); c.strokeStyle = 'rgba(22,19,58,0.25)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 29, 0, 7); c.stroke();
+    c.fillStyle = C.ink; c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 7 : 16, A = -Math.PI / 2 + (i * Math.PI) / 5; c.lineTo(Math.cos(A) * r, Math.sin(A) * r); } c.closePath(); c.fill(); c.restore();
+    label(c, 'Attendees earn', 912, 520, 18, C.mute); c.font = HEAD(32, 800); c.fillStyle = C.ink; c.fillText('Certification', 912, 566); c.fillText('credits', 912, 606);
+    checkMark(c, 1150, 482, 20, span(t, 11.1, 11.4));
+    c.restore();
+  }
+}
+function track(K, t) {
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t <= b[0]) { const e = ez.inout3((t - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], e)); } }
+  return K[K.length - 1].slice(1);
+}
+// 6 · 400+ registrations
+function sceneRegs(c, t) {
+  cam(c, t, 5.2);
+  eyebrow(c, 'We average', 90, 196, 20, C.c, span(t, 0.1, 0.4));
+  const n = Math.round(400 * ez.out3(span(t, 0.4, 2.0))), done = t >= 2.0, pop = done ? 1 + 0.08 * Math.sin(Math.PI * span(t, 2.0, 2.3)) : 1;
+  if (t > 0.4) { c.save(); c.translate(84, 400); c.scale(pop, pop); c.font = HEAD(200); c.fillStyle = C.c; c.fillText(n + (done ? '+' : ''), 0, 0); c.restore(); }
+  rise(c, 'registrations', 90, 474, HEAD(50, 800), C.ink, 0.6, t);
+  rise(c, 'spanning the full spectrum', 90, 538, HEAD(30, 600), C.mute, 2.2, t);
+  rise(c, 'of human capital', 90, 578, HEAD(30, 600), C.mute, 2.35, t);
+  const e = ez.outExpo(span(t, 2.0, 2.5)); if (e <= 0) return;
+  c.save(); c.globalAlpha = e; c.translate((1 - e) * 60, 0); softCard(c, 700, 140, 490, 460, 24); label(c, 'Registrants', 734, 186, 18, C.mute);
+  const cols = [C.c, C.cb, C.cyan, C.green, C.amber], p = span(t, 2.3, 3.3);
+  c.save(); rr(c, 734, 212, 422, 26, 13); c.clip(); c.fillStyle = '#EEEAF8'; c.fillRect(734, 212, 422, 26); cols.forEach((col, i) => { const w = 422 / 5, fill = clamp(p * 5 - i); c.fillStyle = col; c.fillRect(734 + i * w, 212, w * fill + 1, 26); }); c.restore();
+  // registrants spread across the whole spectrum (avatars only, no invented categories or numbers)
+  const r = rng('spectrum');
+  for (let i = 0; i < 18; i++) {
+    const col = i % 5, x = 734 + (col + 0.5) * (422 / 5) + (r() - 0.5) * 40, y = 300 + Math.floor(i / 5) * 72 + (r() - 0.5) * 16, k = ez.back(span(t, 2.6 + i * 0.06, 3.0 + i * 0.06), 2); if (k <= 0) continue;
+    c.save(); c.translate(x, y); c.scale(k, k); const [ini] = AVP[i % 6]; avatar(c, 0, 0, 28, ini, cols[col], col >= 2 ? C.ink : '#fff'); c.restore();
+  }
+  c.restore();
+}
+// 7 · Promotion
+const CHANNELS = [
+  { x: 60, y: 140, sub: 'Weekly', title: ['General Ebulletin'], col: C.red, ink: '#fff', icon: 'mail', t0: 8.2, from: [470, 300], to: [420, 205] },
+  { x: 60, y: 440, sub: 'Targeted', title: ['HR Excellence', 'newsletters'], col: C.amber, ink: C.ink, icon: 'news', t0: 10.1, from: [470, 400], to: [420, 505] },
+  { x: 860, y: 140, sub: '', title: ['Onsite marketing'], col: C.green, ink: C.ink, icon: 'screen', t0: 12.4, from: [810, 300], to: [860, 205] },
+  { x: 860, y: 440, sub: 'Many channels', title: ['Social media'], col: C.cyan, ink: C.ink, icon: 'share', t0: 13.6, from: [810, 400], to: [860, 505] },
+];
+function channelIcon(c, kind, x, y, col) {
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 3; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (kind === 'mail') { rr(c, x - 15, y - 11, 30, 22, 4); c.stroke(); c.beginPath(); c.moveTo(x - 13, y - 8); c.lineTo(x, y + 2); c.lineTo(x + 13, y - 8); c.stroke(); }
+  if (kind === 'news') { rr(c, x - 13, y - 15, 26, 30, 4); c.stroke(); [-7, -1, 5].forEach((dy, i) => { c.beginPath(); c.moveTo(x - 7, y + dy); c.lineTo(x + (i === 2 ? 2 : 7), y + dy); c.stroke(); }); }
+  if (kind === 'screen') { rr(c, x - 16, y - 13, 32, 20, 4); c.stroke(); c.beginPath(); c.moveTo(x, y + 7); c.lineTo(x, y + 13); c.moveTo(x - 8, y + 13); c.lineTo(x + 8, y + 13); c.stroke(); }
+  if (kind === 'share') { const P = [[-10, 0], [9, -10], [9, 10]]; c.beginPath(); c.moveTo(x - 10, y); c.lineTo(x + 9, y - 10); c.moveTo(x - 10, y); c.lineTo(x + 9, y + 10); c.stroke(); P.forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx, y + dy, 5, 0, 7); c.fill(); }); }
+  c.restore();
+}
+function scenePromo(c, t) {
+  cam(c, t, 16.4);
+  eyebrow(c, 'Webcast promotions', 640, 84, 20, C.c, span(t, 0.2, 0.6), 'center');
+  const s = ez.outExpo(span(t, 0.3, 0.9)); if (s > 0) { c.save(); c.globalAlpha = s; c.translate(640, 345); c.scale(lerp(0.9, 1, s), lerp(0.9, 1, s)); c.shadowColor = 'rgba(91,46,224,0.35)'; c.shadowBlur = 50; c.shadowOffsetY = 20; c.fillStyle = C.c; rr(c, -170, -100, 340, 200, 18); c.fill(); c.shadowColor = 'transparent'; drawSlide(c, -170, -100, 340, 200, { tag: 'Your slides', r: 18 }); c.restore(); }
+  CHANNELS.forEach((ch, i) => {
+    const pts = Array.from({ length: 31 }, (_, k) => bez(ch.from, [lerp(ch.from[0], ch.to[0], 0.5), ch.from[1]], [lerp(ch.from[0], ch.to[0], 0.5), ch.to[1]], ch.to, k / 30));
+    dashedPath(c, pts, span(t, ch.t0 - 0.2, ch.t0 + 0.3), t);
+    if (t > ch.t0 + 0.3) travelDot(c, pts[Math.floor((((t - ch.t0) * 0.8 + i * 0.25) % 1) * 30)]);
+    const e = ez.back(span(t, ch.t0, ch.t0 + 0.45), 1.6); if (e <= 0) return;
+    c.save(); c.translate(ch.x + 180, ch.y + 65); c.scale(e, e); c.translate(-(ch.x + 180), -(ch.y + 65));
+    softCard(c, ch.x, ch.y, 360, 130, 22); c.fillStyle = ch.col; c.beginPath(); c.arc(ch.x + 54, ch.y + 65, 30, 0, 7); c.fill(); channelIcon(c, ch.icon, ch.x + 54, ch.y + 65, ch.ink);
+    const two = ch.title.length > 1; if (ch.sub) label(c, ch.sub, ch.x + 104, ch.y + (two ? 38 : 52), 17, C.mute);
+    c.font = HEAD(28, 800); c.fillStyle = C.ink; ch.title.forEach((ln, k) => c.fillText(ln, ch.x + 104, ch.y + (two ? 76 + k * 32 : ch.sub ? 92 : 75)));
+    checkMark(c, ch.x + 340, ch.y + 20, 15, span(t, ch.t0 + 0.6, ch.t0 + 0.9));
+    c.restore();
+  });
+  const ie = ez.outExpo(span(t, 5.2, 5.7)); if (ie > 0) {
+    c.save(); c.globalAlpha = ie; c.translate(0, (1 - ie) * 40); softCard(c, 470, 482, 340, 150, 22); label(c, 'Impressions', 500, 522, 17, C.mute);
+    const prog = 0.18 + 0.82 * (span(t, 8.2, 9.0) + span(t, 10.1, 10.9) + span(t, 12.4, 13.2) + span(t, 13.6, 14.4)) / 4;
+    const P = Array.from({ length: 21 }, (_, k) => { const u = k / 20; return [500 + u * 240, 612 - u * u * 58 - Math.sin(k * 1.7) * 4 * u]; }), m = Math.max(2, Math.ceil(P.length * prog));
+    c.beginPath(); P.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineTo(P[m - 1][0], 616); c.lineTo(500, 616); c.closePath(); c.fillStyle = 'rgba(138,99,255,0.16)'; c.fill();
+    c.beginPath(); P.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.strokeStyle = C.c; c.lineWidth = 4; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
+    const [ex, ey] = P[m - 1]; c.fillStyle = C.c; c.beginPath(); c.arc(ex, ey, 7, 0, 7); c.fill();
+    c.fillStyle = C.tint; c.beginPath(); c.arc(774, 524, 20, 0, 7); c.fill(); c.strokeStyle = C.c; c.lineWidth = 3.5; c.beginPath(); c.moveTo(774, 534); c.lineTo(774, 514); c.moveTo(766, 521); c.lineTo(774, 513); c.lineTo(782, 521); c.stroke();
+    c.restore();
+  }
+}
+// 8 · Dashboard, leads, buyer intent (Software Walkthrough)
+function sceneDash(c, t) {
+  cam(c, t, 15.6);
+  const e = ez.outExpo(span(t, 0.2, 0.9)); if (e <= 0) return;
+  c.save(); c.globalAlpha = e; c.translate(0, (1 - e) * 80);
+  softCard(c, 70, 36, 1140, 590, 26, { blur: 60, offY: 24, shadow: 'rgba(22,19,58,0.18)' });
+  [0, 1, 2].forEach((i) => { c.fillStyle = C.line; c.beginPath(); c.arc(104 + i * 22, 67, 7, 0, 7); c.fill(); });
+  c.font = HEAD(24, 800); c.fillStyle = C.ink; c.fillText('Your webcast dashboard', 176, 76);
+  { const s = 'Registration open', w = textW(c, s, HEAD(18, 800)) + 52; c.fillStyle = C.tint; rr(c, 1180 - w, 50, w, 36, 18); c.fill(); c.fillStyle = C.cb; c.beginPath(); c.arc(1180 - w + 20, 68, 5, 0, 7); c.fill(); c.font = HEAD(18, 800); c.fillStyle = C.c; c.fillText(s, 1180 - w + 34, 75); }
+  c.fillStyle = C.line; c.fillRect(70, 98, 1140, 1.5);
+  const card = (x, y, w, h) => { c.fillStyle = C.card; rr(c, x, y, w, h, 16); c.fill(); };
+  card(100, 116, 250, 176); label(c, 'Registrants', 122, 152, 17, C.mute); c.font = HEAD(56); c.fillStyle = C.ink; c.fillText('400+', 122, 214);
+  { const S = [[0, 26], [15, 24], [30, 25], [45, 19], [60, 20], [75, 13], [90, 14], [105, 7], [120, 3]].map(([x, y]) => [122 + x * 1.72, 226 + y * 1.7]), m = Math.max(2, Math.ceil(S.length * span(t, 0.9, 2.0)));
+    c.beginPath(); S.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineTo(S[m - 1][0], 277); c.lineTo(122, 277); c.closePath(); c.fillStyle = 'rgba(138,99,255,0.14)'; c.fill();
+    c.beginPath(); S.slice(0, m).forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.strokeStyle = C.c; c.lineWidth = 4; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); }
+  card(370, 116, 250, 176); label(c, 'Promotion reach', 392, 152, 17, C.mute); c.font = HEAD(56); c.fillStyle = C.ink; c.fillText('2M', 392, 214); c.font = HEAD(22, 600); c.fillStyle = C.mute; c.fillText('HR professionals', 392, 254);
+  card(650, 116, 530, 216); label(c, 'Audience poll', 672, 152, 17, C.mute); c.fillStyle = '#CFC5F0'; rr(c, 672, 172, 360, 10, 5); c.fill();
+  [[74, C.c], [48, C.cb], [26, C.lav]].forEach(([v, col], i) => { const y = 204 + i * 40, p = ez.out3(span(t, 1.0 + i * 0.15, 2.2 + i * 0.15)); c.fillStyle = '#E9E4F8'; rr(c, 672, y, 400, 16, 8); c.fill(); c.fillStyle = col; rr(c, 672, y, Math.max(16, 400 * v / 100 * p), 16, 8); c.fill(); });
+  card(100, 312, 520, 298); label(c, 'Lead list', 122, 348, 17, C.mute); chip(c, 'Export', 512, 326, 17, C.tint, C.c, 16, 32);
+  [['JM', 0.62, 0.84, 3], ['AR', 0.48, 0.72, 2], ['KL', 0.56, 0.66, 3], ['SP', 0.44, 0.78, 1]].forEach(([ini, a, b, lvl], i) => {
+    const y = 372 + i * 58; if (i) { c.fillStyle = '#ECE9F6'; c.fillRect(122, y - 6, 476, 1.5); }
+    c.fillStyle = '#E4DCFF'; c.beginPath(); c.arc(144, y + 22, 21, 0, 7); c.fill(); c.font = HEAD(15, 800); c.fillStyle = C.c; c.textAlign = 'center'; c.fillText(ini, 144, y + 28); c.textAlign = 'left';
+    c.fillStyle = '#CFC5F0'; rr(c, 180, y + 10, 260 * a, 9, 5); c.fill(); c.fillStyle = '#E2DDF3'; rr(c, 180, y + 28, 260 * b, 9, 5); c.fill();
+    // buyer intent as a wordless signal icon (no invented levels)
+    const k = ez.back(span(t, 10.6 + i * 0.2, 11.0 + i * 0.2), 2); if (k > 0) { c.save(); c.translate(560, y + 22); c.scale(k, k); c.fillStyle = C.tint; rr(c, -30, -18, 60, 36, 18); c.fill(); [0, 1, 2].forEach((j) => { c.fillStyle = j < lvl ? C.c : '#D9D0F7'; rr(c, -14 + j * 11, 6 - (j + 1) * 6, 7, (j + 1) * 6 + 2, 2); c.fill(); }); c.restore(); }
+  });
+  card(650, 352, 530, 258); label(c, 'Lead integration', 672, 388, 17, C.mute);
+  [0, 1, 2].forEach((i) => { const y = 432 + i * 46; c.fillStyle = '#fff'; rr(c, 676, y, 150, 36, 18); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.fillStyle = AVP[i][1]; c.beginPath(); c.arc(696, y + 18, 9, 0, 7); c.fill(); c.fillStyle = '#E2DDF3'; rr(c, 714, y + 13, 90, 10, 5); c.fill(); });
+  const flow = Array.from({ length: 25 }, (_, k) => [840 + k * 4.5, 478]); dashedPath(c, flow, span(t, 11.2, 11.6), t);
+  if (t > 11.6) travelDot(c, flow[Math.floor((((t - 11.6) * 1.1) % 1) * 24)]);
+  c.fillStyle = '#fff'; rr(c, 960, 410, 196, 140, 18); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
+  c.save(); c.translate(1058, 452); c.fillStyle = C.c; c.beginPath(); c.ellipse(0, -10, 24, 8, 0, 0, 7); c.fill(); c.fillRect(-24, -10, 48, 26); c.beginPath(); c.ellipse(0, 16, 24, 8, 0, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(0, 2, 24, 8, 0, 0, Math.PI); c.stroke(); c.restore();
+  c.fillStyle = '#CFC5F0'; rr(c, 1004, 506, 108, 12, 6); c.fill();
+  checkMark(c, 1150, 414, 18, span(t, 12.2, 12.5));
+  c.restore();
+  // spotlight on the leads once buyer intent is named
+  const sp = span(t, 10.1, 10.6); if (sp > 0) {
+    c.save(); c.fillStyle = `rgba(22,19,58,${0.3 * sp})`; c.beginPath(); c.rect(0, 0, W, H); c.roundRect(94, 306, 532, 310, 20); c.roundRect(644, 346, 542, 270, 20); c.fill('evenodd'); c.restore();
+    c.save(); c.strokeStyle = `rgba(138,99,255,${sp})`; c.lineWidth = 3; rr(c, 94, 306, 532, 310, 20); c.stroke(); rr(c, 644, 346, 542, 270, 20); c.stroke(); c.restore();
+  }
+  const cp = track([[0, 1240, 760], [3.6, 1240, 760], [4.8, 300, 250], [7.2, 300, 250], [8.6, 420, 470], [11.8, 520, 340], [12.6, 1128, 476]], t); cursorArrow(c, cp[0], cp[1]);
+  const pe = ez.back(span(t, 10.5, 10.9), 1.6); if (pe > 0) {
+    c.save(); c.translate(70, 674); c.scale(pe, pe);
+    const s1 = 'Buyer intent data', s2 = 'No additional cost', w1 = textW(c, s1, HEAD(22, 800)), w2 = textW(c, s2, HEAD(22, 800)), q = span(t, 13.8, 14.2), w = 40 + w1 + (q > 0 ? (52 + w2) * ez.outExpo(q) : 0) + 20;
+    c.fillStyle = C.navy; rr(c, 0, -26, w, 52, 26); c.fill(); c.save(); rr(c, 0, -26, w, 52, 26); c.clip();
+    c.font = HEAD(22, 800); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(s1, 24, 1);
+    if (q > 0) { checkMark(c, 24 + w1 + 30, 0, 13, q, C.ok); c.fillStyle = '#B8F0C8'; c.fillText(s2, 24 + w1 + 52, 1); }
+    c.restore(); c.restore();
+  }
+}
+// 9 · Expert, start to finish
+function sceneExpert(c, t) {
+  cam(c, t, 14.1);
+  riseLine(c, [['From', 0.2], ['start', 0.3], ['to', 0.4], ['finish.', 0.5]], 90, 140, HEAD(78), C.ink, t, { pill: { i0: 3, i1: 3, t0: 12.4 } });
+  const e = ez.outExpo(span(t, 0.3, 0.9)); if (e > 0) {
+    c.save(); c.globalAlpha = e; c.translate((1 - e) * -60, 0); softCard(c, 90, 196, 560, 170, 24); drawPerson(c, 172, 281, 54);
+    c.font = HEAD(30, 800); c.fillStyle = C.ink; c.fillText('HR.com webcast expert', 248, 292); c.restore();
+  }
+  const a = ez.outExpo(span(t, 8.9, 9.4)); if (a > 0) {
+    c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 40); softCard(c, 90, 386, 560, 180, 24); label(c, 'The HR audience', 122, 428, 18, C.mute);
+    AVP.forEach(([ini, bg, fg], i) => { const k = ez.back(span(t, 9.2 + i * 0.1, 9.6 + i * 0.1), 2); if (k <= 0) return; c.save(); c.translate(152 + i * 74, 496); c.scale(k, k); avatar(c, 0, 0, 31, ini, bg, fg); c.restore(); });
+    checkMark(c, 612, 496, 18, span(t, 10.0, 10.3)); c.restore();
+  }
+  const l = ez.outExpo(span(t, 0.6, 1.2)); if (l > 0) {
+    c.save(); c.globalAlpha = l; c.translate((1 - l) * 60, 0); softCard(c, 690, 196, 500, 370, 24); label(c, 'Your webcast', 722, 240, 18, C.mute);
+    [['Content', 6.2], ['Promotions', 6.7], ['Presentation', 7.4]].forEach(([s, tc], i) => {
+      const y = 316 + i * 84; if (i) { c.fillStyle = '#EFECF7'; c.fillRect(722, y - 50, 436, 1.5); }
+      c.strokeStyle = C.line; c.lineWidth = 3; c.beginPath(); c.arc(744, y - 11, 20, 0, 7); c.stroke(); checkMark(c, 744, y - 11, 21, span(t, tc, tc + 0.3));
+      c.font = HEAD(34, 700); c.fillStyle = C.ink; c.fillText(s, 782, y);
+    });
+    c.restore();
+  }
+  const rp = span(t, 10.6, 13.4), re = span(t, 1.0, 1.5); if (re > 0) {
+    c.save(); c.globalAlpha = re; c.fillStyle = '#E4DCFF'; rr(c, 120, 617, 1040, 8, 4); c.fill(); c.fillStyle = gradH(c, 120, 1160, C.c, C.cyan); rr(c, 120, 617, Math.max(8, 1040 * ez.inout3(rp)), 8, 4); c.fill();
+    [[120, 'Start', 'left'], [1160, 'Finish', 'right']].forEach(([x, s, al], i) => { c.fillStyle = i && rp < 1 ? '#E4DCFF' : C.c; c.beginPath(); c.arc(x, 621, 12, 0, 7); c.fill(); c.font = HEAD(24, 800); c.fillStyle = C.ink; c.textAlign = al; c.fillText(s, x, 672); });
+    c.textAlign = 'left'; if (rp > 0 && rp < 1) travelDot(c, [120 + 1040 * ez.inout3(rp), 621]);
+    checkMark(c, 1160, 621, 16, span(t, 13.4, 13.7));
+    c.restore();
+  }
+}
+// 10 · Client quote (Quote Cinema, recolored light)
+const QUOTE = [['The'], ['constant'], ['communication'], ['and'], ['swift'], ['and'], ['effective'], ['responsiveness'], ['from'], ['our'], ['Account'], ['manager'], ['absolutely', 'key'], ['exceeded', 'key'], ['expectations.', 'key'], ['15/10!', 'stat'], ['We'], ['were'], ['able'], ['to'], ['meet'], ['our'], ['main'], ['marketing'], ['goal.']];
+function sceneQuote(c, t) {
+  cam(c, t, 16.8);
+  [[300 + Math.sin(t * 0.4) * 120, 200, 'rgba(138,99,255,0.16)'], [1000 + Math.cos(t * 0.3) * 120, 560, 'rgba(74,196,214,0.14)']].forEach(([x, y, col]) => { const g = c.createRadialGradient(x, y, 0, x, y, 460); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+  const out = span(t, 3.6, 4.1);
+  if (out < 1) { c.save(); c.globalAlpha = 1 - out; c.translate(0, -50 * ez.inout3(out)); const F = HEAD(78);
+    riseLine(c, [['See', 0.1], ['what', 0.2], ['some', 0.3], ['of', 0.4]], 640, 330, F, C.ink, t, { align: 'center' });
+    riseLine(c, [['our', 0.55], ['clients', 0.65], ['have', 0.75], ['to', 0.85], ['say.', 0.95]], 640, 432, F, C.ink, t, { align: 'center' }); c.restore(); }
+  if (t < 4.0) return;
+  c.save(); c.globalAlpha = span(t, 4.0, 4.6); c.font = HEAD(240); c.fillStyle = gradH(c, 70, 200, C.c, C.cyan); c.fillText('“', 64, 300); c.restore();
+  const px = 46, lh = 66, x0 = 214, maxW = 990, sp = textW(c, ' ', HEAD(px, 700)); let cx = x0, cy = 196;
+  QUOTE.forEach(([s, k], i) => {
+    const f = k === 'key' ? ITAL(px, 800) : HEAD(px, 700), w = textW(c, s, f) + (k === 'stat' ? 30 : 0);
+    if (cx + w > x0 + maxW) { cx = x0; cy += lh; }
+    const t0 = 4.4 + i * 0.44 + (i > 15 ? 0.3 : 0);
+    if (k === 'stat') { const pk = ez.back(span(t, t0, t0 + 0.4), 2); if (pk > 0) { c.save(); c.translate(cx + w / 2, cy - px * 0.34); c.scale(pk, pk); c.fillStyle = C.c; rr(c, -w / 2, -px * 0.72, w, px * 1.44, px * 0.4); c.fill(); c.font = HEAD(px, 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, 2); c.restore(); } }
+    else rise(c, s, cx, cy, f, k === 'key' ? C.c : C.ink, t0, t, { dur: 0.6 });
+    cx += w + sp + (k === 'stat' ? 6 : 0);
+  });
+  const a = ez.outExpo(span(t, 15.6, 16.2)); if (a > 0) {
+    c.save(); c.globalAlpha = a; c.translate((1 - a) * -40, 0); c.fillStyle = C.c; rr(c, x0, 548, 64, 5, 3); c.fill();
+    c.font = HEAD(30, 800); c.fillStyle = C.ink; c.fillText('Shaun Fiedler', x0, 600); c.font = HEAD(24, 600); c.fillStyle = C.mute; c.fillText('Revenue Marketing Manager, Kore', x0, 638); c.restore();
+  }
+}
+// 11 · CTA (navy)
+function sceneCTA(c, t, logo) {
+  cam(c, t, 8.0);
+  eyebrow(c, 'Contact sales consultants today', 640, 128, 20, C.onNavy, span(t, 1.6, 2.0), 'center');
+  const F = HEAD(100);
+  riseLine(c, [['So', 0.1], ["let's", 0.2]], 640, 250, F, '#fff', t, { align: 'center' });
+  const b = riseLine(c, [['get', 0.35], ['started!', 0.45]], 640, 356, F, '#fff', t, { align: 'center' });
+  const g = ez.inout3(span(t, 0.9, 1.5)); if (g > 0) { const x0 = b[0].x, x1 = b[1].x + b[1].w; c.save(); c.beginPath(); c.rect(x0 - 10, 240, (x1 - x0 + 20) * g, 150); c.clip(); riseLine(c, [['get', 0], ['started!', 0]], 640, 356, F, gradH(c, x0, x1, '#B9A4FF', C.cyan), 9, { align: 'center' }); c.restore(); }
+  const k = ez.back(span(t, 4.2, 4.65), 1.8); if (k > 0) {
+    const s = 'sales@hr.com', tw = textW(c, s, HEAD(50, 800)), w = tw + 150; c.save(); c.translate(640, 452); c.scale(k, k);
+    c.shadowColor = 'rgba(229,16,105,0.6)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = gradH(c, -w / 2, w / 2, C.pink, C.red); rr(c, -w / 2, -48, w, 96, 48); c.fill(); c.shadowColor = 'transparent';
+    const ix = -w / 2 + 62; c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineJoin = 'round'; rr(c, ix - 20, -14, 40, 28, 5); c.stroke(); c.beginPath(); c.moveTo(ix - 17, -10); c.lineTo(ix, 3); c.lineTo(ix + 17, -10); c.stroke();
+    c.font = HEAD(50, 800); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 104, 3); c.restore();
+  }
+  const l = ez.out3(span(t, 5.0, 5.6)); if (l > 0 && logo) {
+    c.save(); c.globalAlpha = l; c.translate(0, (1 - l) * 20); c.fillStyle = '#fff'; rr(c, 512, 548, 256, 120, 20); c.fill();
+    c.drawImage(logo, 60, 110, 1560, 680, 528, 560, 224, 98); c.restore();
+  }
+}
+
+// =====================================================================================================
+// BEATS: times estimated at about 155 wpm; retimed to the real VO in the build
+// =====================================================================================================
+const BEATS = [
+  { title: 'Open: the promise', a: 0, b: 8.6, snap: 7.4, dark: true, kind: 'navy', draw: sceneOpen,
+    vo: 'HR.com webcasts are a turnkey solution for companies wanting to share thought leadership and gather leads in the process.',
+    screen: 'HR.com Webcasts · Share thought leadership. Gather leads. · A turnkey solution',
+    motion: 'Brand dots and eyebrow fade up; the headline rises word by word and lands in about 1.5 s (the hook). "A turnkey solution" chip pops on the word "turnkey". "Gather leads." fills with the page hero gradient on "gather leads". Audience avatars drift in at the edges. Slow push-in.',
+    trans: 'Cold open on navy, matching the page hero. No logo card at the start.',
+    sound: 'Soft pad fades in; glassy ticks as words rise; pop on the chip; swipe and bell on the gradient.' },
+  { title: 'We target your audience', a: 8.6, b: 13.4, snap: 4.4, kind: 'light', draw: sceneTarget,
+    vo: 'We target an audience based on your topic and customer profile.',
+    screen: 'We target an audience · Your topic · Customer profile (values shown as placeholder bars, like the page mockup)',
+    src: 'Script', motion: 'A placeholder line types into the topic card with a caret; blank profile chips pop one by one; a dot travels the dashed path; the target rings fill and avatars settle into them; a green check lands. Violet pill grows behind "audience".',
+    trans: 'Wipe up: the navy lifts like a curtain onto the light scene.',
+    sound: 'Soft keys while typing, pops for chips, a tick for the travelling dot, swipe on the pill, chime on the check. Hats and a gentle kick start here.' },
+  { title: 'Up a notch', a: 13.4, b: 18.9, snap: 5.2, kind: 'light', draw: sceneNotch,
+    vo: 'If you want to take your webcast programs up a notch, HR.com can help',
+    screen: 'Take your webcast programs up a notch, · HR.com can help',
+    motion: 'Three bars step up and the last turns violet with an up arrow. Words rise; the pill sweeps across "up a notch,". The "HR.com can help" chip with the brand dots pops on those words.',
+    trans: 'Clean horizontal push.',
+    sound: 'Three rising pops for the steps, swipe and bell on the pill, pop on the chip.' },
+  { title: 'Close to 2 million HR professionals', a: 18.9, b: 24.0, snap: 4.6, kind: 'light', draw: sceneCommunity,
+    vo: '…with access to our HR community of close to 2 million hr professionals.',
+    screen: 'Our HR community · Close to 2M · HR professionals',
+    src: 'Script; “2M HR professionals” is also on the page mockup', motion: 'Isotype-style crowd: 100 figures fill in row by row so you feel the size (no scale legend); the counter rolls up to 2M and locks with a small pop; figures pick up the brand colors.',
+    trans: 'Same sentence continues, so a fast push with no pause in the VO.',
+    sound: 'Light ticks per row, counter ticks only when the number changes, a pop when it locks.' },
+  { title: 'Decision makers register for free', a: 24.0, b: 36.9, snap: 12.0, kind: 'light', draw: sceneRegister,
+    vo: 'We can bring your targeted HR decision makers to hear the topics most important to you. Attendees can register for free and they also earn valuable certification credits in the process.',
+    screen: 'HR decision makers · Webcast registration · Your slides · Your logo · Register · Free · Register for free. · Attendees earn · Certification credits',
+    src: 'Script; “Webcast registration”, “Your slides”, “Your logo” from the page', motion: 'First sentence: the decision-makers card assembles (avatars pop in) and the registration window slides up with your branded slide. Second sentence: the headline rises, the blank fields fill with placeholder bars, the cursor clicks Register (ripple), the "Free" tag and green pill land, then the credits card slides in and gets a check.',
+    trans: 'Zoom-through from the crowd of figures into the registration window.',
+    sound: 'Riser and whoosh on the zoom, pops, soft keys, a click, chime on the credits check.' },
+  { title: '400+ registrations', a: 36.9, b: 42.1, snap: 4.7, kind: 'light', draw: sceneRegs,
+    vo: 'We average 400 plus registrations spanning the full spectrum of human capital.',
+    screen: 'We average · 400+ · registrations · spanning the full spectrum of human capital · Registrants',
+    src: 'Script; “Registrants” label from the page mockup', motion: 'Counter climbs to 400 and locks as "400+". A five-color spectrum bar fills, then attendee avatars pop in across its whole width (no categories or numbers).',
+    trans: 'Clean horizontal push.',
+    sound: 'Counter ticks, a pop on the lock, small chimes for the rows.', flag: 'Confirm 400+ vs the page’s 300+' },
+  { title: 'We do the legwork: promotion', a: 42.1, b: 58.5, snap: 15.0, kind: 'light', draw: scenePromo,
+    vo: 'Let HR.com do all of the legwork for you, including webcast promotions. We help you build more impressions leveraging our weekly General Ebulletin and targeted HR Excellence newsletters. We offer onsite marketing and social media awareness through many channels.',
+    screen: 'Webcast promotions · Your slides · Your logo · Weekly: General Ebulletin · Targeted: HR Excellence newsletters · Onsite marketing · Many channels: Social media · Impressions',
+    src: 'Script; “Your slides”, “Your logo” from the page', motion: 'Your slide lands in the center. Each channel card pops in exactly when the VO names it, a dashed line draws out to it and dots stream out from your webcast. The impressions line climbs a step with every channel.',
+    trans: 'Clean horizontal push.',
+    sound: 'Whoosh for the slide, a pop and a chime per channel, soft ticks for the dots.' },
+  { title: 'Dashboard, leads and buyer intent', a: 58.5, b: 74.1, snap: 14.6, kind: 'proof', draw: sceneDash,
+    vo: 'With HR.com, you also get access to unmatched data and analytics. Our real-time dashboard gives you incredible insights about the webcast performance and your leads. Buyer intent data and lead integration is provided at no additional cost',
+    screen: 'Your webcast dashboard · Registration open · Registrants 400+ · Promotion reach 2M HR professionals · Audience poll · Lead list · Export · Lead integration · Buyer intent data · No additional cost',
+    src: 'Page dashboard mockup + script (400+ from the script)', motion: 'Software Walkthrough: the dashboard window rises (redrawn from the page mockup), the sparkline draws and poll bars grow (no percentages). The cursor visits Registrants on "real-time dashboard", then the lead list on "your leads". On "buyer intent data" the rest dims, a wordless signal icon pops on each lead, leads stream into an unlabeled database icon and it gets a check. The step pill adds "No additional cost".',
+    trans: 'Zoom-through into the dashboard window.',
+    sound: 'Riser and whoosh, soft UI clicks, ticks as bars grow, pops on intent chips, a send blip into the CRM, chime on "No additional cost".' },
+  { title: 'Your webcast expert, start to finish', a: 74.1, b: 88.2, snap: 13.5, kind: 'light', draw: sceneExpert,
+    vo: 'An HR.com webcast expert will work with you to help guide the development of your content promotions and presentation that will appeal to the HR audience lending professionalism to the webcast from start to finish.',
+    screen: 'HR.com webcast expert · Your webcast: Content, Promotions, Presentation · The HR audience · Start → Finish · From start to finish.',
+    src: 'Script',
+    motion: 'The expert card slides in; Content, Promotions and Presentation tick off as the VO names them; the HR audience card fills with avatars and a check on "appeal to the HR audience"; a dot runs the rail from Start to Finish and the pill lands on "finish.".',
+    trans: 'Clean horizontal push.',
+    sound: 'Pops, three chimes for the checklist, a soft riser along the rail, swipe and bell on the pill.', flag: 'Reads as “content, promotions and presentation”' },
+  { title: 'What a client says', a: 88.2, b: 105.0, snap: 16.4, kind: 'quote', draw: sceneQuote,
+    vo: 'See what some of our clients have to say. “The constant communication and swift and effective responsiveness from our Account manager absolutely exceeded expectations. 15/10! We were able to meet our main marketing goal.”',
+    screen: 'See what some of our clients have to say. → the quote → Shaun Fiedler · Revenue Marketing Manager, Kore',
+    src: 'Script; name and title from Sue Kelley’s comment in the script doc',
+    motion: 'The intro line rises, then lifts away. The quote sets word by word in time with Emma’s read; "absolutely exceeded expectations." is violet italic; "15/10!" lands in a violet stat pill like the page’s 150,000+ chip; the author line slides in. Soft violet and cyan light drifts; slow push-in.',
+    trans: 'Soft rise (cross-fade up).',
+    sound: 'Drums drop out; pad thins; a bell on "15/10!"; a quiet chime as the author appears.', flag: 'Sue to confirm the edit' },
+  { title: 'Let’s get started', a: 105.0, b: 113.0, snap: 7.0, dark: true, kind: 'navy', draw: sceneCTA,
+    vo: 'So let’s get started! Contact sales consultants today at sales@hr.com',
+    screen: 'Contact sales consultants today · So let’s get started! · sales@hr.com · HR.com logo',
+    motion: 'Headline rises and "get started!" fills with the hero gradient. The email sits in the page’s pink CTA pill and pops with a glow on "sales@hr.com". The logo tile fades up and the frame holds about 2.5 s.',
+    trans: 'Wipe up from the light scene to navy.',
+    sound: 'Whoosh, pad resolves on a major chord, a bright chime on the pill, music out with the hold.' },
+];
+const TOTAL = BEATS[BEATS.length - 1].b;
+const KIND = { navy: '#17153B', light: '#5B2EE0', proof: '#2C9C9F', quote: '#C0386B' };
+const fmt = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+const fmt0 = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// ---------- page ----------
+const bar = document.getElementById('tlbar'), grid = document.getElementById('beats');
+document.getElementById('tlend').textContent = fmt0(TOTAL);
+BEATS.forEach((B, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  const seg = document.createElement('a'); seg.className = 'tl__seg'; seg.href = '#beat-' + n; seg.style.flex = String(B.b - B.a); seg.style.background = KIND[B.kind];
+  seg.textContent = i + 1; seg.title = `${n} ${B.title} · ${fmt(B.a)}–${fmt(B.b)}`; seg.setAttribute('aria-label', seg.title); bar.appendChild(seg);
+  const art = document.createElement('article'); art.className = 'beat'; art.id = 'beat-' + n;
+  art.innerHTML = `
+    <figure class="still"><canvas width="${W}" height="${H}" role="img" aria-label="Storyboard still for beat ${n}: ${esc(B.title)}, shown at ${fmt(B.a + B.snap)}"></canvas></figure>
+    <div class="meta">
+      <div class="meta__head"><span class="num">${n}</span><h2>${esc(B.title)}</h2><span class="time">${fmt(B.a)}–${fmt(B.b)} · ${(B.b - B.a).toFixed(1)} s</span></div>
+      <dl>
+        <div><dt>Still shows</dt><dd>${fmt(B.a + B.snap)}</dd></div>
+        <div><dt>Voiceover</dt><dd class="vo"><q>${esc(B.vo)}</q></dd></div>
+        <div><dt>On screen</dt><dd>${esc(B.screen)}${B.flag ? ` <span class="flag">${esc(B.flag)}</span>` : ''}</dd></div>
+        <div><dt>Words from</dt><dd>${esc(B.src || 'Script')}</dd></div>
+        <div><dt>Motion</dt><dd>${esc(B.motion)}</dd></div>
+        <div><dt>Gets here by</dt><dd>${esc(B.trans)}</dd></div>
+        <div><dt>Sound</dt><dd>${esc(B.sound)}</dd></div>
+      </dl>
+    </div>`;
+  grid.appendChild(art); B.canvas = art.querySelector('canvas');
+});
+
+function renderStill(B, logo) {
+  const c = B.canvas.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+  (B.dark ? bgNavy : bgLight)(c, B.a + B.snap);
+  c.save(); B.draw(c, B.snap, logo); c.restore();
+  vignette(c, B.dark);
+}
+(async () => {
+  const logo = new Image(); logo.src = 'hrcom-logo.png';
+  try {
+    await Promise.all(['500', '600', '700', '800'].map((w) => document.fonts.load(`${w} 40px "Plus Jakarta Sans"`, 'AaZz09')).concat([document.fonts.load('italic 800 40px "Plus Jakarta Sans"'), document.fonts.load('italic 700 40px "Plus Jakarta Sans"')]));
+    await document.fonts.ready;
+  } catch (e) {}
+  try { await logo.decode(); } catch (e) {}
+  BEATS.forEach((B) => renderStill(B, logo.complete && logo.naturalWidth ? logo : null));
+  window.__ready = true;
+})();
+</script>

@@ -72,6 +72,23 @@
       ul.submenu_list{
       	justify-content: center
       }
+
+  /* 2026 REDESIGN testimonials: the CMS styles every blockquote with a left bar and padding, force it off on the redesign quote classes (all pages) */
+  .ard-page blockquote.ard-quote__text,
+  .ard-page blockquote.ard-ct__quote {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    quotes: none !important;
+  }
+  .ard-page blockquote.ard-quote__text::before, .ard-page blockquote.ard-quote__text::after,
+  .ard-page blockquote.ard-ct__quote::before, .ard-page blockquote.ard-ct__quote::after {
+    content: none !important;
+    display: none !important;
+  }
 </style>
 
 <!-- 2026 REDESIGN: new sub navigation (replaces the old hr_custom_submenu block). Pages set data-ard-tab on their wrapper to mark the active tab; legacy pages fall back to URL matching. -->
@@ -124,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/advertising-in-hrcom-hr-newsletters_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -163,8 +180,10 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: research. Text tone 0A7F8B is safe on white (AA), bright tone 4AC4D6 is decor only.
-  New images: upload images/adv-research-poster-hero.jpg, adv-research-custom.jpg, -soi.jpg, -pulse.jpg and -institute.jpg
-  to ../images/ first (graded frames from the three videos).
+  New images: upload images/custom-research-video-v1.page-poster-hero.jpg (1120x700), custom-research-video-v1.page-poster-card.jpg (760x570),
+  adv-research-soi.jpg, -pulse.jpg and -institute.jpg to https://media-cdn.hr.com/2026/ first.
+  Video (2026-12-18): new Custom Research video ekkjd0Upzf4 (was BbhTTE4BVao); both posters are the new video thumbnail art, no text;
+  adv-research-poster-hero.jpg and adv-research-custom.jpg are no longer used.
   All copy is taken word for word from the backup. Content notes for sales:
   1. Left out on purpose: the Hot Topics Calendar modal of the old page. It could not be opened on the live page, its only
      button sat inside a commented-out block (NEW - Get added value with Data Benchmarking, also left out).
@@ -173,7 +192,7 @@
      fc_1615499301210 fc_1615843453327 fc_1629392608357 fc_1630527977594 fc_1630529167466 fc_1654188102837
      fc_1630529369911 fc_1630529537177 fc_1630529673886 fc_1630529917045 fc_1656352573670 fc_1656532199525 fc_1656524905106.
      The hero Hot Topics Calendar button links to the event schedule page, as before.
-  2. The hero video and the Custom Research video are the same video (BbhTTE4BVao), as on the live page.
+  2. The hero video and the Custom Research video are the same video (ekkjd0Upzf4), as on the live page.
   3. Typo kept as in the original, Erika Rahman's role reads "Motivocity", the logo alt says "Motivosity".
   4. Alt text kept as in the original but worth fixing: the HR Research Institute photo says "Buyer Activation Program 02",
      the case study photo says "group offers for companies".
@@ -625,7 +644,7 @@
 
 <!-- Hero, copy left and the video right with the report stack over its corner -->
 <section class="ard-hero" aria-labelledby="ard-hero-title">
-  <div class="ard-hero__bg" aria-hidden="true"><img src="../images/adv-research-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-research-hero-bg.jpg" alt="" width="1600" height="800" /></div>
   <div class="ard-wrap ard-hero__grid">
     <div class="ard-hero__copy">
       <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
@@ -647,12 +666,12 @@
     </div>
     <div class="ard-vid ard-rise">
       <div class="ard-vid__frame">
-        <img src="../images/adv-research-poster-hero.jpg" alt="" width="1120" height="700" />
-        <button class="ard-yt" type="button" data-yt="BbhTTE4BVao" aria-label="Play video: HR Research">
+        <img src="https://media-cdn.hr.com/2026/custom-research-video-v1.page-poster-hero.jpg" alt="" width="1120" height="700" />
+        <button class="ard-yt" type="button" data-yt="ekkjd0Upzf4" aria-label="Play video: HR Research">
           <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
         </button>
       </div>
-      <div class="ard-vid__fan" aria-hidden="true"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/research_report.png" alt="" width="720" height="520" /></div>
+      <div class="ard-vid__fan" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/research_report-v2.webp" alt="" width="720" height="520" /></div>
     </div>
   </div>
 </section>
@@ -701,7 +720,7 @@
       </div>
       <div class="ard-pair">
         <div class="ard-pair__main"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/rs_slider_img_02.jpg" alt="Buyer Activation Program 02" width="700" height="1000" loading="lazy" /></div>
-        <div class="ard-pair__sub"><img src="../images/adv-research-institute.jpg" alt="Researcher reading data on a screen" width="400" height="500" loading="lazy" /></div>
+        <div class="ard-pair__sub"><img src="https://media-cdn.hr.com/2026/adv-research-institute.jpg" alt="Researcher reading data on a screen" width="400" height="500" loading="lazy" /></div>
       </div>
     </div>
   </div>
@@ -715,8 +734,8 @@
       <article class="ard-rs__item" id="custom-research" aria-labelledby="ard-rs-1">
         <div class="ard-rs__media">
           <div class="ard-rs__frame">
-            <img src="../images/adv-research-custom.jpg" alt="" width="760" height="570" loading="lazy" />
-            <button class="ard-yt" type="button" data-yt="BbhTTE4BVao" aria-label="Play video: Custom Research">
+            <img src="https://media-cdn.hr.com/2026/custom-research-video-v1.page-poster-card.jpg" alt="" width="760" height="570" loading="lazy" />
+            <button class="ard-yt" type="button" data-yt="ekkjd0Upzf4" aria-label="Play video: Custom Research">
               <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
             </button>
           </div>
@@ -737,7 +756,7 @@
       <article class="ard-rs__item" id="state-of-the-industry-research" aria-labelledby="ard-rs-2">
         <div class="ard-rs__media">
           <div class="ard-rs__frame">
-            <img src="../images/adv-research-soi.jpg" alt="" width="760" height="570" loading="lazy" />
+            <img src="https://media-cdn.hr.com/2026/adv-research-soi.jpg" alt="" width="760" height="570" loading="lazy" />
             <button class="ard-yt" type="button" data-yt="ItdMf4XjcUA" aria-label="Play video: State of the Industry Research">
               <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
             </button>
@@ -758,7 +777,7 @@
       <article class="ard-rs__item" id="pulse-surveys" aria-labelledby="ard-rs-3">
         <div class="ard-rs__media">
           <div class="ard-rs__frame">
-            <img src="../images/adv-research-pulse.jpg" alt="" width="760" height="570" loading="lazy" />
+            <img src="https://media-cdn.hr.com/2026/adv-research-pulse.jpg" alt="" width="760" height="570" loading="lazy" />
             <button class="ard-yt" type="button" data-yt="GhM6Re8dGkA" aria-label="Play video: Pulse Surveys">
               <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
             </button>
@@ -779,19 +798,19 @@
     <div class="ard-rs__stage">
       <div class="ard-rs__deck">
         <div class="ard-rs__frame is-on">
-          <img src="../images/adv-research-custom.jpg" alt="" width="760" height="570" loading="lazy" />
-          <button class="ard-yt" type="button" data-yt="BbhTTE4BVao" aria-label="Play video: Custom Research">
+          <img src="https://media-cdn.hr.com/2026/custom-research-video-v1.page-poster-card.jpg" alt="" width="760" height="570" loading="lazy" />
+          <button class="ard-yt" type="button" data-yt="ekkjd0Upzf4" aria-label="Play video: Custom Research">
             <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
           </button>
         </div>
         <div class="ard-rs__frame">
-          <img src="../images/adv-research-soi.jpg" alt="" width="760" height="570" loading="lazy" />
+          <img src="https://media-cdn.hr.com/2026/adv-research-soi.jpg" alt="" width="760" height="570" loading="lazy" />
           <button class="ard-yt" type="button" data-yt="ItdMf4XjcUA" aria-label="Play video: State of the Industry Research">
             <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
           </button>
         </div>
         <div class="ard-rs__frame">
-          <img src="../images/adv-research-pulse.jpg" alt="" width="760" height="570" loading="lazy" />
+          <img src="https://media-cdn.hr.com/2026/adv-research-pulse.jpg" alt="" width="760" height="570" loading="lazy" />
           <button class="ard-yt" type="button" data-yt="GhM6Re8dGkA" aria-label="Play video: Pulse Surveys">
             <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
           </button>
@@ -806,7 +825,7 @@
 <section class="ard-case ard-band" aria-labelledby="ard-case-title">
   <div class="ard-wrap ard-case__grid">
     <div class="ard-case__photo">
-      <div class="ard-case__frame"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/custom-research.jpg" alt="group offers for companies" width="594" height="350" loading="lazy" /></div>
+      <div class="ard-case__frame"><img src="https://media-cdn.hr.com/2026/custom-research-v3.jpg" alt="group offers for companies" width="594" height="350" loading="lazy" /></div>
     </div>
     <div class="ard-case__copy" id="case-studies">
       <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -838,7 +857,7 @@
     </div>
     <ul class="ard-say__track" tabindex="0" aria-label="Research articles">
       <li class="ard-ac ard-card">
-        <div class="ard-ac__media"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/research_report.png" alt="Research Report" width="720" height="520" loading="lazy" /></div>
+        <div class="ard-ac__media"><img src="https://media-cdn.hr.com/2026/research_report-v3.webp" alt="Research Report" width="720" height="520" loading="lazy" /></div>
         <div class="ard-ac__body">
           <h3 class="ard-ac__kind ard-t-caption">Article + Research Checklist</h3>
           <p class="ard-ac__text ard-t-body">How to Build a Stronger Return on Research plus accompanying Research Checklist with 12 tips to help you get the most out of your research!</p>
@@ -1061,6 +1080,159 @@
     })(cars[c]);
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html",
+      "name": "HR Research",
+      "description": "Choose Custom Research (your topic) or State of the Industry Research (hot topics) to help drive your marketing results.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#service"
+      },
+      "video": [
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#video-ekkjd0Upzf4"
+        },
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#video-ItdMf4XjcUA"
+        },
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#video-GhM6Re8dGkA"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#service",
+      "name": "HR Research",
+      "description": "Choose Custom Research (your topic) or State of the Industry Research (hot topics) to help drive your marketing results.",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "HR Research",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom Research"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "State of the Industry Research"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pulse Surveys"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Case Studies"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#video-ekkjd0Upzf4",
+      "name": "HR.com Custom Research: Position Your Brand as an Industry Authority",
+      "description": "Position your brand as an industry authority with HR.com's custom research.",
+      "uploadDate": "2026-12-18",
+      "duration": "PT1M47S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/ekkjd0Upzf4/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ekkjd0Upzf4",
+      "contentUrl": "https://www.youtube.com/watch?v=ekkjd0Upzf4",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#video-ItdMf4XjcUA",
+      "name": "HR Solution Providers: Use HR.com Research and Experts to Grow Your Brand",
+      "description": "HR State of the Industry Research: Use Our Research and Experts to Grow Your Brand.",
+      "uploadDate": "2022-06-20T11:06:28-07:00",
+      "duration": "PT1M17S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/ItdMf4XjcUA/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ItdMf4XjcUA",
+      "contentUrl": "https://www.youtube.com/watch?v=ItdMf4XjcUA",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/custom-research_joermj8f.html#video-GhM6Re8dGkA",
+      "name": "HR Solution Providers: Connect with HR Leaders and Decision-Makers - HR.com PulseSurvey",
+      "description": "Conducting a custom pulse survey is a valuable way of gathering insight into what is important to HR professionals.",
+      "uploadDate": "2022-05-25T12:25:12-07:00",
+      "duration": "PT1M11S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/GhM6Re8dGkA/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/GhM6Re8dGkA",
+      "contentUrl": "https://www.youtube.com/watch?v=GhM6Re8dGkA",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
  

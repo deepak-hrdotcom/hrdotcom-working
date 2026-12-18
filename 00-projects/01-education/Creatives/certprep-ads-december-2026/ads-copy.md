@@ -3,11 +3,11 @@
 Source: [Certification Prep Ad Copy October 2026](https://docs.google.com/document/d/1gJUjqO_eurMNJhS3oSZe_HL7RurzFXjt5AhBmyol0cQ/edit) (Google Doc)
 Participant photos reference: https://docs.google.com/document/d/1C0IOOtdyW36so4zTHqs8EBKMFGMArq7MZyWiEF5s1rc/edit?tab=t.0
 
-Sizes (phase 1): **1080 × 1080** and **1200 × 628**. More display sizes to follow.
+Sizes: **1080×1080**, **1200×628**, **1080×1920**, **600×600**, **600×315**, **300×250**, **300×600**, **728×90**, **160×600**, **970×250**, **320×50**. Display sizes are JPGs under 150 KB. Two brand versions: HR Cert Prep Courses and hr.education.
 
-Total: **11 ads** (8 testimonial + 3 pass rate), → **11 designs, 22 files** for phase 1.
+Total: **11 ads** (8 testimonials + 3 pass rate) × 11 sizes × 2 brands = **242 files**.
 
-Exports: `ads/exports/<size>/<NN-name>-<size>.png` (e.g. `01-gabriella-1080x1080.png`). Ad 11 is `11b-next` (option A was dropped).
+Exports: `ads/exports/<brand>/<NN-name>/<brand>-<NN-name>-<size>.jpg` (e.g. `hr-education/01-gabriella/hr-education-01-gabriella-300x250.jpg`). Ad 11 is `11b-next` (option A was dropped).
 
 ---
 

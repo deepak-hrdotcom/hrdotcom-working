@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virtual Events thumbnail</title>
+<!-- v3 YouTube thumbnail (1280x720) for Video 2, Virtual Events. The page 3 poster is the same art saved as a small JPG.
+     v3 (2026-12-08) sets it apart from the Webcasts poster: stage card with two session cards stacked behind it
+     ("an entire day made up of a series of webcasts"), a standing speaker with a mic instead of a seated open-hands pose,
+     and a teal/cyan glow instead of violet. Same family: navy, Plus Jakarta Sans, player bar, page play button at left 73%.
+     Words: only the video's own open (official HR Virtual Events logo, "Gain the undivided attention.") and its initials avatars.
+     Safe zone on page 3: the card tag covers y < 180 on mobile and the stat chip covers y > 600 on the left, so the text sits between.
+     Photo: Freepik 378117715 (licensed stock, not AI), background removed with Magnific.
+     Render: node render-thumb.mjs out (puppeteer element screenshot of #thumb). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=block">
+<style>
+  :root {
+    --ink: #16133A; --navy: #17153B; --navy2: #221A4A; --onNavy: #C9C6E4;
+    --c: #5B2EE0; --cb: #8A63FF; --teal: #0A7F8B; --red: #EF4A3D; --amber: #FDB414; --green: #94C83D; --cyan: #4AC4D6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0a1f; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 24px; display: grid; gap: 24px; justify-content: start; }
+  .art { position: relative; overflow: hidden; background:
+      radial-gradient(58% 80% at 76% 36%, rgba(74, 196, 214, .5), transparent 70%),
+      radial-gradient(45% 55% at 4% 100%, rgba(138, 99, 255, .2), transparent 70%),
+      linear-gradient(160deg, #10304F 0%, var(--navy) 55%, #0F0D2C 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .18;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+  #thumb { width: 1280px; height: 720px; }
+
+  .logo { position: absolute; display: block; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .head { position: absolute; color: #fff; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+  .grad { background: linear-gradient(90deg, #9CEEF6, var(--cyan) 55%, #6FD3C0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card { position: absolute; background: #fff; border-radius: 26px; box-shadow: 0 40px 80px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); }
+  .card.back { box-shadow: 0 24px 50px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.35); }
+  .screen { position: absolute; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(75% 95% at 50% 25%, #FFFFFF 0%, #E3F8FB 42%, #A9E6EF 100%); }
+  .screen::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(10,127,139,.22) 1.3px, transparent 1.5px); background-size: 22px 22px; }
+  .bar { position: absolute; display: flex; align-items: center; gap: 16px; }
+  .bar .play { flex: none; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+  .bar .track { position: relative; flex: 1; height: 9px; border-radius: 5px; background: #D5F1F5; }
+  .bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: linear-gradient(90deg, var(--teal), var(--cyan)); }
+  .bar .knob { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 3px solid var(--teal); }
+  .person { position: absolute; }
+  .avatar { position: absolute; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; border: 4px solid var(--navy); box-shadow: 0 10px 24px -8px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="thumb" class="art"></div>
+<script>
+const IMG = 'speaker-cutout-2000.png', IW = 2000, IH = 1334;
+// points in the 2000px cutout: top of the hair, centre of the face, head band (breaks out above the frame)
+const HEAD_TOP = 128, FACE_X = 1020, HEADX = [740, 1300];
+const BRAND4 = ['--red', '--amber', '--green', '--cyan'];
+const el = (p, tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? v + 'px' : v]));
+
+// A session card that sits behind the stage card: white frame, tinted screen, a short progress line. No words.
+function backCard(root, { L, T, W, H, pad, tint, prog, line }) {
+  el(root, 'div', 'card back', px({ left: L, top: T, width: W, height: H }));
+  el(root, 'div', 'screen', px({ left: L + pad, top: T + pad, width: W - 2 * pad, height: H - 2 * pad, background: tint }));
+  el(root, 'div', '', px({ position: 'absolute', left: L + W - 150, top: T + pad + 16, width: 112, height: 7, borderRadius: 4, background: 'rgba(255,255,255,.55)' }));
+  el(root, 'div', '', px({ position: 'absolute', left: L + W - 150, top: T + pad + 16, width: 112 * prog, height: 7, borderRadius: 4, background: line }));
+}
+
+// Stage card with the speaker breaking out of the top of the frame; the bar covers the photo's cut edge.
+function stage(root, { L, T, W, H, pad, barH, headTop, scale, cx, prog }) {
+  el(root, 'div', 'card', px({ left: L, top: T, width: W, height: H }));
+  const sL = L + pad, sT = T + pad, sW = W - 2 * pad, sB = T + H - barH;
+  el(root, 'div', 'screen', px({ left: sL, top: sT, width: sW, height: sB - sT }));
+  const bar = el(root, 'div', 'bar', px({ left: sL + 4, top: sB, width: sW - 8, height: barH - pad / 2 }));
+  const pb = barH * 0.5;
+  el(bar, 'span', 'play', px({ width: pb, height: pb }), `<svg width="${pb * .38}" height="${pb * .44}" viewBox="0 0 10 12"><path d="M1 0.8v10.4L9.6 6z" fill="#fff"/></svg>`);
+  const tr = el(bar, 'span', 'track'); el(tr, 'span', 'fill', { width: prog * 100 + '%' }); el(tr, 'span', 'knob', { left: prog * 100 + '%' });
+  const d = el(bar, 'span', 'dots'); BRAND4.forEach((c) => el(d, 'i', '', { background: `var(${c})`, width: '11px', height: '11px' }));
+  const s = scale, w = IW * s, h = IH * s, x = cx - FACE_X * s, y = headTop - HEAD_TOP * s;
+  const img = el(root, 'img', 'person', px({ left: x, top: y, width: w, height: h })); img.src = IMG;
+  // inside the screen, plus the head band above it
+  const sR = sL + sW, hz0 = x + HEADX[0] * s, hz1 = x + HEADX[1] * s;
+  const pts = [[hz0, -2000], [hz1, -2000], [hz1, sT], [sR, sT], [sR, sB], [sL, sB], [sL, sT], [hz0, sT]];
+  img.style.clipPath = 'polygon(' + pts.map(([X, Y]) => (X - x) + 'px ' + (Y - y) + 'px').join(',') + ')';
+}
+function avatar(root, x, y, d, txt, bg, fg) { el(root, 'div', 'avatar', px({ left: x - d / 2, top: y - d / 2, width: d, height: d, background: bg, color: fg || '#fff', fontSize: d * 0.34 })).textContent = txt; }
+
+// ---------- YouTube thumbnail 1280x720 (also the page 3 poster) ----------
+{
+  const R = document.getElementById('thumb');
+  const logo = el(R, 'img', 'logo', px({ left: 74, top: 186, width: 136, height: 88 })); logo.src = 'hr-virtual-events-logo-white.png';
+  el(R, 'div', 'head', px({ left: 70, top: 292, fontSize: 82 }), 'Gain the<br><span class="grad">undivided<br>attention.</span>');
+  // the series of sessions, stacked up and to the right behind the stage
+  backCard(R, { L: 724, T: 120, W: 520, H: 410, pad: 12, tint: 'linear-gradient(135deg, #FFE7A8, #FDB414)', prog: 0.8, line: '#A85A00' });
+  backCard(R, { L: 694, T: 158, W: 536, H: 420, pad: 13, tint: 'linear-gradient(135deg, #D9CCFF, #8A63FF)', prog: 0.55, line: '#5B2EE0' });
+  stage(R, { L: 656, T: 200, W: 552, H: 436, pad: 14, barH: 66, headTop: 128, scale: 0.37, cx: 778, prog: 0.3 });
+  avatar(R, 652, 300, 58, 'JM', 'var(--c)');
+  avatar(R, 1218, 268, 58, 'KL', 'var(--amber)', 'var(--navy)');
+  avatar(R, 1226, 500, 58, 'TV', 'var(--green)', 'var(--navy)');
+}
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

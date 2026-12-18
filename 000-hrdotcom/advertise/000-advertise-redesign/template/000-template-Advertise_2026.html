@@ -68,6 +68,23 @@
       ul.submenu_list{
       	justify-content: center
       }
+
+  /* 2026 REDESIGN testimonials: the CMS styles every blockquote with a left bar and padding, force it off on the redesign quote classes (all pages) */
+  .ard-page blockquote.ard-quote__text,
+  .ard-page blockquote.ard-ct__quote {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    quotes: none !important;
+  }
+  .ard-page blockquote.ard-quote__text::before, .ard-page blockquote.ard-quote__text::after,
+  .ard-page blockquote.ard-ct__quote::before, .ard-page blockquote.ard-ct__quote::after {
+    content: none !important;
+    display: none !important;
+  }
 </style>
 
 <!-- 2026 REDESIGN: new sub navigation (replaces the old hr_custom_submenu block). Pages set data-ard-tab on their wrapper to mark the active tab; legacy pages fall back to URL matching. -->
@@ -120,7 +137,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/advertising-in-hrcom-hr-newsletters_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>

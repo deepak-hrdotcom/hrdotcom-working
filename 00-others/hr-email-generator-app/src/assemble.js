@@ -33,7 +33,7 @@ export function emailFields({ eventType, webcast, details, copy, subjectLines })
     veName: details.veName || '',
     veShortcode: details.veShortcode || '',
     creditValue: details.credit || '',
-    showCredits: !!details.credit,
+    showCredits: !!details.credit && !details.hideCredits,
     hosts: hosts.length ? hosts : [{ name: '', title: '', image: '', alt: '' }],
   };
 }
@@ -88,6 +88,15 @@ export function applyTweaks(variant, tweaks) {
   return { variant: { ...variant, html: parts.html, hostCard: parts.hostCard, creditHtml: parts.creditHtml, introStyle }, skipped };
 }
 
+// No credit section: also remove its CSS (selectors with a credit- class; rules left empty go)
+function dropCreditCss(html) {
+  return html.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, (block) => block.replace(/([^{}]+)\{([^{}]*)\}/g, (rule, sel, body) => {
+    if (/^\s*@/.test(sel) || !/credit-/.test(sel)) return rule;
+    const keep = sel.split(',').filter((s) => !/credit-/.test(s));
+    return keep.length ? `${keep.join(',')}{${body}}` : '';
+  }).replace(/@media[^{}]*\{\s*\}/g, ''));
+}
+
 // recipe: plain object saved inside the email so the next email in the series can avoid repeating it
 // custom: a brand-new design from Claude ({ middle, css, hostCard }); used instead of the template
 // tweaks: this email's own design edits (see applyTweaks)
@@ -95,6 +104,7 @@ export function buildEmailHtml({ eventType, variantIndex, brand, custom, tweaks,
   const { variant } = applyTweaks(baseVariant({ eventType, variantIndex, brand, custom }), tweaks);
   let html = renderEmail(variant, fields);
   if (brand) html = applyBrandFont(html, { family: brand.fontFamily, serif: brand.serif, cssUrl: brand.googleFontsUrl });
+  if (!fields.showCredits) html = dropCreditCss(html);
   if (recipe) {
     const json = JSON.stringify(recipe).replace(/--/g, '-\\u002d').replace(/>/g, '\\u003e');
     html = html.replace('</head>', `    <!-- HRCOM-RECIPE ${json} -->\n</head>`);

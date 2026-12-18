@@ -1,0 +1,1279 @@
+<style type="text/css">body,html{line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(255,255,255,0)}html{scroll-behavior: smooth}body{background-color:#F7F7F7;color:#333;font-size:1rem;font-weight:400;line-height:1.5;text-align:left;margin:0;padding:0}*,::after,::before{box-sizing:border-box}.clearfix::after{display:block;clear:both;content:""}.ContentArea{margin:0px!important}.ContentArea .container{padding:0px!important;width:100%!important;overflow:hidden;}.hidden{display:none}a{color:#f0483b;text-decoration:none;cursor:pointer}a:hover{color:#ff5252}a:active,a:focus,a:hover{color:inherit;text-decoration:none;cursor:pointer}
+#hradbtmwrapper{display:none!important;}
+.test_wrapper{border-radius: 10px;
+border: 1px solid #ccc;
+background-color:#fff;
+padding: 30px;
+    max-width: 750px;
+    margin: auto;
+    margin-bottom: 30px;
+}
+.test_wrapper .test_cont{display: flex;flex-direction: column; gap: 15px; width:100%;}
+.test_wrapper .test_cont p{font-size: 14px!important;
+    color: #2A343E;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-weight: 400;
+    }
+.test_wrapper .test_cont .desc{display: flex;align-items:center; gap: 10px; width:100%;}
+.test_wrapper .test_cont .desc .author{display: inline-flex;height: 100px; width:100px;flex-shrink: 0;position: relative;}
+.test_wrapper .test_cont .desc .author>img{object-fit: cover;border-radius: 50%; max-width: 100%; height: auto; display: block;}
+.test_wrapper .test_cont .desc h4{font-size: 24px!important;
+    color: #ef4a3d;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-weight: 500;}
+	.test_wrapper .test_cont .desc p{font-size: 14px!important;
+    color: #2A343E;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-weight: 400;}
+
+
+
+
+.adv_video_banner {
+    padding-top: 50px;
+    width: 45%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+.adv_video_banner .adv_video_bg {
+    width: 100%;
+    max-width: 533px;
+    margin: 0 auto;
+    height: 300px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 8px 16px rgb(0 0 0 / 20%);
+    overflow: hidden;
+}
+
+
+/*Carousel*/
+.carrousel {
+background: #ffffff;
+text-align: center;
+padding: 30px;
+min-height: 300px;
+max-width: 750px;
+margin: auto;
+position: relative;
+overflow: hidden;
+border-radius: 5px;
+}
+.carrousel .title {
+  color: #ef4a3d;
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 10px;
+}
+.carrousel .subtitle {
+  color: #1f2471;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.carrousel p {
+  font-size: 14px;
+  color: #4e4a67;
+  margin-bottom: 30px;
+  line-height: 1.5em;
+}
+.carrousel h2 {
+margin: 0;
+margin-top: -1.7em;
+padding: 0;
+font-size: 1em;
+text-align: center;
+color: #bbbbbb;
+}
+.carrousel .slides {
+width: 400%;
+left: 0;
+padding-left: 0;
+padding-top: 1em;
+overflow: hidden;
+list-style: none;
+position: relative;
+
+-webkit-transition: transform .5s;
+-moz-transition: transform .5s;
+-o-transition: transform .5s;
+transition: transform .5s;
+}
+.carrousel .slides li {
+width: 25%;
+position: relative;
+float: left;
+padding-left:50px;
+padding-right:50px;
+}
+.carrousel li p{
+margin-top: 0;  
+}
+.carrousel li q {
+max-width: 90%;
+margin: auto;
+color: #666666;
+font-size: 1.3em;
+font-weight: bold;
+}
+.carrousel li img {
+width: 60px;
+  height: 60px;
+  object-fit: cover;
+border-radius: 50%;
+margin-right: 0.5em;
+vertical-align: middle;
+}
+.carrousel li span.author {
+font-size: 1.5em;
+  color: #777777;
+  display: flex;
+  justify-content: center;
+
+}
+.carrousel .slidesNavigation {
+/*display: flex;*/
+display:none;
+  justify-content: center;
+list-style: none;
+text-align: center;
+bottom: 1em;
+position: absolute; 
+  width: 104px; 
+  left: 50%; 
+  margin-left: -52px; 
+}
+.carrousel input {
+display: none;
+}
+.carrousel .slidesNavigation label {
+float: left;
+margin: 6px;
+display: block;
+height: 10px;
+width: 10px;
+-webkit-border-radius: 50%;
+border-radius: 50%;
+border: solid 2px #4e4a67;
+font-size: 0;
+}
+
+#radio-1:checked ~ .slides {
+transform: translateX(0%);
+}
+#radio-2:checked ~ .slides {
+transform: translateX(-25%);
+}
+#radio-3:checked ~ .slides {
+transform: translateX(-50%);
+}
+#radio-4:checked ~ .slides {
+transform: translateX(-75%);
+}
+
+
+.carrousel .slidesNavigation label:hover {
+ cursor: pointer;
+}
+/* You have to repeat this with each slide/dot */
+.carrousel #radio-1:checked ~ .slidesNavigation label#dotForRadio-1,
+.carrousel #radio-2:checked ~ .slidesNavigation label#dotForRadio-2,
+.carrousel #radio-3:checked ~ .slidesNavigation label#dotForRadio-3,
+.carrousel #radio-4:checked ~ .slidesNavigation label#dotForRadio-4 {
+background: #4e4a67;
+}
+
+
+
+.cust {
+  width:100%;
+}
+.cust-img {
+  height:180px;
+  padding:5px;
+  white-space:nowrap;
+overflow-y:hidden;
+overflow-x:hidden;
+
+}
+
+
+
+
+.img {
+  display:inline-block;
+  width:150px;
+  height:150px;
+  line-height:150px;
+  text-align:center;
+  background:#fff;
+}
+.img {
+  margin-left:5px;
+}
+.img>img {
+    
+    width: 80%;
+}
+.cust-img .img {
+  animation: moveSlideshow 30s linear infinite;
+}
+@keyframes moveSlideshow {
+  0% {transform: translateX(0);}
+
+50% {transform: translateX(-800%);}
+
+  100% {transform: translateX(-1600%);}
+}
+
+
+/* Css for Marketing Splash Pages Start Here */
+html {
+  scroll-behavior: smooth;
+}
+
+.PageLink-DarkBlock.custom_submenu{margin: auto; max-width: 1170px;display:flex;align-items:center;justify-content:space-between;padding: 0px 110px 0px 0px;position:relative;background:#2A343E;border-radius:36px;text-transform:inherit;}
+.PageLink-DarkBlock.custom_submenu .dropdown{width:100px;height:100%;position:absolute;right:0px;top:0px;}
+.PageLink-DarkBlock.custom_submenu .dropdown>button.btn,.PageLink-DarkBlock.custom_submenu .dropdown>button.btn:hover,.PageLink-DarkBlock.custom_submenu .dropdown>button.btn:active:focus{width:100%;height:100%;margin:0px;background:#2A343E;color:#FDB414;border:0px solid #2A343E!important;border-radius:0px 36px 36px 0px;box-shadow:none;outline:none;font-size:14px;}
+.PageLink-DarkBlock.custom_submenu .dropdown>button.btn>span.caret{margin-left:10px;}
+.PageLink-DarkBlock.custom_submenu .dropdown>ul.dropdown-menu{border-radius: 0px;width: 168px;background: #475564;right: 0px;left: auto;text-align: right;border-radius:10px;overflow:hidden;}
+.PageLink-DarkBlock.custom_submenu .dropdown>ul.dropdown-menu>li>a{padding:10px; font-size:13px;color:#fff;}
+.PageLink-DarkBlock.custom_submenu .dropdown>ul.dropdown-menu>li>a:hover{color:#FDB414;}
+.PageLink-DarkBlock.custom_submenu > ul{width:auto;max-width:100%;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center; justify-content:flex-start;}
+.PageLink-DarkBlock.custom_submenu > ul::-webkit-scrollbar{display:none;}
+.PageLink-DarkBlock.custom_submenu > ul>li{display:block;margin:0px!important;}
+.PageLink-DarkBlock.custom_submenu > ul>li>a{display:block;padding: 15px 20px;white-space:nowrap;text-decoration:none;}
+.PageLink-DarkBlock .active, .PageLink-DarkBlock .active:hover{background:rgba(0,0,0,0);color:#FDB414;cursor:default;}
+.PageLink-DarkBlock.custom_submenu > ul>li>a.active{border-radius:0px;}
+.PageLink-DarkBlock li a:hover{background:rgba(0,0,0,0);color:#FDB414;text-decoration:none;}
+
+body .ContentArea .container{width:100%;max-width:100%;padding-left: 0px;padding-right: 0px;}
+body .ContentArea>.container .row,body .ContentArea>.container .row .container .row{margin-left:0px;margin-right:0px;}
+body .ContentArea>.container .row .container,body .ContentArea>.container .row .container .row>.col-md-12{width:100%;max-width:100%;padding-left: 0px;padding-right: 0px;}
+
+
+
+.cust-img .img {
+  animation: moveSlideshow 30s linear infinite;
+}
+
+@keyframes moveSlideshow {
+  0% {transform: translateX(0);}
+
+50% {transform: translateX(-800%);}
+
+  100% {transform: translateX(-1600%);}
+}
+
+
+
+
+/*Carousel*/
+.carrousel {
+background: #ffffff;
+text-align: center;
+padding: 30px;
+min-height: 300px;
+max-width: 750px;
+margin: auto;
+position: relative;
+overflow: hidden;
+border-radius: 5px;
+}
+.carrousel .title {
+  color: #ef4a3d;
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 10px;
+}
+.carrousel .subtitle {
+  color: #1f2471;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.carrousel p {
+  font-size: 14px;
+  color: #4e4a67;
+  margin-bottom: 30px;
+  line-height: 1.5em;
+}
+.carrousel h2 {
+margin: 0;
+margin-top: -1.7em;
+padding: 0;
+font-size: 1em;
+text-align: center;
+color: #bbbbbb;
+}
+.carrousel .slides {
+width: 400%;
+left: 0;
+padding-left: 0;
+padding-top: 1em;
+overflow: hidden;
+list-style: none;
+position: relative;
+
+-webkit-transition: transform .5s;
+-moz-transition: transform .5s;
+-o-transition: transform .5s;
+transition: transform .5s;
+}
+.carrousel .slides li {
+width: 25%;
+position: relative;
+float: left;
+padding-left:50px;
+padding-right:50px;
+}
+.carrousel li p{
+margin-top: 0;  
+}
+.carrousel li q {
+max-width: 90%;
+margin: auto;
+color: #666666;
+font-size: 1.3em;
+font-weight: bold;
+}
+.carrousel li img {
+width: 60px;
+  height: 60px;
+  object-fit: cover;
+border-radius: 50%;
+margin-right: 0.5em;
+vertical-align: middle;
+}
+.carrousel li span.author {
+font-size: 1.5em;
+  color: #777777;
+  display: flex;
+  justify-content: center;
+
+}
+.carrousel .slidesNavigation {
+/*display: flex;*/
+display:none;
+  justify-content: center;
+list-style: none;
+text-align: center;
+bottom: 1em;
+position: absolute; 
+  width: 104px; 
+  left: 50%; 
+  margin-left: -52px; 
+}
+.carrousel input {
+display: none;
+}
+.carrousel .slidesNavigation label {
+float: left;
+margin: 6px;
+display: block;
+height: 10px;
+width: 10px;
+-webkit-border-radius: 50%;
+border-radius: 50%;
+border: solid 2px #4e4a67;
+font-size: 0;
+}
+
+#radio-1:checked ~ .slides {
+transform: translateX(0%);
+}
+#radio-2:checked ~ .slides {
+transform: translateX(-25%);
+}
+#radio-3:checked ~ .slides {
+transform: translateX(-50%);
+}
+#radio-4:checked ~ .slides {
+transform: translateX(-75%);
+}
+
+
+.carrousel .slidesNavigation label:hover {
+ cursor: pointer;
+}
+/* You have to repeat this with each slide/dot */
+.carrousel #radio-1:checked ~ .slidesNavigation label#dotForRadio-1,
+.carrousel #radio-2:checked ~ .slidesNavigation label#dotForRadio-2,
+.carrousel #radio-3:checked ~ .slidesNavigation label#dotForRadio-3,
+.carrousel #radio-4:checked ~ .slidesNavigation label#dotForRadio-4 {
+background: #4e4a67;
+}
+
+
+
+.cust {
+  width:100%;
+}
+.cust-img {
+  height:180px;
+  padding:5px;
+  white-space:nowrap;
+overflow-y:hidden;
+overflow-x:hidden;
+
+}
+
+
+
+
+.img {
+  display:inline-block;
+  width:150px;
+  height:150px;
+  line-height:150px;
+  text-align:center;
+  background:#fff;
+}
+.img {
+  margin-left:5px;
+}
+.img>img {
+    
+    width: 80%;
+}
+.vir_wrapper{width:100%; height: auto;max-height:450px; background: #fff /*url("$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/bannerbg.png")*/ right 90px center no-repeat;background-size: 500px 420px;position: relative;margin-bottom: 30px;}
+.vir_bannerbox .vir_banner_text>img{
+    display: block;
+    max-width: 165px;
+	height:auto;
+}
+
+.vir_diff_wrapper .vir_diff_card.w33.red::before{
+    width: 50px;
+    height: 15px;
+    background: #EF4A3D;
+    border-radius: 5px 5px 0px 0px;
+    position: absolute;
+    top: 85px;
+   content: "";
+}
+.vir_diff_wrapper .vir_diff_card.w33.blue::before{
+    width: 50px;
+    height: 15px;
+    background: #4AC4D6;
+    border-radius: 5px 5px 0px 0px;
+    position: absolute;
+    top: 85px;
+   content: "";
+}
+.vir_diff_wrapper .vir_diff_card.w33.green::before{
+    width: 50px;
+    height: 15px;
+    background: #94C83D;
+    border-radius: 5px 5px 0px 0px;
+    position: absolute;
+    top: 85px;
+   content: "";
+}
+.ve_container{width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    clear: both;
+    position: relative;}
+.ve_plan{
+	background: #fff url($public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/virtual_event_bg.png) center center no-repeat;
+    background-size: cover;
+    width: 100%;
+    max-width: 100%;
+    min-height: 630px;
+    
+    border: 1px solid #E8ECF7;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 30px 30px;
+    margin: 50px auto;
+	
+}
+
+.adv_section_top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.adv_section_top .adv_top_icon.pink{
+    background: #ED0F69;
+}
+.adv_section_top .adv_top_icon.green {
+    background: #354C4B;
+}
+.adv_section_top .adv_top_icon img {
+    width:55px;
+	height:auto;
+}
+.adv_section_top .adv_top_icon {
+    width: 75px;
+    height: 75px;
+    margin-right: 22px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.adv_section_top .adv_top_para {
+    width: 100%;
+    max-width: 630px;
+    display: flex;
+    flex-grow: 1;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+}
+.adv_section_top .adv_top_para>h2 {
+    font-size: 30px;
+    color: #2A343E;
+    margin: 0 0 10px 0;
+    padding: 0;
+    line-height: 1.4;
+    font-weight: 700;
+}
+.adv_section_top .adv_top_para>p {
+    font-size: 14px!important;
+    color: #2A343E;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.abt_section_card {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+	gap: 2%;
+}
+.abt_section_card .abt_card_wrapper {
+    width: 32.33%;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.hr_blocks {
+    display: block;
+    width: 100%;
+    margin: 0px 0px 10px 0px;
+    padding: 20px;
+    line-height: 1.50rem;
+    
+    position: relative;
+    outline: none;
+    color: inherit;
+    min-height: 150px;
+}
+.abt_section_top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.abt_section_top .abt_top_para {
+    width: 100%;
+    max-width: 630px;
+    display: flex;
+    flex-grow: 1;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+}
+.abt_section_top .abt_top_para>h2 {
+    font-size: 18px;
+    color: #2A343E;
+    margin: 0 0 10px 0;
+    padding: 0;
+    line-height: 1.4;
+    font-weight: bold;
+}
+.abt_section_top .abt_top_para>p {
+    font-size: 14px!important;
+    color: #2A343E;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-weight: 400;
+	margin-top:20px;
+}
+.abt_section_top .abt_top_para>h2:after {
+    width: 50px;
+    height: 8px;
+   background: #FDB414;
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    content: "";
+}
+.abt_section_top1 {
+    width: 100%;
+    display: inline-block;
+    
+}
+.abt_section_card .abt_card_wrapper1 {
+    width: 49%;
+    border-radius: 5px;
+   overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.hr_blocks1 {
+	border: 2px solid #fff;
+    border-radius: 10px;
+    display: block;
+    width: 100%;
+    margin: 0px 0px 50px 0px;
+    padding: 20px;
+    line-height: 1.50rem;
+    
+    position: relative;
+    outline: none;
+    color: inherit;
+    min-height: 260px;
+}
+.hr_blocks1 .adv_top_para1 {
+    width: 100%;
+    max-width: 630px;
+    display: flex;
+    flex-grow: 1;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+	margin-top:-60px;
+}
+.abt_section_top1 .abt_top_para1>h3 {
+    font-size: 18px;
+    color: #2A343E;
+    margin: 0 0 10px 0;
+    padding: 0;
+    line-height: 1.4;
+    font-weight: bold;
+}
+
+
+.abt_section_top1 .abt_top_para1>p {
+    font-size: 14px!important;
+    color: #2A343E;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-weight: 400;
+    
+}
+
+
+
+.abt_card_wrapper1 .hr_blocks1 .abt_section_top1 img{max-width: 200px;
+    margin-top: -50px;
+    margin-left: 60%;margin-bottom: 15px;
+    backface-visibility: hidden;
+    vertical-align: top;}
+.vir_container{width: 100%; max-width: 1170px; padding-left: 15px;padding-right: 15px; margin: 0 auto; position: relative;}
+h2.vir_subheader{font-size: 30px;font-weight: 700;color:#2A343E;line-height: 1.3; margin: 20px 0px 20px 0px;}
+.vir_container .header_dot {width: 54px; height: 10px; margin: 0 auto; background: url($public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/indi.svg) center left no-repeat;background-size: 100% auto;
+}
+
+h2.vir_subheader.left{width:100%;text-align: left;position: relative; margin-bottom:40px;}
+h2.vir_subheader.center{width:100%;text-align: center;position: relative; margin-bottom:20px;}
+h2.vir_subheader.center>span{background: #f5f5f5;padding: 0px 15px;position: relative;z-index: 1;}
+
+h2.vir_subheader.mrtpnone{margin-top: 0px;}
+
+
+.vir_bannerbox{width:100%; height:100%; display: flex;align-items: center; justify-content: flex-start;padding: 50px 0px 50px 0px;}
+
+.vir_bannerbox .vir_banner_text{width:50%;padding-right: 30px;}
+
+.vir_bannerbox .vir_banner_text>h1{font-size: 26px; font-weight: 700;color:#ef4a3d;margin: 0px 0px 25px 0px;line-height: 1.4;}
+.vir_bannerbox .vir_banner_text>h2{font-size: 34px; font-weight: 700;color:#2A343E;margin: 30px 0px 30px 0px;line-height: 1.4;}
+
+
+.vir_bannerbox .vir_banner_text>p{position: relative;font-size: 14px;color:#2A343E;font-weight: 500;transition:all .3s ease;}
+.vir_bannerbox .vir_banner_text>ul>li>a:hover{color:#E51069;transition:all .3s ease;}
+.vir_bannerbox .vir_banner_text>ul>li>a::before{width:10px;height:10px;background: #FDB414;border-radius:10px;position: absolute;left:0px;top:8px;content: "";}
+.vir_bannerbox .vir_banner_text .vir_bannerbtn{width:100%;display:flex;align-items: flex-start;justify-content: flex-start;gap:10px;margin-top: 35px;}
+
+
+
+.vir_diff_wrapper{width: 100%;display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap:2%;}
+.vir_diff_wrapper .vir_diff_card{height:auto;min-height:275px;background: #fff;border:1px solid #E8ECF7;border-radius: 10px;padding: 25px 20px 15px 20px;margin-bottom: 20px; box-shadow: 0px 10px 20px rgba(0,0,0,0.1);}
+.vir_diff_wrapper .vir_diff_card.w33{width:32%;}
+.vir_diff_wrapper .vir_diff_card.w50{width:49%;}
+.vir_diff_wrapper .vir_diff_card .vir_card_title{width:100%;display: flex;align-items: flex-start; flex-direction: column;justify-content: flex-start;margin: 0px 0px 0px 0px;}
+
+
+.vir_diff_wrapper .vir_diff_card .vir_card_title>h4{font-size: 20px;font-weight: 700;color:#2A343E;margin-top: 20px;}
+
+.vir_diff_wrapper .vir_diff_card>p{font-size:14px;color:#2A343E;line-height: 1.6; font-weight:500;}
+
+.vir_wcwdfy_wrapper{width: 100%; background: #F7F7F7; margin: 30px 0px;}
+.vir_wcwdfy_info{width: 100%;display: flex;align-items: center;justify-content: center;padding: 50px 0px;}
+.vir_wcwdfy_info>img{display:block;min-width: 200px;}
+.vir_wcwdfy_info .vir_wc{width:100%;padding-left: 35px;}
+.vir_wcwdfy_info .vir_wc>p{width:100%;font-size: 14px !important;color:#454F5B;line-height: 1.6;font-weight: 400;}
+
+
+.vir_onlinetag{width: auto;padding:12px 20px 12px 100px;font-size: 18px;font-weight: 500;color:#2a343e;line-height: 1.4;/*background:#E8ECF7;border:1px solid #E8ECF7;border-radius: 30px;*/margin: 0px 12px 20px 0px;display: inline-flex;align-items: center; justify-content: center;position: relative;}
+/*.vir_onlinetag::before{width: 18px;height:18px;background: #E8ECF7;border:5px solid #E51069;border-radius: 12px;position: absolute;left:20px;top:12px;content: "";}*/
+.vir_onlinetag::before{background: url($public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/indi.svg)no-repeat top left; width: 54px; height: 10px; background-size: 100% auto; position: absolute;top: 20px; left:20px; content: "";}
+.vir_opp_wrapper{width: 100%;display: flex;align-items: flex-start; justify-content: space-between;flex-wrap: wrap;}
+.vir_opp_card{width:49%;background: #fff;border:1px solid #E8ECF7;border-radius: 10px;padding:20px 20px 72px 20px;margin-top: 45px;margin-bottom:20px; position: relative;min-height: 520px;}
+.vir_opp_card .vir_year_tag{width:200px;height:40px;display: flex;align-items: center;justify-content: flex-start;background: #ef4a3d;font-size: 14px;font-weight: 500;color:#fff;text-transform: uppercase;border-radius: 10px 10px 0px 0px;padding: 0px 20px;position: absolute;top:-40px;left: 20px;}
+.vir_opp_card h3 {font-size: 26px; font-weight: 700;color:#2A343E;line-height: 1.3;margin: 10px 0px 25px 0px;}
+.vir_opp_card h3>a{display: block;font-size: 26px; font-weight: 700;color:#2A343E;line-height: 1.3;text-decoration: none;cursor: pointer;}
+.vir_opp_card h3>small,.vir_opp_card h3>a>small{font-size:16px;line-height: 1.6;display:block;margin-top:10px;color:#2A343E;}
+.vir_opp_card h4 {font-size: 20px; font-weight: 600;color:#1f2471;line-height: 1.3;margin: 0px 0px 20px 0px;display: flex;align-items: center;}
+.vir_opp_card h4>svg{margin-right: 10px;}
+.vir_opp_card .vir_oc_info{width:100%;height:auto;min-height:200px;display: flex;align-items: flex-start;justify-content: space-between;margin-bottom: 20px;}
+.vir_opp_card .vir_oc_info .vir_oc_img{width:150px;min-width: 150px;min-height:150px;overflow: hidden;/*background:#E8ECF7;*/border-radius: 3px;position: relative;top:5px;margin-right: 20px;}
+.vir_opp_card .vir_oc_info .vir_oc_img>img{display:block;width:100%;}
+.vir_opp_card .vir_oc_text{width: 100%;height:auto;max-height:200px;overflow-x: hidden;overflow-y: auto;font-size: 13px;line-height: 1.8;}
+.vir_opp_card .vir_oc_text>p{font-size: 13px;line-height: 1.8;color:#454F5B;margin-bottom: 15px;}
+.vir_opp_card .vir_oc_text>p>a{color:#EF146E;}
+.vir_opp_card .hr_custom_btn{position: absolute;bottom:30px;left:20px;}
+
+.vir_ayl_wrapper{width:100%;margin: 20px 0px; overflow-y: hidden;overflow-x: auto;display: flex;align-items: flex-start;justify-content: flex-start;gap:15px;}
+.vir_ayl_wrapper .vir_ayl_card{width: 32%; min-width:350px; max-width:350px; background: #fff;border:1px solid #E8ECF7;border-radius:10px;padding: 30px 20px 20px 20px;margin-bottom: 20px;min-height: 390px;}
+.vir_ayl_wrapper .vir_ayl_card>h4{font-size:16px;font-weight: 700;color:#2A343E;line-height: 1.5;margin:0px 0px 20px 0px;}
+.vir_ayl_wrapper .vir_ayl_card>h4>a{font-size:16px;font-weight: 700;color:#2A343E;line-height: 1.5;text-decoration: none;}
+.vir_ayl_wrapper .vir_ayl_card .vir_ayl_line{width:100%;margin-bottom: 15px;position: relative;}
+.vir_ayl_wrapper .vir_ayl_card .vir_ayl_line>span{background: #fff; color:#E51069;font-weight:500; padding: 0px 15px 0px 0px;position: relative;z-index: 1;}
+.vir_ayl_wrapper .vir_ayl_card .vir_ayl_line::before{width: 100%; height: 1px; background: #E51069; position: absolute;left:0px; top:50%;content: "";z-index: 0;}
+.vir_ayl_wrapper .vir_ayl_card>p{font-size: 13px; line-height: 1.8;color:rgba(59, 69, 91,.8);width:100%;height:auto;max-height: 160px;overflow-x: hidden;overflow-y: auto;}
+
+.vir_opp_card .vir_oc_text::-webkit-scrollbar-track,.vir_ayl_wrapper::-webkit-scrollbar-track,.vir_ayl_wrapper .vir_ayl_card>p::-webkit-scrollbar-track,.vir_container .cust-img::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 8px #ccc;
+    border-radius: 8px;
+}
+.vir_opp_card .vir_oc_text::-webkit-scrollbar,.vir_ayl_wrapper::-webkit-scrollbar,.vir_ayl_wrapper .vir_ayl_card>p::-webkit-scrollbar,.vir_container .cust-img::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+}
+.vir_opp_card .vir_oc_text::-webkit-scrollbar-thumb,.vir_ayl_wrapper::-webkit-scrollbar-thumb,.vir_ayl_wrapper .vir_ayl_card>p::-webkit-scrollbar-thumb, .vir_container .cust-img::-webkit-scrollbar-thumb{
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+    background: linear-gradient(to right, #eee 0%, #4ac4d5 0%);
+}
+@media screen and (max-width:992px) {
+.vir_wrapper {
+    background-image: none;
+    text-align: center;
+}
+.vir_bannerbox .vir_banner_text>img {
+  
+    margin: auto;
+}
+.abt_section_top .abt_top_para>h2:after {
+   
+    left: 65px;
+   
+}
+.vir_bannerbox .vir_banner_text .vir_bannerbtn {
+   
+    justify-content: center;
+   
+}
+    .vir_bannerbox{flex-direction: column;padding-bottom: 130px;}
+    
+    .vir_bannerbox .vir_banner_text{padding-right: 0px;}
+    .vir_bannerbox .vir_banner_text,.vir_bannerbox .vir_banner_video{width:100%; text-align:center;}
+    .vir_bannerbox .vir_banner_video{margin-top: 30px;}
+    .vir_diff_wrapper .vir_diff_card.w33{width:100%;}
+    .vir_diff_wrapper .vir_diff_card.w50:last-child,.vir_opp_card{width:100%;}
+	
+	.ve_plan{background-image:none;}
+	.abt_section_card, .abt_section_card1 {
+    flex-direction: column;
+    margin-top: 0px;
+}
+	.abt_section_card .abt_card_wrapper, .abt_section_card .abt_card_wrapper1 {
+    width: 100%;
+    margin-bottom: 0px;
+}
+
+/*.abt_section_top .abt_top_para>h2:after{display:none;}*/
+.vir_diff_wrapper .vir_diff_card.w33.green::before{display:none;}
+.vir_diff_wrapper .vir_diff_card.w33.blue::before{display:none;}
+.vir_diff_wrapper .vir_diff_card.w33.red::before{display:none;}
+}
+@media screen and (max-width:767px) {
+
+.vir_wrapper {max-height:fit-content;}
+.adv_video_banner{width: 100%;}
+    .adv_video_banner .adv_video_bg{height: auto;}
+    .adv_video_banner .adv_video_bg .adv_video_wrap{position:relative;/*padding-top:max(60%,210px);height:0;*/width:100%;}
+    .adv_video_banner .adv_video_bg .adv_video_wrap>iframe{position:absolute;border:none;width:100%;height:100%;left:0;right:0;top:0;bottom:0;}
+
+
+.abt_card_wrapper1 .hr_blocks1 .abt_section_top1 img{margin-left:10%;margin-bottom:10%;}
+.adv_section_top {
+margin-bottom: 30px;
+    flex-direction: column;
+}
+.adv_section_top .adv_top_para{text-align: center; align-items: center;}
+.vir_wrapper{background-image:none; text-align:center;}
+.vir_bannerbox .vir_banner_text>img{margin: auto;}
+    .vir_bannerbox{padding-top: 30px;padding-bottom:0px;}
+    .vir_bannerbox .vir_banner_text>h1{font-size: 22px;}
+    .vir_bannerbox .vir_banner_text>h2{font-size: 30px;margin-bottom: 20px;}
+    .vir_bannerbox .vir_banner_text>ul>li{margin-bottom: 15px;}
+    .vir_bannerbox .vir_banner_text .vir_bannerbtn{margin-top: 15px;justify-content: center;}
+    .vir_bannerbox .vir_banner_text .vir_bannerbtn>a.hr_custom_btn{padding: 12px 20px;height:46px;}
+    .vir_bannerbox .vir_banner_text .vir_bannerbtn>a.hr_custom_btn>svg{display:none;}
+    .vir_diff_wrapper .vir_diff_card.w33,.vir_diff_wrapper .vir_diff_card.w50{width:100%;}
+    .vir_wcwdfy_info{flex-direction: column;}
+    .vir_wcwdfy_info>img{margin-bottom: 30px; width:100%;}
+    .vir_wcwdfy_info .vir_wc{padding-left: 0px;}
+    .vir_opp_card h3>a{font-size: 20px;}
+    .vir_opp_card h4{font-size: 16px;}
+    .vir_opp_card .vir_oc_info{flex-direction: column;}
+    .vir_opp_card .vir_oc_info .vir_oc_img{margin-bottom: 20px;}
+    .vir_opp_card .vir_oc_text{max-height: 400px;}
+    .vir_ayl_wrapper .vir_ayl_card{min-width: 300px;max-width: 300px;padding: 20px 15px 15px;}
+    .vir_ayl_wrapper .vir_ayl_card>h4,.vir_ayl_wrapper .vir_ayl_card>h4>a{font-size: 15px;}
+}
+/* Css for Marketing Splash Pages End Here */
+
+/* Let's Talk Section CSS start */
+.adv_talk{width: 93%;max-width: 720px;background:linear-gradient(120deg, #91278F, #6F43D6);padding: 50px;border-radius: 6px;margin-left: 0;margin-right: auto;}
+.adv_talk .adv_talk_avatar{width: 80px; height: 80px; padding: 0px; border: 3px solid #EA4397; border-radius: 50%;margin: 0 auto 0 auto;position: relative;}
+.adv_talk .adv_talk_avatar>picture{display: block;width: 100%;height: 100%;border-radius: 50%;position: relative;}
+.adv_talk .adv_talk_avatar>picture>img{display: block;width: 100%;max-width: 100%;border-radius: 50%;}
+.adv_talk .adv_talk_avatar::before,.adv_talk .adv_talk_avatar::after,.adv_talk .adv_talk_avatar>picture::before,.adv_talk .adv_talk_avatar>picture::after{width:8px;height:8px;border-radius: 10px;position: absolute;bottom:-15px;content: "";}
+.adv_talk .adv_talk_avatar::before{background: #EF4A3D;left:10px;}
+.adv_talk .adv_talk_avatar::after{background: #4AC4D6;left:25px;}
+.adv_talk .adv_talk_avatar>picture::before{background: #94C83D;left:40px;}
+.adv_talk .adv_talk_avatar>picture::after{background: #FDB414;left:55px;}
+.adv_talk>h2{text-align: center;font-size: 24px;font-weight: 600;color:#fff;margin: 30px 0px 20px 0px;}
+.adv_talk>p{width:100%; max-width: 500px; text-align: center;font-size: 16px!important;line-height: 1.8;font-weight: 500;color:rgba(255,255,255,0.8);margin: 0px auto 20px auto;}
+.adv_talk .adv_head_button .adv_btn_set{width: auto;display: flex;align-items: center;justify-content: flex-end; gap: 20px; flex-direction: column;}
+.adv_talk .adv_head_button .adv_btn_set>p{width: auto;font-size: 18px!important;line-height: 1.4;font-weight: 400;color:#fff;margin-bottom: 0px;text-align: right;}
+.adv_talk .adv_head_button .adv_btn_set>p>small{display: block;font-size: 13px;font-weight: 500;margin-top: 4px;}
+.adv_talk .adv_head_button .adv_btn_set>p>small>a{color:#fff;text-decoration: none;}
+.adv_head_button{width: auto;max-width: 100%;min-width: 616px;display: flex;align-items: center;justify-content: space-between;}
+.adv_head_button .adv_btn_set{width:auto;display: flex;align-items: center;justify-content: flex-end;}
+.adv_head_button .adv_btn_set>button{margin-left: 10px;}
+
+@media screen and (max-width:768px) {
+    .adv_talk{padding: 30px 15px;}
+    .adv_talk .adv_head_button .adv_btn_set{flex-direction: column;}
+    .adv_talk .adv_head_button .adv_btn_set>p{text-align: center;margin-top: 20px;}
+    .adv_talk .adv_head_button .adv_btn_set .adv_qr_code{margin-left: 0px;margin-top: 20px;}
+    .adv_head_button{min-width: 300px;flex-direction: column;}
+}
+/* Let's Talk Section CSS end */
+
+
+/* css for Common custom button design start 14 July 21 */
+.hr_custom_btn{display: inline-block;line-height: 1.42857143;text-align: center;white-space: nowrap;vertical-align: middle;cursor: pointer;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;background-image: none;box-shadow: none;outline:none;}
+.gradient_btn, .gradient_btn:active, .gradient_btn:active:focus{background: linear-gradient(to right, #EA4397, #F26532);border:0px solid #fff;color:#fff!important;box-shadow: none;outline:none;transition: all .3s ease;}
+.gradient_btn:hover{background: linear-gradient(to right, #F26532, #EA4397);transition: all .3s ease;}
+.black_line_btn{background: rgba(255,255,255,0);border:2px solid #2a2a2a;font-size:14px;font-weight: 600;color:#707070!important;transition: all .3s ease;}
+.gradient_btn.round, .black_line_btn.round{border-radius: 50px;}
+.gradient_btn.btn_large{padding: 15px 30px;font-size: 14px;font-weight: 500;}
+.gradient_btn.btn_medium{padding: 10px 16px;font-size: 13px;font-weight: 500;}
+.black_line_btn.btn_large{padding: 13px 30px;font-size: 14px;font-weight: 500;}
+.black_line_btn.btn_medium{padding: 10px 20px;font-size: 13px;font-weight: 500;}
+.black_line_btn:hover,.black_line_btn:active,.black_line_btn:active:focus{border:2px solid #2A343E;background:#2A343E;color:#fff!important;transition: all .3s ease;}
+.hr_custom_btn.disabled,.hr_custom_btn.disabled:hover,.hr_custom_btn.disabled:active:focus{background:#D1D2D4!important;color:#949599!important;cursor: default;}
+/* css for Common custom button design end 14 July 21 */
+</style>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" /><script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
+<div>$vendorLeadForm</div>
+
+<main class="vir_wrapper">
+<div class="vir_container">
+<div class="vir_bannerbox">
+<div class="vir_banner_text"><img alt="HR Virtual Events" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/HRVirtualEventslogo.png" />
+<h2>HR Virtual Events Your Way</h2>
+
+<p>Host your next HR conference, tradeshow, meeting or job fair on our highly customizable and interactive platform, backed by our Client Success team.</p>
+
+<div class="vir_bannerbtn"><a class="hr_custom_btn gradient_btn btn_large round" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')"><svg height="13.008" style="position:relative;top:2px;margin-right:5px;" viewbox="0 0 10.052 13.008" width="10.052" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-317.257 -42.258)"><path d="M322.243,48.85a.7.7,0,0,0,.972,0l3.242-3.142a.7.7,0,0,0-.486-1.2h-1.944V40.956a.7.7,0,0,0-.7-.7h-1.2a.7.7,0,0,0-.7.7v3.553h-1.944a.7.7,0,0,0-.486,1.2Z" fill="#fff" transform="translate(-0.608 2)"></path><rect fill="#fff" height="2.615" rx="1.308" transform="translate(317.257 52.65)" width="10.052"></rect></g></svg> Download Media Planner</a><a class="btn WhiteBtn SemiRoundedBtn LargeBtn" href="/en/webcasts_events/user-conference_l2a5wzvx.html">See What We Can Do</a></div>
+</div>
+
+<div class="adv_video_banner">
+<div class="adv_video_bg">
+<div class="adv_video_wrap">
+<div id="adv_video_player"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" frameborder="0" height="300" src="https://www.youtube.com/embed/K5zxNJT3B_g?playlist=K5zxNJT3B_g&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;wmode=transparent&amp;origin=https%3A%2F%2Fwww.hr.com&amp;widgetid=1" title="InspireHR 2022 Conference - Nashville October 5-7th" width="533"></iframe></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<div class="vir_container">
+<h2 class="vir_subheader left">Type of Virtual Events</h2>
+
+<div class="vir_diff_wrapper">
+<div class="vir_diff_card w33 red">
+<div class="vir_card_title"><svg height="10" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h4>Virtual or Hybrid Conferences &amp; Tradeshows</h4>
+</div>
+
+<p>Engage virtual and onsite attendees in an immersive, interactive conference or tradeshow custom-designed for host, sponsor, exhibitor, and attendee satisfaction.</p>
+</div>
+
+<div class="vir_diff_card w33 blue">
+<div class="vir_card_title"><svg height="10" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h4>Virtual Career Fairs &amp; Hiring Events</h4>
+</div>
+
+<p>Create interactive virtual hiring events designed to connect candidates to recruiters and hiring managers leveraging the latest technologies for ease of use and convenience.</p>
+</div>
+
+<div class="vir_diff_card w33 green">
+<div class="vir_card_title"><svg height="10" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h4>Education &amp; Training</h4>
+</div>
+
+<p>Reimagine online learning with your own virtual campus that is custom-designed for engagement, efficiency and cost effectiveness, and easily tracks CEUs for attendees.</p>
+</div>
+</div>
+</div>
+
+<div class="vir_wcwdfy_wrapper">
+<div class="vir_container">
+<div class="vir_wcwdfy_info"><img alt="Who we are" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/who_we_are.png" />
+<div class="vir_wc"><svg height="10" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h2 class="vir_subheader mrtpnone"><span>Who we are</span></h2>
+
+<p>HR.com Virtual Events is a leading community platform creating value for B2B organizations via virtual or hybrid HR events. Developed over the past 15 years and proven through the success of hundreds of virtual events, our solution delivers an unparalleled, personalized experience for attendees, sponsors, and event organizers. Our customizable platform is easily tailored to the unique requirements of each event and is backed by proven best practices and high-touch service from our client success team.<br />
+HR.com Virtual Events are ideal for conventions, trade shows, user conferences, career fairs or any event where a professional community comes together to learn, collaborate and make an impact.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ve_container">
+<div class="ve_plan">
+<div class="adv_section_top">
+<div class="adv_top_icon pink"><svg height="34" viewbox="0 0 34 34" width="34" xmlns="http://www.w3.org/2000/svg"> <g data-name="Group 561" id="Group_561" transform="translate(-1295 -29)"> <g data-name="Ellipse 199" fill="#fff" id="Ellipse_199" stroke="#fff" stroke-width="3" transform="translate(1304 38)"> <circle cx="8" cy="8" r="8" stroke="none"></circle> <circle cx="8" cy="8" fill="none" r="6.5"></circle> </g> <line data-name="Line 36" fill="none" id="Line_36" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1312 31)" y1="3"></line> <line data-name="Line 40" fill="none" id="Line_40" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1322.607 35.393) rotate(45)" y1="3"></line> <line data-name="Line 37" fill="none" id="Line_37" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1312 58)" y1="3"></line> <line data-name="Line 42" fill="none" id="Line_42" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1303.515 54.485) rotate(45)" y1="3"></line> <line data-name="Line 38" fill="none" id="Line_38" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1327 46) rotate(90)" y1="3"></line> <line data-name="Line 41" fill="none" id="Line_41" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1322.607 56.607) rotate(135)" y1="3"></line> <line data-name="Line 39" fill="none" id="Line_39" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1300 46) rotate(90)" y1="3"></line> <line data-name="Line 43" fill="none" id="Line_43" stroke="#fff" stroke-linecap="round" stroke-width="4" transform="translate(1303.515 37.515) rotate(135)" y1="3"></line> </g> </svg></div>
+
+<div class="adv_top_para">
+<p>Experience the HR.com Virtual Event&rsquo;s Difference</p>
+
+<h2>Why Choose HR.com Virtual Events?</h2>
+</div>
+</div>
+<!---------------->
+
+<div class="abt_section_card MarginBottom40">
+<div class="abt_card_wrapper ">
+<div class="hr_blocks">
+<div class="abt_section_top">
+<div class="abt_top_para">
+<h2>Customization</h2>
+
+<p>Easily tailored to accommodate your brand, your event complexity and your content</p>
+</div>
+</div>
+</div>
+
+<div class="hr_blocks">
+<div class="abt_section_top">
+<div class="abt_top_para">
+<h2>Data &amp; Insights</h2>
+
+<p>Measure event attendance, session participation, attendee engagement, booth visits and more in a customized real-time dashboard</p>
+</div>
+</div>
+</div>
+
+<div class="hr_blocks">
+<div class="abt_section_top">
+<div class="abt_top_para">
+<h2>Personalized User Experiences</h2>
+
+<p>Individualized agendas and customer permissions for attendees, sponsors and organizers</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="abt_card_wrapper ">
+<div class="hr_blocks">
+<div class="abt_section_top">
+<div class="abt_top_para">
+<h2>Reliability</h2>
+
+<p>Stable, proven platform that scales to tens of thousands of event attendees supported by a team of dedicated event experts</p>
+</div>
+</div>
+</div>
+
+<div class="hr_blocks">
+<div class="abt_section_top">
+<div class="abt_top_para">
+<h2>Increased Revenue</h2>
+
+<p>Multiple ways to grow ROI from event registrations, sponsorships and exhibits and ongoing community engagement</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!---------------------------->
+
+<div class="ve_container">
+<div class="ve_plan" style="background:none!important; border:none; padding:10px!important; margin-bottom:10px;">
+<div class="adv_section_top">
+<div class="adv_top_icon green"><img alt="VEP Icon" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/VEP_Icon.png" /></div>
+
+<div class="adv_top_para">
+<p>HR.com Virtual Events Platform Features</p>
+
+<h2>Create Memorable Attendee Experiences</h2>
+</div>
+</div>
+<!---------------->
+
+<div class="abt_section_card MarginBottom40">
+<div class="abt_card_wrapper1 ">
+<div class="hr_blocks1">
+<div class="abt_section_top1"><img alt="Lobby" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Lobby.png" />
+<div class="abt_top_para1" style="margin-top:-60px;"><svg height="10" style="margin-bottom:20px;" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h3>Lobby</h3>
+
+<p>Measure event attendance, session participation, attendee engagement, booth visits and more in a customized real-time dashboard.</p>
+</div>
+</div>
+</div>
+
+<div class="hr_blocks1">
+<div class="abt_section_top1"><img alt="Exhibit Hall and Booths" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Exhibit_Hall_Booths.png" />
+<div class="abt_top_para1" style="margin-top:-60px;"><svg height="10" style="margin-bottom:20px;" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h3>Exhibit Hall &amp; Booths</h3>
+
+<p>Exhibit halls enable exhibitor and attendee networking. Booths are fully customized for product launch &amp; demo, lead generation and direct conversations between attendees and booth staff.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="abt_card_wrapper1 ">
+<div class="hr_blocks1">
+<div class="abt_section_top1"><img alt="Auditorium" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Auditorium.png" />
+<div class="abt_top_para1" style="margin-top:-60px;"><svg height="10" style="margin-bottom:20px;" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h3>Auditorium(s)</h3>
+
+<p>Hold live or recorded videoconference sessions with live chat, polling, Q&amp;A for attendee engagement and links to additional content and sponsorship opportunities.</p>
+</div>
+</div>
+</div>
+
+<div class="hr_blocks1">
+<div class="abt_section_top1"><img alt="Networking Lounge" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Networking_Lounge.png" />
+<div class="abt_top_para1" style="margin-top:-60px;"><svg height="10" style="margin-bottom:20px;" viewbox="0 0 55 10" width="55" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-529 -999)"><circle cx="5" cy="5" fill="#ef4a3d" r="5" transform="translate(529 999)"></circle><circle cx="5" cy="5" fill="#94c83d" r="5" transform="translate(559 999)"></circle><circle cx="5" cy="5" fill="#4ac4d6" r="5" transform="translate(544 999)"></circle><circle cx="5" cy="5" fill="#fdb414" r="5" transform="translate(574 999)"></circle></g></svg>
+
+<h3>Networking Lounge(s)</h3>
+
+<p>Make connections between attendees, sponsors, exhibitors, speakers, media and job hunters in custom lounges that can be sponsored or themed to encourage interaction.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!---------------------------->
+
+<div class="vir_container">
+<div class="header_dot">&nbsp;</div>
+
+<h2 class="vir_subheader center"><span>Testimonials</span></h2>
+<!----->
+
+<div class="test_wrapper">
+<div class="test_cont"><svg aria-hidden="true" height="50px" role="img" viewbox="0 0 448 512" width="50px" xmlns="http://www.w3.org/2000/svg"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64h-64c-35.3 0-64-28.7-64-64V216z" fill="#ED0F69"></path></svg>
+
+<p>We have worked with HR.com for several years on different initiatives. This time, we partnered with HR.com to create a customized one-day virtual event, People Strategy for the #FutureOfWork. The services provided by their events team exceeded our expectations with seamless implementation of promotion, hosting, and coordinating that garnered over 1,000 registrants! It would have been challenging to obtain a wide audience reach on our own without HR.com&rsquo;s online community of HR professionals. The event successfully showcased our thought leadership and generated quality leads to meet our sales goals. We highly recommend working with HR.com!</p>
+
+<div class="desc">
+<div class="author"><img alt="Srikant Chellappa" src="$public/remoteimages/website-images/2023_siteupdate/Images/Srikant.png" /></div>
+
+<div>
+<h4>Srikant Chellappa,</h4>
+
+<p>President &amp; CEO, Engagedly</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="Scriptcontent"><!-- Testimonial Slider -->
+<div class="carrousel"><input checked="checked" id="radio-1" name="slides" type="radio" /> <input id="radio-2" name="slides" type="radio" /> <input id="radio-3" name="slides" type="radio" /> <input id="radio-4" name="slides" type="radio" />
+<ul class="slides">
+	<li class="slide"><span class="author"> <img alt="Jocelyn Tomaka" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Jocelyn-Tomaka.jpg" /> </span>
+
+	<div class="title">Dr. Jocelyn Tomaka</div>
+
+	<div class="subtitle">Principal, I-O psychology: Lead, People Science; Product Strategy at UKG</div>
+
+	<p>I&#39;ve used all these different platforms and HR.com gave me such a great experience. The team was ready to reiterate and think about my ideas to get a true and actual depiction of what this research said. HR.com was such a great partner over months helping us get it right. We have a lot of people working on it and I found it to be one of the best experiences with working with vendors. It&#39;s not about marketing it to the right people to make people feel good about it but to get the story out there and help people do what they need to do. So, personally, it is a solid experience!</p>
+	</li>
+	<li class="slide"><span class="author"> <img alt="Samantha Spano" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Samantha-Spano.png" /> </span>
+	<div class="title">Samantha Spano</div>
+
+	<div class="subtitle">Senior Manger, JazzHR</div>
+
+	<p>We couldn&#39;t be happier with the service we&#39;ve had and the results we&#39;ve seen with HR.com! So far we&#39;ve run 85+ campaigns, collected 6,000+ leads and have an average click-through-rate of 17%, more than double the industry average.</p>
+	</li>
+	<li class="slide"><span class="author"> <img alt="Samantha Goldman" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Samantha-Goldman.jpeg" /> </span>
+	<div class="title">Samantha Goldman</div>
+
+	<div class="subtitle">Marketing Manager, American Management Association</div>
+
+	<p>Kudos to you guys! Your dashboard is so full of rich content and what you provide, as far as an external vendor that we are partnering with, is really beyond what we have seen from others! The real-time numbers we have access to, the demographics we are seeing, and the way you are collecting attendee questions ahead of time -- the dashboard information is really top-notch!</p>
+	</li>
+	<li class="slide"><span class="author"> <img alt="Lillian Panettiere" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Lillian-Panettiere.jpg" /> </span>
+	<div class="title">Lillian Panettiere</div>
+
+	<div class="subtitle">Marketing Consultant, Mercer</div>
+
+	<p>We&#39;ve worked with HR.com for over a year on a series of webcasts, across a variety of product offerings and have been quite impressed. The attention and care given to speaker preparation is exceptional, the audience outreach and promotion is not only effective but also delivers cost efficient results &ndash; time and again. It&#39;s definitely been a great platform for effortlessly connecting with our desired customer base.</p>
+	</li>
+	<li class="slide"><span class="author"> <img alt="Jenny Watkins" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Jenny-Watkins.jpg" /> </span>
+	<div class="title">Jenny Watkins</div>
+
+	<div class="subtitle">Terryberry</div>
+
+	<p>HR.com&#39;s educational webcasts have been an effective way for Terryberry to showcase our thought leadership and to generate qualified leads. The HR.com staff helps make the process simple for us.</p>
+	</li>
+	<li class="slide"><span class="author"> <img alt="Todd Grierson" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/Todd-Grierson.jpg" /> </span>
+	<div class="title">Todd Grierson</div>
+
+	<div class="subtitle">Director, BambooHR</div>
+
+	<p>Thank you for your help today and for all your team does for us! We love ya&#39;ll!</p>
+	</li>
+</ul>
+
+<div class="slidesNavigation"><label for="radio-1" id="dotForRadio-1"></label> <label for="radio-2" id="dotForRadio-2"></label></div>
+</div>
+</div>
+</div>
+<!---------------------------->
+
+<div class="vir_container" style="margin-top:60px;">
+<div class="header_dot">&nbsp;</div>
+
+<h2 class="vir_subheader center"><span>Our Happy Customers</span></h2>
+
+<div class="cust">
+<div class="cust-img">
+<div class="img"><img alt="People Doc Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/people-doc1.jpg" /></div>
+
+<div class="img"><img alt="Fuel 50 Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/fuel50.jpg" /></div>
+
+<div class="img"><img alt="Oracle Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Oracle.jpg" /></div>
+
+<div class="img"><img alt="Sterling Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/sterling.jpg" /></div>
+
+<div class="img"><img alt="Fierce Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/fierce.jpg" /></div>
+
+<div class="img"><img alt="Everfi Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/everfi.jpg" /></div>
+
+<div class="img"><img alt="UKG Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/ukg.jpg" /></div>
+
+<div class="img"><img alt="PBSA Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/pbsa.jpg" /></div>
+
+<div class="img"><img alt="Skill Soft Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/skillsoft2019sm_logo.png" /></div>
+
+<div class="img"><img alt="IBM Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-IBM.jpg" /></div>
+
+<div class="img"><img alt="Hire Vue Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-HireVue.jpg" /></div>
+
+<div class="img"><img alt="People Fluent Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-PeopleFluent.jpg" /></div>
+
+<div class="img"><img alt="Adobe Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-Adobe.jpg" /></div>
+
+<div class="img"><img alt="Ceridian Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-Ceridian.jpg" /></div>
+
+<div class="img"><img alt="Iron Mountain Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-IronMountain.jpg" /></div>
+
+<div class="img"><img alt="Lee Hecht Harrison Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-LeeHechtHarrison.jpg" /></div>
+
+<div class="img"><img alt="Better Works Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/Company-Logo-BetterWorks.jpg" /></div>
+
+<div class="img"><img alt="Sum Total Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/sumtotal-oh_logo.jpg" /></div>
+
+<div class="img"><img alt="League Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/league-oh_logo.jpg" /></div>
+
+<div class="img"><img alt="Bamboohr Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/bamboohr-oh_logo.jpg" /></div>
+
+<div class="img"><img alt="TTI Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/tti_logo.jpg" /></div>
+
+<div class="img"><img alt="Deltek Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/deltek-oh_logo.jpg" /></div>
+
+<div class="img"><img alt="Eni Logo" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/logos/eni-oh_logo.jpg" /></div>
+</div>
+</div>
+</div>
+<!---------------------------->
+
+<div class="adv_talk" id="letsTalk" style="margin:80px auto 30px auto;width:93%;">
+<div class="adv_talk_avatar"><picture><img alt="Lets Talk" src="$public/remoteimages/website-images/2021_siteupdate/Segment-Marketing/lets_talk_img.png" /></picture></div>
+
+<h2>Need additional help?</h2>
+
+<p>Let us help you boost your thought leadership content, strengthen your brand awareness, and support your integrated marketing efforts!</p>
+
+<div class="adv_head_button MarginTop30" style="justify-content:center;">
+<div class="adv_btn_set">
+<p style="text-align:center;">Call: 1-877-472-6648 <small>Email: <a href="mailto:sales@hr.com" target="_blank">sales@hr.com</a></small></p>
+<a class="hr_custom_btn gradient_btn btn_large round" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')"><svg height="13.008" style="position:relative;top:2px;margin-right:5px;" viewbox="0 0 10.052 13.008" width="10.052" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-317.257 -42.258)"><path d="M322.243,48.85a.7.7,0,0,0,.972,0l3.242-3.142a.7.7,0,0,0-.486-1.2h-1.944V40.956a.7.7,0,0,0-.7-.7h-1.2a.7.7,0,0,0-.7.7v3.553h-1.944a.7.7,0,0,0-.486,1.2Z" fill="#fff" transform="translate(-0.608 2)"></path><rect fill="#fff" height="2.615" rx="1.308" transform="translate(317.257 52.65)" width="10.052"></rect></g></svg> Download Media Planner</a></div>
+</div>
+<!------------------------><svg display="none" height="0" width="0" xmlns="http://www.w3.org/2000/svg"> <symbol height="18" id="hr-red-tick-icon" viewbox="0 0 18 18" width="18"><path d="M-3125-55a9.01,9.01,0,0,1-9-9,9.01,9.01,0,0,1,9-9,9.01,9.01,0,0,1,9,9A9.01,9.01,0,0,1-3125-55Zm-3.587-10.172h0L-3130-63.758l3.535,3.536,6.365-6.364L-3121.516-68l-4.95,4.95-2.121-2.121Z" fill="#1f2471" transform="translate(3134 73)"></path></symbol> <symbol height="20" id="hr-cal-icon" viewbox="0 0 16 16" width="20"><path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"></path><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"></path></symbol> </svg></div>
+<script>
+var slideIndex = 0;
+carousel();
+
+function carousel() {
+  var i;
+  var x = document.getElementsByClassName("slide");
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > x.length) {slideIndex = 1}
+  x[slideIndex-1].style.display = "block";
+
+  setTimeout(carousel, 5000); // Change image every 2 seconds
+}</script><script>
+	$(document).ready(function() {
+		$("#hradbtmwrapper").empty();
+	});
+</script>$designAttribute:helpdesk

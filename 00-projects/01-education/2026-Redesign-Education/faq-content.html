@@ -365,7 +365,7 @@ Winter:&nbsp;&nbsp;December 1 – February 15</p>
 	<tbody>
 		<tr>
 			<td class="td1"><strong style="color:#555;">HRCP</strong></td>
-			<td class="td2"><a href="http://www.hrcp.com" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">www.hrcp.com</a></td>
+			<td class="td2"><a href="http://www.hrcp.com" target="_blank" rel="noopener noreferrer" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">www.hrcp.com</a></td>
 			<td class="td3"><a href="mailto:info@hrcp.com" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">info@hrcp.com</a></td>
 			<td class="td4"><a href="1-801-343-3699" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">1-801-343-3699</a></td>
 		</tr>
@@ -376,7 +376,7 @@ Winter:&nbsp;&nbsp;December 1 – February 15</p>
 	<tbody>
 		<tr>
 			<td class="td1"><strong style="color:#555;">HRCI</strong></td>
-			<td class="td2"><a href="http://www.hrci.org" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">www.hrci.org</a></td>
+			<td class="td2"><a href="http://www.hrci.org" target="_blank" rel="noopener noreferrer" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">www.hrci.org</a></td>
 			<td class="td3"><a href="mailto:info@hrci.org" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">info@hrci.org</a></td>
 			<td class="td4"><a href="1-866-898-4724" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">1-866-898-4724</a></td>
 		</tr>
@@ -387,7 +387,7 @@ Winter:&nbsp;&nbsp;December 1 – February 15</p>
 	<tbody>
 		<tr>
 			<td class="td1"><strong style="color:#555;">SHRM</strong></td>
-			<td class="td2"><a href="http://www.shrm.org/certification" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">www.shrm.org/certification</a></td>
+			<td class="td2"><a href="http://www.shrm.org/certification" target="_blank" rel="noopener noreferrer" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">www.shrm.org/certification</a></td>
 			<td class="td3"><a href="mailto:shrmeducation@shrm.org" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">shrmeducation@shrm.org</a></td>
 			<td class="td4"><a href="1-800-283-7476" data-feathr-click-track="true" data-feathr-link-aids="6127cfab0dc20e810ab012ed">1-800-283-7476</a></td>
 		</tr>
@@ -408,3 +408,122 @@ Winter:&nbsp;&nbsp;December 1 – February 15</p>
 <footer>&nbsp;</footer>
  </div>
 </div>
+
+<!-- EMAIL LINK MENU (Dec 2026): clicking any email link shows "Open in email app" / "Copy email address" -->
+<style>
+  .edu-mailmenu { position: absolute !important; z-index: 99999 !important; min-width: 230px !important; background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 10px !important; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important; padding: 6px !important; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important; text-align: left !important; }
+  .edu-mailmenu-addr { display: block !important; padding: 6px 10px 8px !important; margin: 0 0 4px !important; border-bottom: 1px solid #E2E8F0 !important; font-size: 12.5px !important; font-weight: 600 !important; color: #64748B !important; word-break: break-all !important; }
+  .edu-mailmenu-btn { display: flex !important; align-items: center !important; gap: 10px !important; width: 100% !important; padding: 9px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #0F172A !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; text-align: left !important; text-decoration: none !important; text-transform: none !important; letter-spacing: normal !important; box-shadow: none !important; cursor: pointer !important; }
+  .edu-mailmenu-btn:hover, .edu-mailmenu-btn:focus-visible { background: #EFF6FF !important; color: #2563EB !important; outline: none !important; }
+  .edu-mailmenu-btn svg { flex-shrink: 0 !important; color: #2563EB !important; }
+  .edu-mailmenu-btn.is-copied, .edu-mailmenu-btn.is-copied svg { color: #15803D !important; }
+</style>
+<script>
+  (function () {
+    if (window.__eduMailMenu) return;
+    window.__eduMailMenu = true;
+
+    var ICON_MAIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>';
+    var ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    var ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    var menu = null, lastLink = null;
+
+    function closeMenu(returnFocus) {
+      if (!menu) return;
+      menu.parentNode.removeChild(menu);
+      menu = null;
+      if (returnFocus && lastLink) lastLink.focus();
+    }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openMenu(link) {
+      closeMenu(false);
+      lastLink = link;
+      var href = link.getAttribute('href');
+      var address = decodeURIComponent(href.replace(/^mailto:/i, '').split('?')[0]);
+
+      menu = document.createElement('div');
+      menu.className = 'edu-mailmenu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML =
+        '<span class="edu-mailmenu-addr"></span>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="open" role="menuitem">' + ICON_MAIL + '<span>Open in email app</span></button>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="copy" role="menuitem">' + ICON_COPY + '<span>Copy email address</span></button>';
+      menu.querySelector('.edu-mailmenu-addr').textContent = address;
+      document.body.appendChild(menu);
+
+      var r = link.getBoundingClientRect();
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      var left = r.left + window.pageXOffset;
+      var maxLeft = window.pageXOffset + document.documentElement.clientWidth - w - 8;
+      left = Math.max(window.pageXOffset + 8, Math.min(left, maxLeft));
+      var top = r.bottom + window.pageYOffset + 6;
+      if (r.bottom + h + 6 > window.innerHeight && r.top - h - 6 > 0) top = r.top + window.pageYOffset - h - 6;
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
+
+      menu.addEventListener('click', function (e) {
+        var btn = e.target.closest('.edu-mailmenu-btn');
+        if (!btn) return;
+        if (btn.getAttribute('data-act') === 'open') {
+          closeMenu(false);
+          window.location.href = href;
+        } else {
+          copyText(address, function () {
+            btn.classList.add('is-copied');
+            btn.innerHTML = ICON_CHECK + '<span>Copied!</span>';
+            setTimeout(function () { closeMenu(false); }, 1400);
+          });
+        }
+      });
+
+      menu.querySelector('.edu-mailmenu-btn').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (link) {
+        e.preventDefault();
+        if (menu && lastLink === link) { closeMenu(false); return; }
+        openMenu(link);
+        return;
+      }
+      if (menu && !menu.contains(e.target)) closeMenu(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!menu) return;
+      if (e.key === 'Escape') { closeMenu(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var items = menu.querySelectorAll('.edu-mailmenu-btn');
+        var i = Array.prototype.indexOf.call(items, document.activeElement);
+        i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[i].focus();
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('resize', function () { closeMenu(false); });
+  })();
+</script>
+<!-- END EMAIL LINK MENU -->

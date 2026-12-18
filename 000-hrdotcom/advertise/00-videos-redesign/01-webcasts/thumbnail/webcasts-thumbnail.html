@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webcasts thumbnail</title>
+<!-- YouTube thumbnail (1280x720) and page 3 poster (1120x560) for Video 1, Webcasts.
+     Photo: Freepik 137426187 (licensed stock, not AI), background removed with Magnific.
+     Render: node render-thumb.mjs (puppeteer element screenshots of #thumb and #poster). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=block">
+<style>
+  :root {
+    --ink: #16133A; --navy: #17153B; --navy2: #221A4A; --onNavy: #C9C6E4;
+    --c: #5B2EE0; --cb: #8A63FF; --red: #EF4A3D; --amber: #FDB414; --green: #94C83D; --cyan: #4AC4D6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0a1f; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 24px; display: grid; gap: 24px; justify-content: start; }
+  .art { position: relative; overflow: hidden; background:
+      radial-gradient(60% 80% at 78% 38%, rgba(138, 99, 255, .55), transparent 70%),
+      radial-gradient(50% 60% at 10% 100%, rgba(74, 196, 214, .18), transparent 70%),
+      linear-gradient(160deg, #241A63 0%, var(--navy) 55%, #120F30 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .18;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+  #thumb { width: 1280px; height: 720px; }
+  #poster { width: 1120px; height: 560px; }
+
+  .eyebrow { position: absolute; display: flex; align-items: center; gap: 14px; color: var(--onNavy); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .head { position: absolute; color: #fff; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+  .grad { background: linear-gradient(90deg, #B9A4FF, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card { position: absolute; background: #fff; border-radius: 26px; box-shadow: 0 40px 80px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); }
+  .screen { position: absolute; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(70% 90% at 50% 30%, #FFFFFF 0%, #EEE8FF 45%, #CDBEFF 100%); }
+  .screen::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(91,46,224,.22) 1.3px, transparent 1.5px); background-size: 22px 22px; }
+  .bar { position: absolute; display: flex; align-items: center; gap: 16px; }
+  .bar .play { flex: none; border-radius: 50%; background: var(--c); display: grid; place-items: center; }
+  .bar .track { position: relative; flex: 1; height: 9px; border-radius: 5px; background: #E4DCFF; }
+  .bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: linear-gradient(90deg, var(--c), var(--cyan)); }
+  .bar .knob { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 3px solid var(--c); }
+  .person { position: absolute;  }
+  .avatar { position: absolute; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; border: 4px solid var(--navy); box-shadow: 0 10px 24px -8px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="thumb" class="art"></div>
+<div id="poster" class="art"></div>
+<script>
+const IMG = 'presenter-cutout-2000.png', IW = 2000, IH = 1334;
+// points in the 2000px cutout: top of the chair, top of the desk, centre of the face, head width, hand band
+const CHAIR = 262, DESK = 1105, FACE_X = 965, HEADX = [700, 1240], HANDY = [560, 900];
+const BRAND4 = ['--red', '--amber', '--green', '--cyan'];
+const el = (p, tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? v + 'px' : v]));
+
+// Webcast player card with the presenter breaking out of the top of the frame.
+function player(root, { L, T, W, H, pad, barH, deskAt, cx, prog, side }) {
+  el(root, 'div', 'card', px({ left: L, top: T, width: W, height: H }));
+  const sL = L + pad, sT = T + pad, sW = W - 2 * pad, sB = T + H - barH;
+  el(root, 'div', 'screen', px({ left: sL, top: sT, width: sW, height: sB - sT }));
+  // controls
+  const bar = el(root, 'div', 'bar', px({ left: sL + 4, top: sB, width: sW - 8, height: barH - pad / 2 }));
+  const pb = barH * 0.5;
+  el(bar, 'span', 'play', px({ width: pb, height: pb }), `<svg width="${pb * .38}" height="${pb * .44}" viewBox="0 0 10 12"><path d="M1 0.8v10.4L9.6 6z" fill="#fff"/></svg>`);
+  const tr = el(bar, 'span', 'track'); el(tr, 'span', 'fill', { width: prog * 100 + '%' }); el(tr, 'span', 'knob', { left: prog * 100 + '%' });
+  const d = el(bar, 'span', 'dots'); BRAND4.forEach((c) => el(d, 'i', '', { background: `var(${c})`, width: '11px', height: '11px' }));
+  // presenter: the chair top sits on the screen top, so only the head breaks out above the frame and the hands
+  // cross the side borders; the desk top lands at deskAt
+  const s = (deskAt - sT - 6) / (DESK - CHAIR), w = IW * s, h = IH * s, x = cx - FACE_X * s, y = sT + 6 - CHAIR * s;
+  const img = el(root, 'img', 'person', px({ left: x, top: y, width: w, height: h })); img.src = IMG;
+  const sR = sL + sW, hz0 = x + HEADX[0] * s, hz1 = x + HEADX[1] * s, h0 = y + HANDY[0] * s, h1 = y + HANDY[1] * s;
+  const pts = [[hz0, -2000], [hz1, -2000], [hz1, sT], [sR, sT], [sR, h0], [L + W + side, h0], [L + W + side, h1], [sR, h1], [sR, sB], [sL, sB], [sL, h1], [L - side, h1], [L - side, h0], [sL, h0], [sL, sT], [hz0, sT]];
+  img.style.clipPath = 'polygon(' + pts.map(([X, Y]) => (X - x) + 'px ' + (Y - y) + 'px').join(',') + ')';
+}
+function avatar(root, x, y, d, txt, bg, fg) { el(root, 'div', 'avatar', px({ left: x - d / 2, top: y - d / 2, width: d, height: d, background: bg, color: fg || '#fff', fontSize: d * 0.34 })).textContent = txt; }
+function eyebrow(root, x, y, size, text) {
+  const e = el(root, 'div', 'eyebrow', px({ left: x, top: y, fontSize: size }));
+  const d = el(e, 'span', 'dots'); BRAND4.forEach((c) => el(d, 'i', '', { background: `var(${c})` })); el(e, 'span', '', null, text);
+}
+
+// ---------- YouTube thumbnail 1280x720 ----------
+{
+  const R = document.getElementById('thumb');
+  eyebrow(R, 74, 188, 21, 'HR.com Webcasts');
+  el(R, 'div', 'head', px({ left: 70, top: 236, fontSize: 84 }), 'Share thought<br>leadership.<br><span class="grad">Gather leads.</span>');
+  player(R, { L: 668, T: 196, W: 556, H: 436, pad: 14, barH: 66, deskAt: 548, cx: 946, prog: 0.42, side: 34 });
+  avatar(R, 654, 252, 62, 'AR', 'var(--cyan)', 'var(--navy)');
+  avatar(R, 1232, 236, 62, 'KL', 'var(--amber)', 'var(--navy)');
+  avatar(R, 1240, 540, 58, 'SP', 'var(--red)');
+  avatar(R, 690, 628, 58, 'DN', 'var(--green)', 'var(--navy)');
+}
+// ---------- Page 3 poster 1120x560 (the page adds the play button at the centre, the "01 Webcasts" tag
+// top left and the stat chip over the bottom 15 percent, so the card is centred, ends above the chip and the play button lands on the screen) ----------
+{
+  const R = document.getElementById('poster');
+  player(R, { L: 292, T: 110, W: 536, H: 366, pad: 13, barH: 58, deskAt: 410, cx: 560, prog: 0.42, side: 28 });
+  avatar(R, 278, 182, 58, 'AR', 'var(--cyan)', 'var(--navy)');
+  avatar(R, 842, 164, 58, 'KL', 'var(--amber)', 'var(--navy)');
+  avatar(R, 848, 410, 54, 'SP', 'var(--red)');
+  avatar(R, 990, 276, 44, 'TV', 'var(--cb)');
+  avatar(R, 132, 300, 44, 'DN', 'var(--green)', 'var(--navy)');
+}
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

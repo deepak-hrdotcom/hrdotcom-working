@@ -7,17 +7,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ads.css">
 <script src="ads.js"></script>
+<script src="tweaks.js"></script>
 </head>
 <!--
   One template for every ad and size.
   index.html                               -> review board (all ads x all sizes)
   index.html?ad=02-rochelle&size=1080x1080 -> single ad at 1:1 pixels (used by render.mjs)
+  &brand=hr-education                      -> hr.education logo instead of HR Cert Prep Courses
+  index.html?size=300x250                  -> every ad at one size, 1:1 (size review sheet)
+  index.html?edit                          -> visual editor (run node edit.mjs so saves reach tweaks.js)
 -->
 <body>
 <main id="root"></main>
 <script>
 const A = '../images/stock/';
-const LOGO = `<svg class="logo" viewBox="0 0 228 40" role="img" aria-label="HR Cert Prep Courses"><path class="lg-shield" d="M18 2 L33 7.5 V19 C33 28.5 26.6 35 18 38 C9.4 35 3 28.5 3 19 V7.5 Z"/><rect x="10" y="20" width="4" height="8" rx="1" fill="#FFFFFF" fill-opacity=".55"/><rect x="16" y="16" width="4" height="12" rx="1" fill="#FFFFFF" fill-opacity=".8"/><rect x="22" y="11" width="4" height="17" rx="1" fill="#FBBF24"/><text class="lg-text" x="44" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="17" font-weight="800" letter-spacing="-0.03em">HR Cert Prep<tspan class="lg-accent" dx="5" font-weight="600">Courses</tspan></text></svg>`;
+const CP_LOGO = `<svg class="logo" viewBox="0 0 228 40" role="img" aria-label="HR Cert Prep Courses"><path class="lg-shield" d="M18 2 L33 7.5 V19 C33 28.5 26.6 35 18 38 C9.4 35 3 28.5 3 19 V7.5 Z"/><rect x="10" y="20" width="4" height="8" rx="1" fill="#FFFFFF" fill-opacity=".55"/><rect x="16" y="16" width="4" height="12" rx="1" fill="#FFFFFF" fill-opacity=".8"/><rect x="22" y="11" width="4" height="17" rx="1" fill="#FBBF24"/><text class="lg-text" x="44" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="17" font-weight="800" letter-spacing="-0.03em">HR Cert Prep<tspan class="lg-accent" dx="5" font-weight="600">Courses</tspan></text></svg>`;
+/* hr.education: colour logo on light themes, white-text version on dark ones (both made from the 3575px brand file) */
+const LIGHT_THEMES = ['snapshot', 'light', 'next2'];
+const q = new URLSearchParams(location.search);
+const BRAND = q.get('brand') || 'hrcertprep';
+let LOGO = CP_LOGO;
+const logoFor = theme => BRAND === 'hr-education'
+  ? `<img class="logo hred" src="brand/hreducation-${LIGHT_THEMES.includes(theme) ? 'color' : 'white'}.png" alt="hr.education">`
+  : CP_LOGO;
 const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SPARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0 Z" fill="currentColor"/></svg>`;
 
@@ -38,6 +50,7 @@ const quote = ad => `<p class="quote">${hl(ad.quote)}</p><p class="who">${esc(ad
 const cta = ad => `<span class="cta"><b>${esc(ad.cta)}</b><i>→</i></span>`;
 function person(ad, size) {
   const ph = ad.photo, p = ph[size];
+  if (ph.mode !== 'card' && !p) return ''; // sizes without a photo (320x50)
   if (ph.mode === 'card') return `<figure class="card"><img src="${ph.src}" alt="${ph.alt}" style="object-position:${ph.focus || 'center'}"><span class="tape"></span></figure>`;
   return `<img class="person" src="${ph.src}" alt="${ph.alt}" style="width:${p.w}px;left:${p.x}px;top:${p.y}px;--person-clip:${ph.clip || 'none'}">`;
 }
@@ -66,16 +79,68 @@ const THEMES = {
                `<p class="sub">${esc(ad.sub)}</p><span class="tag">${esc(ad.tag)}</span>` + cta(ad)
 };
 
+/* ---------- compact builder for the display sizes: each theme keeps its background and signature prop,
+   copy flows in one .copy column so it never collides. Lines a size can't fit are hidden in ads.css. ---------- */
+const COMPACT_SIZES = ['300x250', '300x600', '728x90', '160x600', '970x250', '320x50', '1080x1920'];
+const SCALED = { '600x600': '1080x1080', '600x315': '1200x628' }; // same design, scaled down
+const COPY = {
+  stat: ad => `<p class="stat">${esc(ad.stat)}</p><p class="headline">${lines(ad.headline)}</p><p class="sub">${lines(ad.sub)}</p>`,
+  guarantee: ad => `<p class="headline">${lines(ad.headline)}</p><div class="statrow"><p class="stat">${esc(ad.stat)}</p><p class="statlabel"><b>${esc(ad.statLabel)}</b><span>${esc(ad.sub)}</span></p></div>`,
+  next2: ad => `<p class="headline">${lines(ad.headline)}</p><div class="faces">${faceRow(ad)}<span class="face you">${asset('gradcap.png', 'mini')}</span></div><p class="sub">${esc(ad.sub)}</p><span class="tag">${esc(ad.tag)}</span>`
+};
+const copyOf = ad => (COPY[ad.theme] || quote)(ad);
+const VISUAL = {
+  newjob:    (ad, s) => decor() + big(ad.bigWord) + person(ad, s) + asset('briefcase.png', 'case'),
+  spotlight: (ad, s) => decor() + confetti('cf1') + big(ad.bigWord) + person(ad, s) + stamps(ad),
+  snapshot:  (ad, s) => decor() + confetti('cf1') + person(ad, s) + sparks(),
+  burst:     (ad, s) => decor() + confetti('cf1') + person(ad, s) + sparks() + stamps(ad),
+  review:    (ad, s) => decor() + '<div class="qmark" aria-hidden="true">“</div>' + person(ad, s) + asset('badge-check.png', 'badge3d'),
+  light:     (ad, s) => decor() + big(ad.bigWord) + person(ad, s) + sparks(),
+  swirl:     (ad, s) => asset('swirl-blue.png', 'swirl') + big(ad.bigWord) + person(ad, s) + asset('badge-check.png', 'badge3d'),
+  arch:      (ad, s) => decor() + confetti('cf1') + big(ad.bigWord) + `<div class="arch">${person(ad, s)}</div><div class="arch-ring"></div>` + sparks(),
+  stat:      (ad, s) => decor() + asset('target.png', 'target') + confetti('cf1'),
+  guarantee: (ad, s) => decor() + confetti('cf1') + asset('shield-ai.png', 'shield') + sparks(),
+  next2:     (ad, s) => decor() + confetti('cf1') + asset('gradcap.png', 'cap') + sparks()
+};
+const compact = (ad, s) => bg + VISUAL[ad.theme](ad, s) + scrim + grain + LOGO + `<div class="copy">${copyOf(ad)}</div>` + cta(ad);
+
 function adHTML(ad, size) {
   const [w, h] = size.split('x').map(Number);
-  return `<article class="ad t-${ad.theme} s${size}" style="width:${w}px;height:${h}px" data-ad="${ad.id}" data-size="${size}">${THEMES[ad.theme](ad, size)}</article>`;
+  if (SCALED[size]) {
+    const sh = Number(SCALED[size].split('x')[1]);
+    return `<div class="scaled" style="width:${w}px;height:${h}px;overflow:hidden"><div style="zoom:${h / sh}">${adHTML(ad, SCALED[size])}</div></div>`;
+  }
+  LOGO = logoFor(ad.theme);
+  const body = COMPACT_SIZES.includes(size) ? compact(ad, size) : THEMES[ad.theme](ad, size);
+  return `<article class="ad t-${ad.theme} s${size}${COMPACT_SIZES.includes(size) ? ' cmp' : ''} b-${BRAND}" style="width:${w}px;height:${h}px" data-ad="${ad.id}" data-size="${size}">${body}</article>`;
 }
 
-const q = new URLSearchParams(location.search);
+/* ---------- editor tweaks (tweaks.js): shift, scale, font size, layer, hide and button text per ad@size ---------- */
+function applyTweak(el, v = {}) {
+  el.style.translate = v.x || v.y ? `${v.x || 0}px ${v.y || 0}px` : '';
+  el.style.scale = v.s && v.s !== 1 ? v.s : '';
+  el.style.fontSize = v.f ? `${v.f}px` : '';
+  el.style.zIndex = v.z ?? '';
+  if (v.z != null && getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  el.style.display = v.h ? 'none' : '';
+  if (v.t && el.matches('.cta')) el.querySelector('b').textContent = v.t;
+}
+function applyTweaks(scope) {
+  scope.querySelectorAll('article.ad').forEach(art => {
+    const t = (window.TWEAKS || {})[`${art.dataset.ad}@${art.dataset.size}`] || {};
+    for (const [sel, v] of Object.entries(t)) { const el = art.querySelector(sel); if (el) applyTweak(el, v); }
+  });
+}
+
 const root = document.getElementById('root');
-if (q.get('ad')) {
+if (q.has('edit')) {
+  document.body.append(Object.assign(document.createElement('script'), { src: 'editor.js' }));
+} else if (q.get('ad')) {
   document.body.className = 'single';
   root.innerHTML = adHTML(ADS.find(a => a.id === q.get('ad')), q.get('size'));
+} else if (q.get('size')) {
+  document.body.className = 'sheet';
+  root.innerHTML = ADS.map(ad => `<figure><figcaption>${ad.id}</figcaption>${adHTML(ad, q.get('size'))}</figure>`).join('');
 } else {
   document.body.className = 'board';
   root.innerHTML = ADS.map(ad => `
@@ -84,6 +149,7 @@ if (q.get('ad')) {
       <div class="frames">${SIZES.map(s => `<figure><figcaption>${s}</figcaption><div class="fit">${adHTML(ad, s)}</div></figure>`).join('')}</div>
     </section>`).join('');
 }
+applyTweaks(root);
 </script>
 </body>
 </html>

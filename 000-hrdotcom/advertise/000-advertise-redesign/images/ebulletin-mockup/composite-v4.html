@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:1200px;overflow:hidden;background:#000}
+  #bg{position:absolute;inset:0;width:1200px;height:1200px}
+  #screen{position:absolute;left:0;top:0;width:600px;height:905px;transform-origin:0 0;overflow:hidden;border-radius:12px;background:#F4F5F7;font-family:Roboto,Arial,sans-serif;color:#1F2937}
+  #glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%);pointer-events:none}
+  .rb{height:6px;background:linear-gradient(90deg,#E63946,#F4A261,#F7D046,#2EC4B6,#3A86FF,#8E44AD)}
+  .hd{background:#0E1830;display:flex;align-items:center;gap:26px;padding:22px 26px}
+  .ring{width:118px;height:118px;border-radius:50%;background:conic-gradient(#E63946 0 18%,#F7931E 18% 34%,#F7D046 34% 48%,#2EC4B6 48% 66%,#3A86FF 66% 82%,#C2185B 82% 100%);display:grid;place-items:center;flex:none}
+  .ring>div{width:104px;height:104px;border-radius:50%;background:#0E1830;display:grid;place-items:center}
+  .ring img{width:84px}
+  .t{flex:1}
+  .t h1{margin:0;color:#fff;font-size:38px;font-weight:900;letter-spacing:-.3px}
+  .t p{margin:6px 0 0;color:#EF4444;font-size:13px;font-weight:700;letter-spacing:2.4px}
+  .tag{color:#fff;font-size:13px;font-weight:700}
+  .sec{background:#fff;padding:22px 26px 24px}
+  .sec.g{background:#F4F5F7}
+  .pill{display:inline-block;background:#EF4444;color:#fff;font-weight:900;font-size:14px;letter-spacing:1.6px;padding:6px 14px;border-radius:4px}
+  .more{color:#EF4444;font-weight:700;font-size:14px;margin-left:14px}
+  .news{display:flex;gap:30px;margin-top:16px}
+  .news .l{flex:1}
+  .news h3{margin:0;font-size:15px;line-height:1.35;color:#1E2A4A;font-weight:700}
+  .news .s{font-size:13px;color:#555;margin:8px 0}
+  .news .a{font-size:13px;color:#5B5BD6;font-weight:700}
+  .news hr{border:0;border-top:1px solid #E5E7EB;margin:14px 0}
+  .ad{width:290px;height:240px;flex:none;border-radius:2px;background:linear-gradient(160deg,#1B1F27,#0F1217);position:relative;overflow:hidden}
+  .ad i{position:absolute;display:block;border-radius:10px}
+  .card{background:#fff;border-radius:10px;padding:16px 20px;margin-top:12px;display:flex;gap:18px;align-items:center}
+  .card .l{flex:1}
+  .d{color:#EF4444;font-size:11px;font-weight:700;letter-spacing:.8px}
+  .card h4{margin:4px 0 6px;font-size:15px;color:#1E2A4A;font-weight:700;line-height:1.3}
+  .card p{margin:0;font-size:12px;line-height:1.5;color:#555}
+  .lg{width:120px;height:56px;flex:none;border-radius:6px;display:grid;place-items:center}
+  .lg img{width:104px}
+  .lg span{display:block;width:84px;height:12px;border-radius:6px;background:#CBD2DC}
+</style></head><body>
+<img id="bg" src="orig.png">
+<div id="screen"><iframe src="screen-v4.html" scrolling="no" style="width:600px;height:905px;border:0;display:block;background:#f4f4f4"></iframe>
+  <div id="glare"></div>
+</div>
+<script>
+// Map 600x905 screen onto tablet corners (orig 600px coords, x2 for 1200 canvas)
+const W=600,H=905, S=2;
+const dst=[[246,104],[506.5,118],[427,525],[162,471.5]].map(p=>[p[0]*S,p[1]*S]);
+const src=[[0,0],[W,0],[W,H],[0,H]];
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i];}}const x=Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i];}return x;}
+const A=[],b=[];
+for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);}
+const h=solve(A,b);
+const m=[h[0],h[3],0,h[6], h[1],h[4],0,h[7], 0,0,1,0, h[2],h[5],0,1];
+document.getElementById('screen').style.transform='matrix3d('+m.join(',')+')';
+</script>
+</body></html>

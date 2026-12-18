@@ -72,6 +72,23 @@
       ul.submenu_list{
       	justify-content: center
       }
+
+  /* 2026 REDESIGN testimonials: the CMS styles every blockquote with a left bar and padding, force it off on the redesign quote classes (all pages) */
+  .ard-page blockquote.ard-quote__text,
+  .ard-page blockquote.ard-ct__quote {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    quotes: none !important;
+  }
+  .ard-page blockquote.ard-quote__text::before, .ard-page blockquote.ard-quote__text::after,
+  .ard-page blockquote.ard-ct__quote::before, .ard-page blockquote.ard-ct__quote::after {
+    content: none !important;
+    display: none !important;
+  }
 </style>
 
 <!-- 2026 REDESIGN: new sub navigation (replaces the old hr_custom_submenu block). Pages set data-ard-tab on their wrapper to mark the active tab; legacy pages fall back to URL matching. -->
@@ -124,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -163,7 +180,8 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: activation. Text tone A85A00 is safe on white (AA), bright tone FDB414 is decor only.
-  New image: upload images/adv-activation-poster.jpg to ../images/ first (graded frame from the video).
+  New images: upload images/buyer-activation-video-v2.page-poster.jpg (1200x750, no text, replaces v1) to https://media-cdn.hr.com/2026/ first.
+  Video (2026-12-17): new video fOf3FkW95LU (was JvOruZwscIE), poster is the new video thumbnail art; adv-activation-poster.jpg is no longer used.
   All copy is taken word for word from the backup. Content notes for sales:
   1. The six Steps for Success are shown in the order a campaign runs (guru, audience, 27 step process, A/B test, reporting, sales).
      The old page listed them as guru, reporting, A/B test, audience, 27 step process, sales.
@@ -592,7 +610,7 @@
 
 <!-- Hero, copy left and the video right -->
 <section class="ard-hero" aria-labelledby="ard-hero-title">
-  <div class="ard-hero__bg" aria-hidden="true"><img src="../images/adv-activation-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-activation-hero-bg.jpg" alt="" width="1600" height="800" /></div>
   <div class="ard-wrap ard-hero__grid">
     <div class="ard-hero__copy">
       <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
@@ -612,8 +630,8 @@
     </div>
     <div class="ard-vid ard-rise">
       <div class="ard-vid__frame">
-        <img src="../images/adv-activation-poster.jpg" alt="" width="1200" height="750" />
-        <button class="ard-yt" type="button" data-yt="JvOruZwscIE" aria-label="Play video: Buyer Activation Program">
+        <img src="https://media-cdn.hr.com/2026/buyer-activation-video-v2.page-poster.jpg" alt="" width="1200" height="750" />
+        <button class="ard-yt" type="button" data-yt="fOf3FkW95LU" aria-label="Play video: Buyer Activation Program">
           <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
         </button>
       </div>
@@ -936,6 +954,91 @@
     })(cars[c]);
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html",
+      "name": "Buyer Activation Program",
+      "description": "Reach HR Leaders with a fully managed email solution with the industry’s most impactful and effective lead nurturing program",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#service"
+      },
+      "video": [
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#video-fOf3FkW95LU"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Buyer Activation",
+          "item": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#service",
+      "name": "Buyer Activation Program",
+      "description": "Reach HR Leaders with a fully managed email solution with the industry’s most impactful and effective lead nurturing program",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html"
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/managed-campaign-services_joes42zo.html#video-fOf3FkW95LU",
+      "name": "HR.com Buyer Activation Program: A Highly Qualified, Targeted List of HR Decision Makers",
+      "description": "Our Buyer Activation Program gives you access to a highly qualified, targeted list of HR decision makers.",
+      "uploadDate": "2026-12-17",
+      "duration": "PT1M30S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/fOf3FkW95LU/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/fOf3FkW95LU",
+      "contentUrl": "https://www.youtube.com/watch?v=fOf3FkW95LU",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
  

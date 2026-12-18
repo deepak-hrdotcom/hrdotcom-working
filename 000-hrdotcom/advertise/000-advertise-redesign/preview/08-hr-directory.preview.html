@@ -72,6 +72,23 @@
       ul.submenu_list{
       	justify-content: center
       }
+
+  /* 2026 REDESIGN testimonials: the CMS styles every blockquote with a left bar and padding, force it off on the redesign quote classes (all pages) */
+  .ard-page blockquote.ard-quote__text,
+  .ard-page blockquote.ard-ct__quote {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    quotes: none !important;
+  }
+  .ard-page blockquote.ard-quote__text::before, .ard-page blockquote.ard-quote__text::after,
+  .ard-page blockquote.ard-ct__quote::before, .ard-page blockquote.ard-ct__quote::after {
+    content: none !important;
+    display: none !important;
+  }
 </style>
 
 <!-- 2026 REDESIGN: new sub navigation (replaces the old hr_custom_submenu block). Pages set data-ard-tab on their wrapper to mark the active tab; legacy pages fall back to URL matching. -->
@@ -124,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters by HR.com</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -164,7 +181,7 @@
   template/000-template-Advertise_2026.html.
   Channel color: directory. Text tone 2156D9 is safe on white (AA), bright tone 5B8CFF is decor only.
   New images: upload images/adv-directory-hero.jpg and adv-directory-team.jpg (graded copies of the two old
-  directory photos) to ../images/ first.
+  directory photos) to https://media-cdn.hr.com/2026/ first.
   All copy is taken word for word from the backup. Content notes for sales:
   1. The two section titles were H3 on the live page, they are H2 here so the page outline reads correctly.
   2. The old page used two photos with near identical names: HRdirectory-bg.jpg (laptop, hero) and
@@ -651,6 +668,72 @@
     }
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html",
+      "name": "HR Directory",
+      "description": "Your HR Directory listing is the first step toward connecting with the largest online HR community and showcasing your products and services.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HR Directory",
+          "item": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html#service",
+      "name": "HR Directory",
+      "description": "Your HR Directory listing is the first step toward connecting with the largest online HR community and showcasing your products and services.",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/hr-directory_lwsu60sp.html"
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
   

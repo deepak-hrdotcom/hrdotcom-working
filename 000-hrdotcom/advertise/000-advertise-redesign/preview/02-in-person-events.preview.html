@@ -72,6 +72,23 @@
       ul.submenu_list{
       	justify-content: center
       }
+
+  /* 2026 REDESIGN testimonials: the CMS styles every blockquote with a left bar and padding, force it off on the redesign quote classes (all pages) */
+  .ard-page blockquote.ard-quote__text,
+  .ard-page blockquote.ard-ct__quote {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    quotes: none !important;
+  }
+  .ard-page blockquote.ard-quote__text::before, .ard-page blockquote.ard-quote__text::after,
+  .ard-page blockquote.ard-ct__quote::before, .ard-page blockquote.ard-ct__quote::after {
+    content: none !important;
+    display: none !important;
+  }
 </style>
 
 <!-- 2026 REDESIGN: new sub navigation (replaces the old hr_custom_submenu block). Pages set data-ard-tab on their wrapper to mark the active tab; legacy pages fall back to URL matching. -->
@@ -124,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -163,7 +180,7 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: events. Text tone C8352A is safe on white (AA), bright tone EF4A3D is decor only.
-  New images live in ../images/ (upload first).
+  New images live in https://media-cdn.hr.com/2026/ (upload first).
 -->
 <!-- PART B START page body desc_long -->
 <div class="ard-page" data-ard-tab="in-person">
@@ -300,7 +317,9 @@
     font-style: normal; color: transparent !important; -webkit-text-fill-color: transparent;
     background-image: linear-gradient(90deg, #FF7A6B 0%, #FDB414 100%); -webkit-background-clip: text; background-clip: text;
   }
-  .ard-page .ard-hero__sub { color: var(--on-navy) !important; margin-top: 20px !important; max-width: 30em; }
+  .ard-page .ard-hero__lead { margin-top: 16px !important; max-width: 20em; color: #FFFFFF !important; font-size: 21px !important; line-height: 28px !important; font-weight: 700 !important; letter-spacing: -0.2px !important; }
+  @media (min-width: 1024px) { .ard-page .ard-hero__lead { font-size: 24px !important; line-height: 31px !important; } }
+  .ard-page .ard-hero__sub { color: var(--on-navy) !important; margin-top: 14px !important; max-width: 30em; }
   .ard-page .ard-hero__actions { margin-top: 32px; }
 
   /* Photo collage, real event photos */
@@ -397,6 +416,7 @@
   .ard-page .ard-quote__who { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
   .ard-page .ard-quote__img { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--qb); }
   .ard-page .ard-quote__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  .ard-page .ard-quote__img--ini { display: grid; place-items: center; background: var(--qt); color: var(--qc) !important; font-size: 17px !important; line-height: 1 !important; font-weight: 800 !important; letter-spacing: .5px !important; }
   .ard-page .ard-quote__name { display: block; color: var(--ink) !important; font-size: 16px !important; line-height: 21px !important; font-weight: 800 !important; }
   .ard-page .ard-quote__role { display: block; margin-top: 2px; color: var(--qc) !important; font-size: 13px !important; line-height: 18px !important; font-weight: 600 !important; }
 
@@ -459,8 +479,9 @@
             <li aria-current="page"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>In Person Events</li>
           </ol>
         </nav>
-        <p class="ard-hero__kicker ard-t-caption ard-rise">HR.com Events for Marketing and Lead Generation Success</p>
-        <h1 id="ard-hero-title" class="ard-hero__title ard-t-display ard-rise">Join us as we <em>reconnect the HR community!</em></h1>
+        <!-- <p class="ard-hero__kicker ard-t-caption ard-rise">HR.com Events for Marketing and Lead Generation Success</p> -->
+        <h1 id="ard-hero-title" class="ard-hero__title ard-t-display ard-rise">In-Person <em>Events</em></h1>
+        <h2 class="ard-hero__lead ard-rise">Join us as we reconnect the HR community!</h2>
         <p class="ard-hero__sub ard-t-body-l ard-rise">Bringing together thousands of HR professionals and solution providers in an environment of sharing, networking, and discovery.</p>
         <div class="ard-hero__actions ard-rise">
           <button class="ard-btn ard-btn--cta" id="fc_1614283173294" name="fc_1614283173294" onclick="loadPopup('fc_1614283173294')" type="button">
@@ -529,38 +550,38 @@
       </div>
     </div>
     <ul class="ard-say__track" tabindex="0" aria-label="Customer testimonials">
+      <!-- HRWest sponsor testimonials, word for word from the HRWest 2027 testimonials page (00-projects/00-hrwest-2027/02-pages/hr-west-2027-testimonials.html). No photos, initials instead -->
       <li class="ard-quote" style="--qb:#EF4A3D;--qc:#C8352A;--qt:#FDECEA">
         <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
         <div class="ard-quote__body">
-          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-1">Kudos to you guys! Your dashboard is so full of rich content and what you provide, as far as an external vendor that we are partnering with, is really beyond what we have seen from others! The real-time numbers we have access to, the demographics we are seeing, and the way you are collecting attendee questions ahead of time -- the dashboard information is really top-notch!</blockquote>
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-1">My team and I were really well taken care of by the HR.com staff &hellip; We had people coming up to our booth throughout the whole conference. It was an excellent experience for us, and we will be back.</blockquote>
           <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-1"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="ard-quote__who">
-          <div class="ard-quote__img"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/Samantha-Goldman.png" alt="Samantha Goldman" width="100" height="100" loading="lazy" /></div>
-          <p><strong class="ard-quote__name">Samantha Goldman</strong><span class="ard-quote__role">Marketing Manager, American Management Association</span></p>
+          <span class="ard-quote__img ard-quote__img--ini" aria-hidden="true">GW</span>
+          <p><strong class="ard-quote__name">Gregg Ward</strong><span class="ard-quote__role">The Center for Respectful Leadership</span></p>
         </div>
       </li>
       <li class="ard-quote" style="--qb:#FDB414;--qc:#A85A00;--qt:#FFF4DA">
         <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
         <div class="ard-quote__body">
-          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-2">We&#39;ve worked with HR.com for over a year on a series of webcasts, across a variety of product offerings and have been quite impressed. The attention and care given to speaker preparation is exceptional, the audience outreach and promotion is not only effective but also delivers cost efficient results &ndash; time and again. It&#39;s definitely been a great platform for effortlessly connecting with our desired customer base.</blockquote>
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-2">It was a really good experience &mdash; met some wonderful people and had amazing conversations.</blockquote>
           <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-2"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="ard-quote__who">
-          <div class="ard-quote__img"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/market_solution/images/Lillian-Panettiere.jpg" alt="Lillian Panettiere" width="240" height="240" loading="lazy" /></div>
-          <p><strong class="ard-quote__name">Lillian Panettiere</strong><span class="ard-quote__role">Marketing Consultant, Mercer</span></p>
+          <span class="ard-quote__img ard-quote__img--ini" aria-hidden="true">C</span>
+          <p><strong class="ard-quote__name">Chezuba</strong><span class="ard-quote__role">Corporate Volunteering Platform</span></p>
         </div>
       </li>
-      <!-- CONTENT FLAG: this quote is word for word the same as Lillian Panettiere's above (also on the live page). Needs Jenny Watkins' real quote from sales. -->
       <li class="ard-quote" style="--qb:#4AC4D6;--qc:#0A7F8B;--qt:#E3F6F9">
         <span class="ard-quote__mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M0 16V9.6C0 4.3 2.6 1.1 7.7 0l1 2.4C6 3.3 4.7 5 4.5 7.4H8V16zm11 0V9.6C11 4.3 13.6 1.1 18.7 0l1 2.4c-2.7.9-4 2.6-4.2 5H19V16z" fill="currentColor"/></svg></span>
         <div class="ard-quote__body">
-          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-3">We&#39;ve worked with HR.com for over a year on a series of webcasts, across a variety of product offerings and have been quite impressed. The attention and care given to speaker preparation is exceptional, the audience outreach and promotion is not only effective but also delivers cost efficient results &ndash; time and again. It&#39;s definitely been a great platform for effortlessly connecting with our desired customer base.</blockquote>
+          <blockquote class="ard-quote__text ard-t-body ard-clamp" id="ard-q-3">I had a great time at the event. I was able to connect and meet new people, share the value of our software, and join in a couple of sessions myself.</blockquote>
           <button class="ard-more" type="button" aria-expanded="false" aria-controls="ard-q-3"><span class="ard-more__l">Read more</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="ard-quote__who">
-          <div class="ard-quote__img"><img src="https://public-cdn.hr.com/remoteimages/website-images/2022_siteupdate/2022_Certification/images/Monica.jpg" alt="Jenny Watkins" width="90" height="100" loading="lazy" /></div>
-          <p><strong class="ard-quote__name">Jenny Watkins</strong><span class="ard-quote__role">Terryberry</span></p>
+          <span class="ard-quote__img ard-quote__img--ini" aria-hidden="true">SP</span>
+          <p><strong class="ard-quote__name">Solution Provider</strong><span class="ard-quote__role">HR Tech &amp; SaaS Vendor</span></p>
         </div>
       </li>
     </ul>
@@ -623,6 +644,72 @@
     sync();
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html",
+      "name": "Join us as we reconnect the HR community!",
+      "description": "Bringing together thousands of HR professionals and solution providers in an environment of sharing, networking, and discovery.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "In Person Events",
+          "item": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html#service",
+      "name": "In Person Events",
+      "description": "Bringing together thousands of HR professionals and solution providers in an environment of sharing, networking, and discovery.",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/live-events_kw1p7ucq.html"
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
 

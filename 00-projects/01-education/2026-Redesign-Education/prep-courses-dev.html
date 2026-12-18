@@ -1219,7 +1219,7 @@ body > .ContentArea > .container {
 }
 .edu-prep-page .edu-advisor-channels-grid {
   display: grid !important;
-  grid-template-columns: repeat(5, 1fr) !important;
+  grid-template-columns: repeat(4, 1fr) !important;
   gap: 14px !important;
   margin-bottom: 36px !important;
 }
@@ -1509,6 +1509,24 @@ body > .ContentArea > .container {
   text-decoration: underline !important;
 }
 
+.edu-prep-page .edu-faq-more {
+  text-align: center !important;
+  margin: 28px 0 0 0 !important;
+}
+.edu-prep-page .edu-faq-more a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--color-primary) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+.edu-prep-page .edu-faq-more a:hover {
+  color: #1D4ED8 !important;
+}
+
 /* ================================================================
    SECTION 9 — MODAL STYLING (EXAM MATCHER & VIDEO DEMO)
 ================================================================ */
@@ -1666,6 +1684,23 @@ body > .ContentArea > .container {
   align-items: center !important;
   gap: 6px !important;
 }
+.edu-prep-page #suggestedExamCards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  column-gap: 14px !important;
+  align-items: stretch !important;
+}
+.edu-prep-page #suggestedStudyCards .edu-suggested-card p a {
+  font-weight: 800 !important;
+  color: var(--color-primary) !important;
+  background: #FEF3C7 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  text-decoration: none !important;
+}
+.edu-prep-page #suggestedStudyCards .edu-suggested-card p a:hover {
+  text-decoration: underline !important;
+}
 .edu-prep-page .edu-suggested-link:hover {
   text-decoration: underline !important;
 }
@@ -1699,7 +1734,7 @@ body > .ContentArea > .container {
   .edu-prep-page .edu-quick-cards-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .edu-prep-page .edu-quick-card-team { grid-column: span 2 !important; }
   .edu-prep-page .edu-coaching-panel { grid-template-columns: 1fr !important; }
-  .edu-prep-page .edu-advisor-channels-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .edu-prep-page .edu-advisor-channels-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .edu-prep-page .edu-advisor-action-cards { grid-template-columns: 1fr !important; }
   .edu-prep-page .edu-fltr-options-grid { grid-template-columns: repeat(2, 1fr) !important; }
 }
@@ -1741,8 +1776,8 @@ body > .ContentArea > .container {
           Achieve Your HRCI or SHRM Credential
         </div>
 
-        <!-- Special Offers Banner Card -->
-        <div class="edu-hero-savings-card">
+        <!-- Special Offers Banner Card (hidden 2026-12-10, PC1: specials paused; remove the inline style to show it again) -->
+        <div class="edu-hero-savings-card" style="display: none !important;">
           <div>
             <h2>View the latest special offers and discounts on our prep courses.</h2>
           </div>
@@ -1823,15 +1858,15 @@ body > .ContentArea > .container {
     <div class="edu-track-nav-inner">
       <a class="edu-track-tab is-active" href="#track-phr-shrm" id="eduInstructorBtn">
         <span>PHR / SPHR / SHRM</span>
-        <span class="edu-tab-tag">6 Options</span>
+        <span class="edu-tab-tag">4 Options</span>
       </a>
       <a class="edu-track-tab" href="#track-aphr" id="eduSelfStudyBtn">
         <span>aPHR</span>
-        <span class="edu-tab-tag">3 Options</span>
+        <span class="edu-tab-tag">2 Options</span>
       </a>
       <a class="edu-track-tab" href="#track-international" id="eduHRCPBtn">
         <span>PHRi / SPHRi</span>
-        <span class="edu-tab-tag">3 Options</span>
+        <span class="edu-tab-tag">2 Options</span>
       </a>
     </div>
   </div>
@@ -1856,7 +1891,7 @@ body > .ContentArea > .container {
 
       <!-- Card 1: 16-Week Live Online (Flagship) -->
       <div class="edu-card is-flagship" id="1">
-        <div class="edu-card-highlight-bar">Most Popular Live Cohort</div>
+        <div class="edu-card-highlight-bar">Most Recommended Prep Option</div>
         <div class="edu-card-top">
           <span class="edu-card-delivery-tag">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
@@ -1887,7 +1922,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$1065 + Shipping <span>(starting price)</span></div>
+            <div class="edu-card-price">$1065 <span>(starting price)</span></div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1901,6 +1936,7 @@ body > .ContentArea > .container {
       </div>
 
       <!-- Card 2: SHRM 8- & 16-Week Live Online (NEW) -->
+      <!-- REMOVED per Jenn, Dec 15 update: SHRM tile
       <div class="edu-card">
         <span class="edu-card-ribbon-new">NEW</span>
         <div class="edu-card-top">
@@ -1933,7 +1969,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$1065 + Shipping <span>(starting price)</span></div>
+            <div class="edu-card-price">$1065 <span>(starting price)</span></div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1945,6 +1981,7 @@ body > .ContentArea > .container {
           </a>
         </div>
       </div>
+      -->
 
       <!-- Card 3: 8-Week Accelerated Live Online -->
       <div class="edu-card">
@@ -1978,7 +2015,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$1065 + Shipping</div>
+            <div class="edu-card-price">$1065</div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2019,7 +2056,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$890 + shipping <span>(starting price)</span></div>
+            <div class="edu-card-price">$890 <span>(starting price)</span></div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2097,7 +2134,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$480 + shipping</div>
+            <div class="edu-card-price">$535 + shipping</div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -2165,7 +2202,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$765 + shipping <span>(starting price)</span></div>
+            <div class="edu-card-price">$765 <span>(starting price)</span></div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -2206,7 +2243,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$590 + shipping <span>(starting price)</span></div>
+            <div class="edu-card-price">$590 <span>(starting price)</span></div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2247,7 +2284,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$315 + shipping</div>
+            <div class="edu-card-price">$350 + shipping</div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -2310,7 +2347,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$440 + shipping</div>
+            <div class="edu-card-price">$535 + shipping</div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -2351,7 +2388,7 @@ body > .ContentArea > .container {
 
         <div class="edu-card-bottom">
           <div class="edu-card-price-wrap">
-            <div class="edu-card-price">$225 + shipping</div>
+            <div class="edu-card-price">$350 + shipping</div>
           </div>
           <div class="edu-card-availability">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -2488,11 +2525,13 @@ body > .ContentArea > .container {
           Refer a friend
         </a>
 
+        <!-- REMOVED per Jenn, Dec 15 update: My credits
         <a class="edu-channel-btn"
            href="/en?t=/CustomCode/container/creditSidebar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           My credits
         </a>
+        -->
       </div>
 
       <!-- 3 Specific Help Cards -->
@@ -2580,7 +2619,7 @@ body > .ContentArea > .container {
           <svg class="edu-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="edu-faq-answer">
-          <p><strong>Answer:</strong> The Pass Assurance Program is our promise to you that you will pass your exam with the help of one of HR.com&rsquo;s prep courses. If you don&rsquo;t pass your exam, we will give you a complete refund for the cost of your course or we will pay for you to take your exam again. The Pass Assurance Program consists of four requirements. Please check out the <a href="/en/pass-guarantee">Pass Assurance Program</a> page to view the requirements.</p>
+          <p><strong>Answer:</strong> In the unlikely event that you meet our course requirements but don&rsquo;t pass your exam, we&rsquo;ll reenroll you in a course retake to help you prepare for a second exam attempt, or refund your course tuition. The Pass Assurance Program consists of four requirements. Please check out the <a href="/en/pass-guarantee">Pass Assurance Program</a> page to view the requirements.</p>
         </div>
       </div>
 
@@ -2591,8 +2630,7 @@ body > .ContentArea > .container {
           <svg class="edu-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="edu-faq-answer">
-          <p><strong>Answer:</strong> All of HR.com&rsquo;s certification prep courses are hosted via our learning management system The Hive. You can access The Hive by clicking on the small waffle grid next to your profile button.</p>
-          <img alt="main-naviagtion" style="max-width: 320px !important; margin-top: 12px !important; border-radius: 8px !important;" src="https://public-cdn.hr.com/remoteimages/website-images/2023_siteupdate/cert-prep-2023/images/profile_waffle.png" />
+          <p><strong>Answer:</strong> All HR.com exam preparation lessons are hosted via Google Meet. Cohort unique log-in information is shared through HR.com&rsquo;s exclusive learning ecosystem, the Learning Hub.</p>
         </div>
       </div>
 
@@ -2625,11 +2663,19 @@ body > .ContentArea > .container {
           <svg class="edu-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="edu-faq-answer">
-          <p><strong>Answer:</strong> All HR.com prep courses include HRCP&rsquo;s comprehensive preparation courseware (textbooks, 100s of flashcards, 800+ practice tests, and 2-year access to HR.com&rsquo;s learning platform). You will also gain access to weekly review sessions held every Sunday. 1 on 1 coaching sessions are available as well.</p>
+          <p><strong>Answer:</strong> All HR.com exam preparation programs include either live online instruction with a certified HR professional or interactive, on-demand self-paced learning, depending on the program you choose. Every program also includes the latest HRCP learning system, hundreds of digital flashcards and exam simulation practice questions, plus bonus tutorials and review sessions. You&rsquo;ll enjoy two years of access to all online learning resources from your date of enrollment.</p>
         </div>
       </div>
 
     </div>
+
+    <!-- More FAQs link (Jenn, Dec 15 update) -->
+    <p class="edu-faq-more">
+      <a href="https://hrcom.kb.help/certification-prep-courses/" target="_blank" rel="noopener noreferrer">
+        See more questions and answers
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </p>
 
   </div>
 </section>
@@ -2704,7 +2750,7 @@ body > .ContentArea > .container {
               <span class="edu-res-chip">Education: <strong id="educ"></strong></span>
             </div>
 
-            <h4 style="font-size: 17px !important; font-weight: 800 !important; margin-bottom: 14px !important;">Here are the suggested exams for you:</h4>
+            <h4 style="font-size: 17px !important; font-weight: 800 !important; margin-bottom: 14px !important;">Based on your exam eligibility, explore your certification options</h4>
 
             <div id="suggestedExamCards">
               <!-- aPHR Recommendation -->
@@ -2724,7 +2770,6 @@ body > .ContentArea > .container {
                 <p>For individuals performing HR or HR-related duties or pursuing a career in Human Resources (basic working knowledge in HR is recommended).</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link"  href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2737,7 +2782,6 @@ body > .ContentArea > .container {
                 <p>Focuses on the technical and operational aspects of HR practices, laws and regulations.</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link"  href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2750,7 +2794,6 @@ body > .ContentArea > .container {
                 <p>For individuals with a work history of at least three years performing strategic level HR or HR-related duties; or for SHRM-CP credential holders who have held the credential for at least three years and are working in, or are in the process of transitioning to, a strategic level role.</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link"  href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2763,7 +2806,6 @@ body > .ContentArea > .container {
                 <p>Focuses on a higher end of professional design and planning.</p>
                 <div class="edu-suggested-links">
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/16-week-prep">&rarr; HRCI &amp; SHRM: 16-week live online classes</a>
-                  <a class="edu-suggested-link"  href="/en/hr-cert-prep/shrm-prep">&rarr; SHRM: 16-week live online classes</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/8-week-prep">&rarr; HRCI &amp; SHRM: 8-week accelerated live online</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-elearning">&rarr; HRCI &amp; SHRM: Elearning course (self-paced)</a>
                   <a class="edu-suggested-link"  href="/en/hr-cert-prep/phr-materials">&rarr; PHR, SPHR, SHRM: Print &amp; online edition</a>
@@ -2979,7 +3021,9 @@ body > .ContentArea > .container {
         if (selectedYoe === '< 1 year' || selectedYoe === '<1 year' || selectedYoe === '0-1 year') {
           var aphr = document.getElementById('APHR');
           if (aphr) aphr.style.display = 'block';
-        } else if (selectedYoe === '1-2 year' || selectedYoe === '2-4 year') {
+        } else if (selectedYoe === '1-2 year' || selectedYoe === '2-4 year' ||
+          (selectedYoe === '4-5 year' && selectedEduc === "Bachelor's Degree") ||
+          (selectedYoe === '5-7 year' && selectedEduc === 'Other or No educational degrees or Diplomas')) {
           var phr = document.getElementById('PHR');
           var shrmcp = document.getElementById('SHRMCP');
           if (phr) phr.style.display = 'block';
@@ -3091,7 +3135,22 @@ body > .ContentArea > .container {
       var modal = document.querySelector(modalId);
       if (!modal) return;
 
+      // Back-button support: opening adds a history entry, so Back closes the modal
+      // instead of leaving the page. Closing it any other way removes that entry.
+      var historyPushed = false;
+
+      function onModalClosed() {
+        if (historyPushed) {
+          historyPushed = false;
+          history.back();
+        }
+      }
+
       function openModal() {
+        if (!historyPushed) {
+          history.pushState({ eduModal: modalId }, '', location.href);
+          historyPushed = true;
+        }
         if (typeof jQuery !== 'undefined' && typeof jQuery.fn.modal === 'function') {
           jQuery(modalId).modal('show');
         } else {
@@ -3114,7 +3173,19 @@ body > .ContentArea > .container {
           var currentSrc = iframe.src;
           iframe.src = currentSrc;
         }
+        onModalClosed();
       }
+
+      if (typeof jQuery !== 'undefined') {
+        jQuery(modal).on('hidden.bs.modal', onModalClosed);
+      }
+
+      window.addEventListener('popstate', function() {
+        if (historyPushed) {
+          historyPushed = false;
+          closeModal();
+        }
+      });
 
       triggers.forEach(function(trigger) {
         trigger.addEventListener('click', function(e) {
@@ -3156,6 +3227,73 @@ body > .ContentArea > .container {
 })();
 </script>
 
+<!-- Structured Data (Schema.org JSON-LD) for SEO / AI answer engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://www.hrcertprep.com/#organization",
+      "name": "HR.com HR Certification Exam Preparation",
+      "url": "https://www.hrcertprep.com/",
+      "parentOrganization": { "@type": "Organization", "name": "HR.com", "url": "https://www.hr.com/" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+1-877-472-6648 ext. 102",
+        "email": "certification@hr.com"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hrcertprep.com/en/prep-courses#webpage",
+      "url": "https://www.hrcertprep.com/en/prep-courses",
+      "name": "Your HR Certification Exam Preparation Menu",
+      "description": "Achieve Your HRCI or SHRM Credential",
+      "isPartOf": { "@type": "WebSite", "name": "HR.com HR Certification Exam Preparation", "url": "https://www.hrcertprep.com/" },
+      "about": { "@id": "https://www.hrcertprep.com/#organization" },
+      "breadcrumb": { "@id": "https://www.hrcertprep.com/en/prep-courses#breadcrumb" },
+      "mainEntity": { "@id": "https://www.hrcertprep.com/en/prep-courses#prep-options" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hrcertprep.com/en/prep-courses#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hrcertprep.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Prep Courses", "item": "https://www.hrcertprep.com/en/prep-courses" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.hrcertprep.com/en/prep-courses#prep-options",
+      "name": "Your HR Certification Exam Preparation Menu",
+      "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "HRCI & SHRM: 16-week live online classes", "url": "https://www.hrcertprep.com/en/hr-cert-prep/16-week-prep" },
+          { "@type": "ListItem", "position": 2, "name": "HRCI & SHRM: 8-week accelerated live online", "url": "https://www.hrcertprep.com/en/hr-cert-prep/8-week-prep" },
+          { "@type": "ListItem", "position": 3, "name": "HRCI & SHRM: Elearning course (self-paced)", "url": "https://www.hrcertprep.com/en/hr-cert-prep/phr-elearning" },
+          { "@type": "ListItem", "position": 4, "name": "PHR, SPHR, SHRM: Print & online edition", "url": "https://www.hrcertprep.com/en/hr-cert-prep/phr-materials" },
+          { "@type": "ListItem", "position": 5, "name": "aPHR: 10-week live online classes", "url": "https://www.hrcertprep.com/en/hr-cert-prep/aphr-prep" },
+          { "@type": "ListItem", "position": 6, "name": "aPHR: Elearning course (self-paced)", "url": "https://www.hrcertprep.com/en/hr-cert-prep/aphr-elearning" },
+          { "@type": "ListItem", "position": 7, "name": "aPHR: Print & online edition", "url": "https://www.hrcertprep.com/en/hr-cert-prep/aphr-materials" },
+          { "@type": "ListItem", "position": 8, "name": "PHRi and SPHRi: Print & online edition", "url": "https://www.hrcertprep.com/en/hr-cert-prep/phri-sphri-materials" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.hrcertprep.com/en/prep-courses#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the Pass Assurance Program?", "acceptedAnswer": { "@type": "Answer", "text": "In the unlikely event that you meet our course requirements but don’t pass your exam, we’ll reenroll you in a course retake to help you prepare for a second exam attempt, or refund your course tuition. The Pass Assurance Program consists of four requirements. Please check out the Pass Assurance Program page to view the requirements." } },
+        { "@type": "Question", "name": "How do I access my course?", "acceptedAnswer": { "@type": "Answer", "text": "All HR.com exam preparation lessons are hosted via Google Meet. Cohort unique log-in information is shared through HR.com’s exclusive learning ecosystem, the Learning Hub." } },
+        { "@type": "Question", "name": "What happens if I miss a class?", "acceptedAnswer": { "@type": "Answer", "text": "All of HR.com’s certification prep course lessons are recorded. Archived class recordings will be available within 24-48 hours of your class. Please note that watching an archived class does not count towards your attendance requirement for the Pass Assurance Program." } },
+        { "@type": "Question", "name": "What’s does the Prime HR bundle option give me?", "acceptedAnswer": { "@type": "Answer", "text": "You can choose to bundle your course with an Prime HR membership and immediately receive access to member pricing. The Prime HR memberships include a vast selection of HR tools and resources to help you do your day to day tasks. Check out our Prime comparison chart to see what’s included." } },
+        { "@type": "Question", "name": "What’s included in the prep course?", "acceptedAnswer": { "@type": "Answer", "text": "All HR.com exam preparation programs include either live online instruction with a certified HR professional or interactive, on-demand self-paced learning, depending on the program you choose. Every program also includes the latest HRCP learning system, hundreds of digital flashcards and exam simulation practice questions, plus bonus tutorials and review sessions. You’ll enjoy two years of access to all online learning resources from your date of enrollment." } }
+      ]
+    }
+  ]
+}
+</script>
+
 <!-- Submenu Active State Trigger for Preparation Options (Page #3) -->
 <script>
   if (window.jQuery) {
@@ -3166,3 +3304,122 @@ body > .ContentArea > .container {
 </script>
 
 $designAttribute:helpdesk
+
+<!-- EMAIL LINK MENU (Dec 2026): clicking any email link shows "Open in email app" / "Copy email address" -->
+<style>
+  .edu-mailmenu { position: absolute !important; z-index: 99999 !important; min-width: 230px !important; background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 10px !important; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important; padding: 6px !important; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important; text-align: left !important; }
+  .edu-mailmenu-addr { display: block !important; padding: 6px 10px 8px !important; margin: 0 0 4px !important; border-bottom: 1px solid #E2E8F0 !important; font-size: 12.5px !important; font-weight: 600 !important; color: #64748B !important; word-break: break-all !important; }
+  .edu-mailmenu-btn { display: flex !important; align-items: center !important; gap: 10px !important; width: 100% !important; padding: 9px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #0F172A !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; text-align: left !important; text-decoration: none !important; text-transform: none !important; letter-spacing: normal !important; box-shadow: none !important; cursor: pointer !important; }
+  .edu-mailmenu-btn:hover, .edu-mailmenu-btn:focus-visible { background: #EFF6FF !important; color: #2563EB !important; outline: none !important; }
+  .edu-mailmenu-btn svg { flex-shrink: 0 !important; color: #2563EB !important; }
+  .edu-mailmenu-btn.is-copied, .edu-mailmenu-btn.is-copied svg { color: #15803D !important; }
+</style>
+<script>
+  (function () {
+    if (window.__eduMailMenu) return;
+    window.__eduMailMenu = true;
+
+    var ICON_MAIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>';
+    var ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    var ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    var menu = null, lastLink = null;
+
+    function closeMenu(returnFocus) {
+      if (!menu) return;
+      menu.parentNode.removeChild(menu);
+      menu = null;
+      if (returnFocus && lastLink) lastLink.focus();
+    }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openMenu(link) {
+      closeMenu(false);
+      lastLink = link;
+      var href = link.getAttribute('href');
+      var address = decodeURIComponent(href.replace(/^mailto:/i, '').split('?')[0]);
+
+      menu = document.createElement('div');
+      menu.className = 'edu-mailmenu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML =
+        '<span class="edu-mailmenu-addr"></span>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="open" role="menuitem">' + ICON_MAIL + '<span>Open in email app</span></button>' +
+        '<button type="button" class="edu-mailmenu-btn" data-act="copy" role="menuitem">' + ICON_COPY + '<span>Copy email address</span></button>';
+      menu.querySelector('.edu-mailmenu-addr').textContent = address;
+      document.body.appendChild(menu);
+
+      var r = link.getBoundingClientRect();
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      var left = r.left + window.pageXOffset;
+      var maxLeft = window.pageXOffset + document.documentElement.clientWidth - w - 8;
+      left = Math.max(window.pageXOffset + 8, Math.min(left, maxLeft));
+      var top = r.bottom + window.pageYOffset + 6;
+      if (r.bottom + h + 6 > window.innerHeight && r.top - h - 6 > 0) top = r.top + window.pageYOffset - h - 6;
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
+
+      menu.addEventListener('click', function (e) {
+        var btn = e.target.closest('.edu-mailmenu-btn');
+        if (!btn) return;
+        if (btn.getAttribute('data-act') === 'open') {
+          closeMenu(false);
+          window.location.href = href;
+        } else {
+          copyText(address, function () {
+            btn.classList.add('is-copied');
+            btn.innerHTML = ICON_CHECK + '<span>Copied!</span>';
+            setTimeout(function () { closeMenu(false); }, 1400);
+          });
+        }
+      });
+
+      menu.querySelector('.edu-mailmenu-btn').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (link) {
+        e.preventDefault();
+        if (menu && lastLink === link) { closeMenu(false); return; }
+        openMenu(link);
+        return;
+      }
+      if (menu && !menu.contains(e.target)) closeMenu(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!menu) return;
+      if (e.key === 'Escape') { closeMenu(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var items = menu.querySelectorAll('.edu-mailmenu-btn');
+        var i = Array.prototype.indexOf.call(items, document.activeElement);
+        i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[i].focus();
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('resize', function () { closeMenu(false); });
+  })();
+</script>
+<!-- END EMAIL LINK MENU -->

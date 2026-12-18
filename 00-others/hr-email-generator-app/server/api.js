@@ -56,13 +56,29 @@ Reply with ONLY this JSON: {"primary":"","secondary":"","dark":"","fontFamily":"
 }
 
 // ---------------------------------------------------------------- Drive lookup
-// Finds the webcast's folder and downloads its earlier emails (for series emails)
-async function lookup({ eventType, folderName }) {
+// The webcast folders under an event type, newest first (series emails pick the earlier email's folder)
+async function folders({ eventType }) {
   const parent = DRIVE_FOLDERS[eventType];
   if (!parent) throw new Error(`Unknown event type: ${eventType}`);
   const prompt = `Google Drive lookup. Read only: do not create, edit, move or delete anything.
-1. Call search_files with query: parentId = '${parent}' and title = '${q(folderName)}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false
-2. If there is no such folder, reply with ONLY {"folderId":null,"files":[]} and stop.
+1. Call search_files with query: parentId = '${parent}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false
+   If there are more pages of results, fetch them too.
+2. Reply with ONLY this JSON, the 30 most recently modified folders first: {"folders":[{"id":"","name":"","modifiedTime":""}]}`;
+  const { text } = await runClaude(prompt, { ...MODELS.drive, tools: DRIVE_TOOLS });
+  const list = (extractJson(text).folders || []).filter((f) => f.id && f.name);
+  list.sort((a, b) => String(b.modifiedTime || '').localeCompare(String(a.modifiedTime || '')));
+  return { folders: list.slice(0, 30).map((f) => ({ id: f.id, name: f.name, modifiedTime: f.modifiedTime || '', url: folderUrl(f.id) })) };
+}
+
+// Finds the webcast's folder (by name, or by id when already picked) and downloads its earlier emails (for series emails)
+async function lookup({ eventType, folderName, folderId }) {
+  const parent = DRIVE_FOLDERS[eventType];
+  if (!parent) throw new Error(`Unknown event type: ${eventType}`);
+  const prompt = `Google Drive lookup. Read only: do not create, edit, move or delete anything.
+${folderId
+    ? `1. The folder id is ${folderId}.\n2. (nothing to do)`
+    : `1. Call search_files with query: parentId = '${parent}' and title = '${q(folderName)}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false
+2. If there is no such folder, reply with ONLY {"folderId":null,"files":[]} and stop.`}
 3. Call search_files with query: parentId = '<that folder id>' and mimeType = 'text/html' and trashed = false
 4. For each HTML file, call download_file_content with its id. Each result names the local path the file was saved to.
 5. Reply with ONLY this JSON: {"folderId":"<folder id>","files":[{"id":"","name":"","localPath":""}]}`;
@@ -513,7 +529,7 @@ Reply with ONLY this JSON: {"folderId":"","fileId":"","fileName":"","docId":${ha
 }
 
 // ---------------------------------------------------------------- plumbing
-const ROUTES = { '/brand': brand, '/lookup': lookup, '/copy': copy, '/subjects': subjects, '/design': design, '/tweak': tweak, '/save': save };
+const ROUTES = { '/brand': brand, '/folders': folders, '/lookup': lookup, '/copy': copy, '/subjects': subjects, '/design': design, '/tweak': tweak, '/save': save };
 
 export function emailApi() {
   return {

@@ -206,6 +206,14 @@
   .ard-page .ard-intro__text { color: var(--muted) !important; max-width: 38em; }
   .ard-page .ard-status { margin-top: 24px; color: var(--muted) !important; }
   .ard-page .ard-status b { color: var(--ink) !important; font-weight: 800 !important; }
+  /* While a goal is on, the status becomes a pill with a clear button, so faded cards always come with the reason */
+  .ard-page .ard-status.is-on { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 1.5px var(--line), 0 14px 30px -20px rgba(22, 19, 58, .45); }
+  .ard-page .ard-status__clear {
+    display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--navy); color: #FFFFFF !important; font: inherit; font-weight: 700 !important; transition: background .2s ease;
+  }
+  .ard-page .ard-status__clear:hover { background: #C8114F; }
+  .ard-page .ard-status__clear:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
   /* Channel cards */
   .ard-page .ard-channels { padding: 8px 0 88px; }
@@ -250,11 +258,10 @@
   .ard-page .ard-card--banner .ard-card__go { color: #FFFFFF !important; }
   .ard-page .ard-card--banner .ard-card__arrow { background: #FFFFFF; color: var(--c); }
 
-  /* Goal states, matches stay vivid, others recede, order never changes */
+  /* Goal states, matches stay vivid with a ring, others step back a little but keep their color, order never changes */
   .ard-page .ard-card.is-match { box-shadow: 0 0 0 3px var(--cb), 0 24px 46px -26px rgba(22, 19, 58, .5); }
-  .ard-page .ard-card.is-dim { opacity: .4; }
-  .ard-page .ard-card.is-dim .ard-card__media img { filter: grayscale(1); }
-  .ard-page .ard-card.is-dim:hover { opacity: .85; }
+  .ard-page .ard-card.is-dim { opacity: .7; }
+  .ard-page .ard-card.is-dim:hover { opacity: 1; }
 
   @media (min-width: 640px) {
     .ard-page .ard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -445,7 +452,7 @@
         <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-newsletters.jpg" alt="Excellence ePublications" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">07</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Newsletters</p>
-          <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/epublications_joerjbm9.html">HR Excellence Newsletters</a></h3>
+          <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters by HR.com</a></h3>
           <p class="ard-card__desc ard-t-body">Reach HR decision-makers weekly with targeted, high-impact newsletter placements.</p>
           <span class="ard-card__go" aria-hidden="true">Learn More <span class="ard-card__arrow"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M3 9h11m0 0L9.5 4.5M14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
@@ -516,7 +523,8 @@
       reset.classList.toggle('is-on', goal !== 'all');
       status.innerHTML = goal === 'all'
         ? 'Showing all <b>' + cards.length + '</b> channels'
-        : '<b>' + count + '</b> of ' + cards.length + ' channels deliver <b>' + label + '</b>';
+        : '<span><b>' + count + '</b> of ' + cards.length + ' channels deliver <b>' + label + '</b></span><button type="button" class="ard-status__clear">Show all channels<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
+      status.classList.toggle('is-on', goal !== 'all');
       if (scroll && goal !== 'all') {
         var top = status.getBoundingClientRect().top;
         if (top > window.innerHeight * .6) status.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -529,7 +537,142 @@
       });
     }
     reset.addEventListener('click', function () { apply('all', '', false); });
+    status.addEventListener('click', function (e) { if (e.target.closest('.ard-status__clear')) apply('all', '', false); });
   })();
 </script>
+<!-- Structured data for search engines and AI assistants (schema.org JSON-LD). Uses only copy from this page and its YouTube videos -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hr.com/#organization",
+      "name": "HR.com",
+      "url": "https://www.hr.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#webpage",
+      "url": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html",
+      "name": "Make your HR Marketing Dollars Go Further!",
+      "description": "We’ve fine-tuned a variety of targeted marketing opportunities — especially for solution providers in the Human Capital space.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.hr.com/#website",
+        "name": "HR.com",
+        "url": "https://www.hr.com/"
+      },
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#service"
+      },
+      "video": [
+        {
+          "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#video-D9m4G1e6Jxk"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketing with HR.com",
+          "item": "https://www.hr.com/en/about_us/advertise"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#service",
+      "name": "Marketing with HR.com",
+      "description": "We’ve fine-tuned a variety of targeted marketing opportunities — especially for solution providers in the Human Capital space.",
+      "provider": {
+        "@id": "https://www.hr.com/#organization"
+      },
+      "url": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Marketing with HR.com",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "In Person Events"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Webcasts & Virtual Events"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Buyer Activation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Research"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Display Ads"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HR Excellence Newsletters"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HR Directory"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/advertise-to-hr-with-us_gfgw9ygb.html#video-D9m4G1e6Jxk",
+      "name": "Why choose HR.com when marketing to HR Professionals?",
+      "description": "HR Suppliers: Do you have solutions or products to help HR executives manage their workforces?",
+      "uploadDate": "2021-12-03T11:06:48-08:00",
+      "duration": "PT1M17S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/D9m4G1e6Jxk/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/D9m4G1e6Jxk",
+      "contentUrl": "https://www.youtube.com/watch?v=D9m4G1e6Jxk",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<!-- /Structured data -->
 </div>
 <!-- PART B END -->
