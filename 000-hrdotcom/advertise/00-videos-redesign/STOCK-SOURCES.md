@@ -13,8 +13,9 @@ then cut back into the exact frames the builds use.
 | Final voice-overs `vo/*-vo-v1.mp3` (+ v2 for video 2), word timings `*.json` | `vo/takes/`, alternate VO takes (the chosen take is the tracked `vo/*.mp3`) |
 | Music `music/*.mp3` | `thumbnail/presenter-<id>.jpg`, the licensed stock photos, and the full-size cutouts |
 | Thumbnail pages + `presenter-cutout-2000.png` / `speaker-cutout-2000.png` (used by the thumbnail pages) | `thumbnail/out/`, `render/`, `export/*.mp4`, `_deliver/*/*.mp4`, all rendered output |
-| Captions `.srt`, YouTube titles / chapters, `_deliver/README.txt` | `*-current-video.mp4`, the old HR.com videos (still on YouTube) |
-| | `04-custom-research/brief/recording-01.mp4`, the user's own screen recording (source of footage slot **rec**) |
+| Captions `.srt`, YouTube titles / chapters, `_deliver/README.txt` |
+| `04-custom-research/brief/recording-01.mp4`, the user's own screen recording (source of footage slot **rec**) | | `*-current-video.mp4`, the old HR.com videos (still on YouTube) |
+| |
 
 File names carry the ID: `stock/<slot>-<freepikId>.mp4` and `thumbnail/presenter-<freepikId>.jpg`.
 The build reads frames from `build/footage/<slot>/`, so the **slot** name links a clip to its place in the video.
@@ -81,7 +82,7 @@ No stock footage, the video is all animation. Thumbnail photo: **435714416**.
 | web | 8265550 | 246 | 960×540 | 0–8.2 s |
 | data | 3415113 | 300 | 1280×720 | 2–12 s |
 | client | 2916790 | 300 | 1280×720 | 0–10 s |
-| rec | not stock | 180 | 1080×550 | first 6 s of `brief/recording-01.mp4` (the user's own recording, not in git) |
+| rec | not stock | 180 | 1080×550 | first 6 s of `brief/recording-01.mp4` (the user's own recording, in git), 1080 wide |
 
 Unused but licensed: 6135464, 2728405 (well-being slot, rejected over wardrobe).
 Thumbnail photo: **17726425**.
