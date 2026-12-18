@@ -141,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters by HR.com</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/advertising-in-hrcom-hr-newsletters_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -185,6 +185,7 @@
   New images, upload to https://media-cdn.hr.com/2026/ first (11 files, graded Freepik stock chosen for a mix of ethnicity, age and gender, plus one frame of the hub video):
   adv-hub-hero-bg, adv-hub-video, adv-hub-webcasts, adv-hub-events, adv-hub-soi, adv-hub-custom, adv-hub-activation,
   adv-hub-display, adv-hub-newsletters, adv-hub-directory, adv-hub-vep (all .jpg). The old ms_banner_img_0X.jpg and HRdirectory-bg.jpg are no longer used here.
+  Play buttons open the YouTube player in a centered modal (native dialog) over a dark see-through overlay.
 -->
 <!-- PART B START page body desc_long -->
 <div class="ard-page" data-ard-tab="overview">
@@ -367,6 +368,27 @@
   .ard-page .ard-goal[aria-pressed="true"] .ard-goal__ic { background: var(--cb); color: var(--navy); }
   .ard-page .ard-goal[aria-pressed="true"]::after { transform: scaleX(1); }
 
+  /* Video modal. Native dialog sits above the CMS header; the player takes the largest 16:9 box the screen allows */
+  .ard-page .ard-vm { width: 100vw; max-width: none; height: 100vh; max-height: none; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+  .ard-page .ard-vm[open] { display: grid; place-items: center; }
+  .ard-page .ard-vm::backdrop { background: rgba(12, 10, 32, .8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .ard-page .ard-vm__box {
+    position: relative; width: min(calc(100vw - 32px), calc((100vh - 112px) * 16 / 9)); aspect-ratio: 16 / 9;
+    border-radius: 18px; overflow: hidden; background: #000000; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
+  }
+  .ard-page .ard-vm__box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vm__x {
+    position: fixed; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255, 255, 255, .14); color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); transition: background-color .2s ease, transform .2s var(--ease);
+  }
+  .ard-page .ard-vm__x:hover { background: rgba(255, 255, 255, .28); transform: rotate(90deg); }
+  .ard-page .ard-vm[open] .ard-vm__box { animation: ard-vm-in .35s var(--ease); }
+  @keyframes ard-vm-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @media (min-width: 768px) {
+    .ard-page .ard-vm__box { width: min(calc(100vw - 96px), calc((100vh - 128px) * 16 / 9)); }
+    .ard-page .ard-vm__x { top: 24px; right: 24px; }
+  }
+
   /* Hero entrance, only when JS is running */
   .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
   .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -509,7 +531,7 @@
 
 <!-- Hero -->
 <section class="ard-hero" aria-labelledby="ard-hero-title">
-  <div class="ard-hero__bg" aria-hidden="true"><img src="../images/adv-hub-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-hub-hero-bg.jpg" alt="" width="1600" height="800" /></div>
   <div class="ard-wrap ard-hero__grid">
     <div class="ard-hero__copy">
       <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
@@ -529,7 +551,7 @@
     </div>
     <div class="ard-vid ard-rise">
       <div class="ard-vid__frame">
-        <img src="../images/adv-hub-video.jpg" alt="" width="1120" height="700" />
+        <img src="https://media-cdn.hr.com/2026/adv-hub-video.jpg" alt="" width="1120" height="700" />
         <button class="ard-yt" type="button" data-yt="D9m4G1e6Jxk" aria-label="Play video: Why choose HR.com when marketing to HR Professionals?">
           <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 3 2.5z" fill="currentColor"/></svg></span><span class="ard-vid__label">Why choose HR.com when marketing to HR Professionals?</span></span>
         </button>
@@ -572,7 +594,7 @@
   <div class="ard-wrap">
     <ul class="ard-grid">
       <li class="ard-card ard-card--feature" data-goals="leads thought brand pipeline" style="--c:#5B2EE0;--cb:#8A63FF">
-        <div class="ard-card__media"><img src="../images/adv-hub-webcasts.jpg" alt="Webcast and Virtual Events" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">01</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-webcasts.jpg" alt="Webcast and Virtual Events" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">01</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Webcasts</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/webcast-and-events_joerdg5d.html">Webcasts and Virtual Events</a></h3>
@@ -581,7 +603,7 @@
         </div>
       </li>
       <li class="ard-card ard-card--feature" data-goals="leads thought brand sponsor" style="--c:#C8352A;--cb:#EF4A3D">
-        <div class="ard-card__media"><img src="../images/adv-hub-events.jpg" alt="In Person Events" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">02</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-events.jpg" alt="In Person Events" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">02</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Events</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/live-events_kw1p7ucq.html">In Person Events</a></h3>
@@ -590,7 +612,7 @@
         </div>
       </li>
       <li class="ard-card" data-goals="leads thought brand sponsor" style="--c:#0A7F8B;--cb:#4AC4D6">
-        <div class="ard-card__media"><img src="../images/adv-hub-soi.jpg" alt="State of Industry" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">03</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-soi.jpg" alt="State of Industry" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">03</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Research</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/custom-research_joermj8f.html">State of Industry Research &amp; Virtual Events</a></h3>
@@ -599,7 +621,7 @@
         </div>
       </li>
       <li class="ard-card" data-goals="leads thought pipeline" style="--c:#0A6FB0;--cb:#3FA0E0">
-        <div class="ard-card__media"><img src="../images/adv-hub-custom.jpg" alt="Custom Research" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">04</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-custom.jpg" alt="Custom Research" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">04</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Research</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/custom-research_joermj8f.html">Custom Research</a></h3>
@@ -608,7 +630,7 @@
         </div>
       </li>
       <li class="ard-card" data-goals="leads pipeline intent" style="--c:#A85A00;--cb:#FDB414">
-        <div class="ard-card__media"><img src="../images/adv-hub-activation.jpg" alt="Buyer Activation Program" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">05</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-activation.jpg" alt="Buyer Activation Program" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">05</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Activation</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation Program</a></h3>
@@ -617,7 +639,7 @@
         </div>
       </li>
       <li class="ard-card" data-goals="brand intent" style="--c:#D10F60;--cb:#F0448C">
-        <div class="ard-card__media"><img src="../images/adv-hub-display.jpg" alt="Display &amp; Retargeting" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">06</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-display.jpg" alt="Display &amp; Retargeting" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">06</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Display</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/online-advertising_joer9swu.html">Display &amp; Retargeting Advertising</a></h3>
@@ -626,7 +648,7 @@
         </div>
       </li>
       <li class="ard-card" data-goals="brand thought sponsor" style="--c:#367F28;--cb:#94C83D">
-        <div class="ard-card__media"><img src="../images/adv-hub-newsletters.jpg" alt="Excellence ePublications" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">07</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-newsletters.jpg" alt="Excellence ePublications" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">07</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Newsletters</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters by HR.com</a></h3>
@@ -635,7 +657,7 @@
         </div>
       </li>
       <li class="ard-card" data-goals="brand pipeline intent" style="--c:#2156D9;--cb:#5B8CFF">
-        <div class="ard-card__media"><img src="../images/adv-hub-directory.jpg" alt="HR Directory" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">08</span></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-directory.jpg" alt="HR Directory" width="1120" height="500" loading="lazy" /><span class="ard-card__num ard-t-caption" aria-hidden="true">08</span></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Directory</p>
           <h3 class="ard-card__title ard-t-h3"><a href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></h3>
@@ -644,7 +666,7 @@
         </div>
       </li>
       <li class="ard-card ard-card--banner" data-goals="leads brand pipeline sponsor" style="--c:#5B2EE0;--cb:#8A63FF">
-        <div class="ard-card__media"><img src="../images/adv-hub-vep.jpg" alt="Custom Virtual Event" width="960" height="640" loading="lazy" /></div>
+        <div class="ard-card__media"><img src="https://media-cdn.hr.com/2026/adv-hub-vep.jpg" alt="Custom Virtual Event" width="960" height="640" loading="lazy" /></div>
         <div class="ard-card__body">
           <p class="ard-card__lab ard-t-caption">Virtual Platform</p>
           <h3 class="ard-card__title ard-t-h2"><a href="/en/about_us/advertise/webcast-and-events_joerdg5d.html">Custom Virtual Event Platform</a></h3>
@@ -656,6 +678,8 @@
   </div>
 </section>
 
+<!-- Video modal is built by the script below. The CMS editor strips <dialog> tags, so it is not in the markup -->
+
 <script>
   (function () {
     var page = document.querySelector('.ard-page[data-ard-tab="overview"]');
@@ -666,19 +690,46 @@
     page.classList.add('ard-js');
     requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
 
-    /* YouTube facade, the poster button is swapped for the player on click, same as pages 4 and 6 */
+    /* YouTube facade, the player loads in a centered modal on click and is removed on close so playback stops */
+    /* Built here, not in the markup, because the CMS editor strips <dialog> tags on save */
+    var vm = page.querySelector('dialog.ard-vm');
+    if (!vm) {
+      vm = document.createElement('dialog');
+      vm.className = 'ard-vm';
+      vm.setAttribute('aria-label', 'Video');
+      vm.innerHTML = '<button class="ard-vm__x" type="button" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11m0-11l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="ard-vm__box"></div>';
+      page.appendChild(vm);
+    }
+    var vmBox = vm.querySelector('.ard-vm__box');
+    var vmFrom = null;
     var yts = page.querySelectorAll('.ard-yt');
+    function closeVideo() { if (vm.open) vm.close(); }
+    if (vm && typeof vm.showModal === 'function') {
+      vm.addEventListener('close', function () {
+        vmBox.innerHTML = '';
+        document.documentElement.style.overflow = '';
+        if (vmFrom) vmFrom.focus();
+      });
+      vm.querySelector('.ard-vm__x').addEventListener('click', closeVideo);
+      /* A click on the dark overlay (outside the player) closes the modal */
+      vm.addEventListener('click', function (e) { if (e.target === vm) closeVideo(); });
+    }
     for (var y = 0; y < yts.length; y++) {
       yts[y].addEventListener('click', function () {
+        var url = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+        var name = this.getAttribute('aria-label').replace('Play video: ', '');
+        if (!vm || typeof vm.showModal !== 'function') { window.open(url, '_blank', 'noopener'); return; }
         var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-        frame.title = this.getAttribute('aria-label').replace('Play video: ', '');
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.src = url;
+        frame.title = name;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         frame.allowFullscreen = true;
-        var box = this.closest('.ard-vid');
-        if (box) box.classList.add('is-playing');
-        this.parentNode.replaceChild(frame, this);
-        frame.focus();
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        vmBox.appendChild(frame);
+        vm.setAttribute('aria-label', name);
+        vmFrom = this;
+        document.documentElement.style.overflow = 'hidden';
+        vm.showModal();
       });
     }
 

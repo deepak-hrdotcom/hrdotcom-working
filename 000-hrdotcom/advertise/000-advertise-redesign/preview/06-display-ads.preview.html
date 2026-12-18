@@ -141,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters by HR.com</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/advertising-in-hrcom-hr-newsletters_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -180,10 +180,10 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: display. Text tone D10F60 is safe on white (AA), bright tone F0448C is decor only.
-  New images: upload images/adv-display-poster-hero.jpg, adv-display-onsite.jpg and adv-display-offsite.jpg
+  New images: upload images/display-ads-video-v1.page-poster-hero.jpg, display-ads-video-v1.page-poster-offsite.jpg and adv-display-onsite.jpg
   to https://media-cdn.hr.com/2026/ first (graded frames from the two videos). The How we reach section uses a drawing, no photos.
   All copy is taken word for word from the backup. Content notes for sales:
-  1. The hero video and the Off-Site video are the same video (LvWE12U_L5o), as on the live page.
+  1. The hero video and the Off-Site video are the same video (zlGMIZe2J7k, the 2026 Display Ads video; replaces LvWE12U_L5o). adv-display-poster-hero.jpg and adv-display-offsite.jpg are no longer used.
   2. The grid heading How we reach your target audience is also the title of its first item, as on the live page.
   3. Alt text kept as in the original but worth fixing: the Sell More photo says "Webcast you get".
   4. Testimonials: Sarah Danzel has the generic placeholder avatar (UserProfile.png). Jenny Watkins' photo file is Monica.jpg,
@@ -194,6 +194,7 @@
      as the visual with a small drawing under it; its labels (HR.com members, across any web browser or device) are words
      from its paragraph. The drawings are decorative.
   6. The old grid icons (icon_reach-audience, icon_ab-testing, icon_target-audience, icon_analytics) are replaced by line icons.
+  Play buttons open the YouTube player in a centered modal (native dialog) over a dark see-through overlay.
 -->
 <!-- PART B START page body desc_long -->
 <div class="ard-page" data-ard-tab="display-ads">
@@ -388,6 +389,27 @@
   .ard-page .ard-vid:hover .ard-vid__frame > img { transform: scale(1.03); }
   @keyframes ard-ring { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
 
+  /* Video modal. Native dialog sits above the CMS header; the player takes the largest 16:9 box the screen allows */
+  .ard-page .ard-vm { width: 100vw; max-width: none; height: 100vh; max-height: none; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+  .ard-page .ard-vm[open] { display: grid; place-items: center; }
+  .ard-page .ard-vm::backdrop { background: rgba(12, 10, 32, .8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .ard-page .ard-vm__box {
+    position: relative; width: min(calc(100vw - 32px), calc((100vh - 112px) * 16 / 9)); aspect-ratio: 16 / 9;
+    border-radius: 18px; overflow: hidden; background: #000000; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
+  }
+  .ard-page .ard-vm__box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vm__x {
+    position: fixed; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255, 255, 255, .14); color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); transition: background-color .2s ease, transform .2s var(--ease);
+  }
+  .ard-page .ard-vm__x:hover { background: rgba(255, 255, 255, .28); transform: rotate(90deg); }
+  .ard-page .ard-vm[open] .ard-vm__box { animation: ard-vm-in .35s var(--ease); }
+  @keyframes ard-vm-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @media (min-width: 768px) {
+    .ard-page .ard-vm__box { width: min(calc(100vw - 96px), calc((100vh - 128px) * 16 / 9)); }
+    .ard-page .ard-vm__x { top: 24px; right: 24px; }
+  }
+
   /* Hero entrance, only when JS is running */
   .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
   .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -427,7 +449,7 @@
   .ard-page .ard-jump__link { color: var(--ink) !important; font-size: 15px !important; line-height: 20px !important; font-weight: 700 !important; }
   .ard-page .ard-jump__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
 
-  /* On-Site and Off-Site side by side on lavender. Each opens with a drawing of where the ad shows, the video plays inside it */
+  /* On-Site and Off-Site side by side on lavender. Each opens with a drawing of where the ad shows, its video opens in the modal */
   .ard-page .ard-reach { padding: 64px 0 72px; }
   .ard-page .ard-reach__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   /* Each column is one card: the drawing is its top panel, the title, text and list sit under it inside the same card */
@@ -440,7 +462,7 @@
     color: var(--c) !important; font-size: 11px !important; line-height: 14px !important; font-weight: 800 !important; letter-spacing: .6px !important;
     text-transform: uppercase; white-space: nowrap;
   }
-  /* Drawings are calm line diagrams: grey page, pink only on the ad units. The video card in the text plays its video over the drawing */
+  /* Drawings are calm line diagrams: grey page, pink only on the ad units. The video card in the text opens its video in the modal */
   .ard-page .ard-scr { display: grid; align-content: start; gap: 7px; aspect-ratio: 16 / 9; padding: 9% 8%; border-radius: 10px; background: #F4F3F8; }
   .ard-page .ard-scr i { display: block; height: 8px; border-radius: 8px; background: #E4E2EC; }
   .ard-page .ard-scr i:first-child { width: 58%; height: 12px; margin-bottom: 4px; background: #DCD8EA; }
@@ -679,8 +701,8 @@
     </div>
     <div class="ard-vid ard-rise">
       <div class="ard-vid__frame">
-        <img src="https://media-cdn.hr.com/2026/adv-display-poster-hero.jpg" alt="" width="1120" height="700" />
-        <button class="ard-yt" type="button" data-yt="LvWE12U_L5o" aria-label="Play video: Display Ads">
+        <img src="https://media-cdn.hr.com/2026/display-ads-video-v1.page-poster-hero.jpg" alt="" width="1120" height="700" />
+        <button class="ard-yt" type="button" data-yt="zlGMIZe2J7k" aria-label="Play video: Display Ads">
           <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
         </button>
       </div>
@@ -745,8 +767,8 @@
 
     <article class="ard-side ard-side--off" id="database-retargeting-off-site" aria-labelledby="ard-side-2">
       <div class="ard-stage ard-stage--off">
-        <button class="ard-vbig" type="button" data-yt="LvWE12U_L5o" aria-label="Play video: HR.com Database Retargeting (Off-Site)">
-          <span class="ard-vcard__thumb" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-display-offsite.jpg" alt="" width="1120" height="630" loading="lazy" /><span class="ard-vcard__play"><svg width="14" height="15" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vbig__label">Watch the video</span></span>
+        <button class="ard-vbig" type="button" data-yt="zlGMIZe2J7k" aria-label="Play video: HR.com Database Retargeting (Off-Site)">
+          <span class="ard-vcard__thumb" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/display-ads-video-v1.page-poster-offsite.jpg" alt="" width="1120" height="630" loading="lazy" /><span class="ard-vcard__play"><svg width="14" height="15" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vbig__label">Watch the video</span></span>
         </button>
         <div class="ard-rt" aria-hidden="true">
           <svg class="ard-rt__svg" viewBox="0 0 520 112" aria-hidden="true">
@@ -886,6 +908,8 @@
   </div>
 </section>
 
+<!-- Video modal is built by the script below. The CMS editor strips <dialog> tags, so it is not in the markup -->
+
 <script>
   (function () {
     var page = document.querySelector('.ard-page[data-ard-tab="display-ads"]');
@@ -896,38 +920,46 @@
     page.classList.add('ard-js');
     requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
 
-    /* YouTube facade, swap the poster button for the player on click */
-    var yts = page.querySelectorAll('.ard-yt');
+    /* YouTube facade, the player loads in a centered modal on click and is removed on close so playback stops */
+    /* Built here, not in the markup, because the CMS editor strips <dialog> tags on save */
+    var vm = page.querySelector('dialog.ard-vm');
+    if (!vm) {
+      vm = document.createElement('dialog');
+      vm.className = 'ard-vm';
+      vm.setAttribute('aria-label', 'Video');
+      vm.innerHTML = '<button class="ard-vm__x" type="button" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11m0-11l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="ard-vm__box"></div>';
+      page.appendChild(vm);
+    }
+    var vmBox = vm.querySelector('.ard-vm__box');
+    var vmFrom = null;
+    var yts = page.querySelectorAll('.ard-yt, .ard-vcard, .ard-vbig');
+    function closeVideo() { if (vm.open) vm.close(); }
+    if (vm && typeof vm.showModal === 'function') {
+      vm.addEventListener('close', function () {
+        vmBox.innerHTML = '';
+        document.documentElement.style.overflow = '';
+        if (vmFrom) vmFrom.focus();
+      });
+      vm.querySelector('.ard-vm__x').addEventListener('click', closeVideo);
+      /* A click on the dark overlay (outside the player) closes the modal */
+      vm.addEventListener('click', function (e) { if (e.target === vm) closeVideo(); });
+    }
     for (var y = 0; y < yts.length; y++) {
       yts[y].addEventListener('click', function () {
+        var url = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+        var name = this.getAttribute('aria-label').replace('Play video: ', '');
+        if (!vm || typeof vm.showModal !== 'function') { window.open(url, '_blank', 'noopener'); return; }
         var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
-        frame.title = this.getAttribute('aria-label').replace('Play video: ', '');
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.src = url;
+        frame.title = name;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         frame.allowFullscreen = true;
-        var box = this.closest('.ard-vid, .ard-side');
-        if (box) box.classList.add('is-playing');
-        this.parentNode.replaceChild(frame, this);
-        frame.focus();
-      });
-    }
-
-    /* Row videos: the video card or the large thumbnail plays its video over the row's visual */
-    var plays = page.querySelectorAll('.ard-vcard, .ard-vbig');
-    for (var v = 0; v < plays.length; v++) {
-      plays[v].addEventListener('click', function () {
-        var stage = this.closest('.ard-side').querySelector('.ard-stage');
-        var box = stage.querySelector('.ard-stage__vid');
-        if (!box) { box = document.createElement('div'); box.className = 'ard-stage__vid'; stage.appendChild(box); }
-        var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
-        frame.title = this.getAttribute('aria-label').replace('Play video: ', '');
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        frame.allowFullscreen = true;
-        box.innerHTML = '';
-        box.appendChild(frame);
-        stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        frame.focus();
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        vmBox.appendChild(frame);
+        vm.setAttribute('aria-label', name);
+        vmFrom = this;
+        document.documentElement.style.overflow = 'hidden';
+        vm.showModal();
       });
     }
 
@@ -1015,7 +1047,7 @@
       },
       "video": [
         {
-          "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-LvWE12U_L5o"
+          "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-zlGMIZe2J7k"
         },
         {
           "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-CioD9BxBcys"
@@ -1072,14 +1104,14 @@
     },
     {
       "@type": "VideoObject",
-      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-LvWE12U_L5o",
-      "name": "HR Solution Providers: Leverage Ad Retargeting in the HR.com Online Community",
-      "description": "Don’t settle for lousy shopper experiences or wasted marketing dollars.",
-      "uploadDate": "2022-05-25T13:26:02-07:00",
-      "duration": "PT1M6S",
-      "thumbnailUrl": "https://i.ytimg.com/vi/LvWE12U_L5o/hqdefault.jpg",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/LvWE12U_L5o",
-      "contentUrl": "https://www.youtube.com/watch?v=LvWE12U_L5o",
+      "@id": "https://www.hr.com/en/about_us/advertise/online-advertising_joer9swu.html#video-zlGMIZe2J7k",
+      "name": "HR.com Display & Retargeting Advertising: Keeping Your Brand Top of Mind",
+      "description": "Wouldn't it be nice to be on your potential clients' minds 24/7?",
+      "uploadDate": "2026-12-18",
+      "duration": "PT52S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/zlGMIZe2J7k/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/zlGMIZe2J7k",
+      "contentUrl": "https://www.youtube.com/watch?v=zlGMIZe2J7k",
       "publisher": {
         "@id": "https://www.hr.com/#organization"
       }

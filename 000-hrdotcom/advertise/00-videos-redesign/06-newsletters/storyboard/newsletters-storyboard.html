@@ -1,0 +1,922 @@
+<title>Newsletters Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=block">
+<style>
+/* Layout: a production storyboard sheet. Header with the run sheet, a proportional timeline, a two-column grid of 16:9 stills with their notes, then open items. Colors follow the redesigned Display Ads page (magenta channel). */
+:root {
+  --bg: #F4F2FA;
+  --surface: #FFFFFF;
+  --ink: #16133A;
+  --muted: #4E4A66;
+  --line: #E6E5EE;
+  --accent: #367F28;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #EEF7E1;
+  --navy: #17153B;
+  --flag-bg: #FFF3D6;
+  --flag-ink: #6E4700;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1326; --surface: #17203A; --ink: #F1EFFA; --muted: #C9C6E4; --line: #2A3558;
+    --accent: #94C83D; --accent-ink: #0E1326; --accent-soft: #1E3A14; --navy: #0B0A1E; --flag-bg: #3A2E0E; --flag-ink: #FDD27A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1326; --surface: #17203A; --ink: #F1EFFA; --muted: #C9C6E4; --line: #2A3558;
+  --accent: #94C83D; --accent-ink: #0E1326; --accent-soft: #1E3A14; --navy: #0B0A1E; --flag-bg: #3A2E0E; --flag-ink: #FDD27A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; padding-inline: 16px; padding-block: 28px 56px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: #EF4A3D; } .dots i:nth-child(2) { background: #FDB414; } .dots i:nth-child(3) { background: #94C83D; } .dots i:nth-child(4) { background: #4AC4D6; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 10px 0 0; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.lede { margin: 12px 0 0; max-width: 70ch; color: var(--muted); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.facts li { padding: 6px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.facts b { color: var(--accent); font-weight: 800; }
+
+/* timeline */
+.tl { display: grid; gap: 8px; }
+.tl__bar { display: flex; height: 44px; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.tl__seg { position: relative; display: grid; place-items: center; min-width: 0; color: #fff; font-size: 12px; font-weight: 800; text-decoration: none; border-right: 2px solid var(--bg); font-variant-numeric: tabular-nums; }
+.tl__seg:last-child { border-right: 0; }
+.tl__seg:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.tl__scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tl__key { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.tl__key span { display: inline-flex; align-items: center; gap: 6px; }
+.tl__key i { width: 12px; height: 12px; border-radius: 4px; display: block; }
+
+/* beats */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.beat { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -36px rgba(22, 19, 58, .45); overflow: hidden; scroll-margin-top: 16px; }
+.still { position: relative; margin: 0; background: #17153B; }
+.still canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.meta { display: grid; gap: 14px; padding: 18px 20px 22px; min-width: 0; }
+.meta__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+.meta h2 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800; flex: 1 1 auto; min-width: 0; }
+.time { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+dl { display: grid; gap: 10px; margin: 0; }
+dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 520px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+dt { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding-top: 2px; }
+dd { margin: 0; min-width: 0; }
+dd.vo { font-weight: 600; }
+dd.vo q { quotes: "\201C" "\201D"; }
+dd.cast { padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 14px; }
+.flag { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 6px; background: var(--flag-bg); color: var(--flag-ink); font-size: 12px; font-weight: 800; }
+
+/* open items */
+.panel { background: var(--surface); border-radius: 20px; box-shadow: 0 0 0 1px var(--line); padding: 24px clamp(18px, 3vw, 32px); display: grid; gap: 14px; }
+.panel h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.panel ol, .panel ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 86ch; }
+.panel li::marker { color: var(--accent); font-weight: 800; }
+.panel strong { font-weight: 800; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 980px) { .two { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+</style>
+
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>HR.com advertiser videos · Video 6 of 6</p>
+    <h1>Newsletters video storyboard</h1>
+    <p class="lede">Twelve beats for the new General Ebulletin and Targeted Newsletters explainer. There's no current video, so this one is new. It uses the same house style as Videos 1 to 5: light Clean Tech scenes in page 7's green, navy for the open and the close, and the same end card. Real people come first: seven of the twelve beats carry licensed stock clips of HR professionals. The drawn parts come from page 7 itself, mainly its drawn newsletter issue with the numbered Premium Ad slot and Featured Article band. Each still shows the end of its beat. The voiceover is your approved script, word for word.</p>
+    <ul class="facts">
+      <li>Length <b id="len">about 1:20</b> (estimate)</li>
+      <li><b>12</b> beats</li>
+      <li>VO <b>Emma Johnson</b>, 175 words</li>
+      <li><b>10</b> stock clips of real people</li>
+      <li><b>1920×1080</b>, 30 fps, MP4 for YouTube</li>
+      <li>Captions as a separate <b>.srt</b></li>
+    </ul>
+  </header>
+
+  <section class="tl" aria-label="Timeline">
+    <div class="tl__bar" id="tlbar"></div>
+    <div class="tl__scale"><span>0:00</span><span>0:20</span><span>0:40</span><span>1:00</span><span id="tlend">1:20</span></div>
+    <div class="tl__key"><span><i style="background:#17153B"></i>Navy scene</span><span><i style="background:#5B2EE0"></i>Real people (stock clips)</span><span><i style="background:#367F28"></i>Newsletter and topics (drawn)</span></div>
+  </section>
+
+  <section class="grid" id="beats" aria-label="Storyboard panels"></section>
+
+  <div class="two">
+    <section class="panel" aria-labelledby="flags-title">
+      <h2 id="flags-title">Decisions and notes</h2>
+      <ol>
+        <li><strong>Script = the approved text you sent on Dec 18.</strong> It differs from the brief copy saved on Dec 7 in two places: "active <em>HR</em> community engagement" and "featured content <em>placement</em>" (the brief said "placements"). The VO follows your version.</li>
+        <li><strong>Numbers:</strong> only the script's 500,000+ and 25 years. Both match page 7 (Scale: "Access 500,000+ engaged HR practitioners", Trust: "over 25 years"). Emma says "five hundred thousand plus" and "twenty-five".</li>
+        <li><strong>Real people first.</strong> The faceless figures in the stills are placeholders, and a small camera badge marks each stock-clip slot. Each one becomes a licensed Freepik clip of real footage (not AI), with a mixed cast and a frame-by-frame wardrobe check. Six community clips are reused as the round faces and the reader mosaic, so that's 10 clips in all.</li>
+        <li><strong>Drawings only where they explain better:</strong> the crowded digital landscape in the open, and the newsletter itself. The newsletter is page 7's drawn issue: masthead, four-color rule, the Premium Ad slot (1) and the Featured Article band (2). The green "your message" card has no words, so it reads as any advertiser's ad.</li>
+        <li><strong>Words.</strong> Every VO word comes from the script. On screen you'll see script phrases plus page 7's own words: "Newsletters by HR.com" (the H1, used as the eyebrow on the open and the end card), the seven newsletter names (beat 4) and the "Premium Ad" / "Featured Article" labels with their numbers (beat 9). The only numbers on screen are the script's.</li>
+        <li><strong>No testimonial.</strong> The script has none, so the page's reader quotes are not used.</li>
+        <li><strong>Where the video goes:</strong> page 7 has no video today. After the video is done, I'd suggest turning the hero photo into the video poster with the play button, as on pages 4 to 6. That's your call, later.</li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="next-title">
+      <h2 id="next-title">After your OK</h2>
+      <ol>
+        <li>Record the full VO with Emma Johnson and check every word with Whisper.</li>
+        <li>Pick and license the 10 stock clips (wardrobe checked frame by frame), and extract their frames.</li>
+        <li>Build the animation from this page's drawing code, timed to the VO words.</li>
+        <li>Add a music bed and UI sound effects, then mix and render the 1080p MP4 with stems, .srt captions, YouTube chapters, thumbnail and page poster.</li>
+        <li>Add the video to page 7 (placement to agree).</li>
+      </ol>
+      <h2>Style in one line</h2>
+      <ul>
+        <li>Same as Videos 1 to 5: Plus Jakarta Sans, cool mist and white cards, newsletters green <span style="white-space:nowrap">#367F28 / #94C83D</span> with violet and the brand four-dot colors, and navy for the open and the end card.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+
+<script>
+// =====================================================================================================
+// Storyboard stills for Video 6 (Newsletters). Every scene is a pure function of local time (seconds from
+// the beat's start), so the build reuses these functions as they are. Canvas is 1280x720 (render scales to 1080p).
+// The UI kit and backgrounds are copied from the Video 5 storyboard and recolored to the newsletters green channel.
+// =====================================================================================================
+const W = 1280, H = 720;
+const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, u) => a + (b - a) * u;
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const ez = {
+  in3: (u) => u * u * u,
+  out3: (u) => 1 - Math.pow(1 - u, 3),
+  inout3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  outExpo: (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
+  back: (u, s = 1.7) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2)),
+};
+const rng = (seed) => { let a = [...String(seed)].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0, 2166136261); return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+// Newsletters page tokens (000-advertise-redesign/pages/07-hr-excellence-newsletters.html): channel 367F28 (text) / 94C83D (decor), tint EEF7E1
+const C = {
+  mist: '#F4F2FA', paper: '#FFFFFF', ink: '#16133A', navy: '#17153B', navy2: '#221A4A', mute: '#4E4A66', faint: '#8F8AA8', line: '#E6E5EE',
+  c: '#367F28', cb: '#94C83D', lav: '#C5E88A', tint: '#EEF7E1', card: '#F8F6FB', onNavy: '#C9C6E4', violet: '#5B2EE0',
+  red: '#EF4A3D', amber: '#FDB414', green: '#94C83D', cyan: '#4AC4D6', ok: '#1F9D55', okSoft: '#E3F5EA', pink: '#E51069',
+};
+const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+const HEAD = (px, w = 800) => `${w} ${px}px ${FONT}`;
+const ITAL = (px, w = 800) => `italic ${w} ${px}px ${FONT}`;
+const BRAND4 = [C.red, C.amber, C.green, C.cyan];
+
+// ---------- UI kit (Clean Tech helpers, recolored) ----------
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const textW = (c, s, font) => { c.save(); c.font = font; c.letterSpacing = '0px'; const w = c.measureText(s).width; c.restore(); return w; };
+const pxOf = (font) => parseFloat(/(\d+)px/.exec(font)[1]);
+function rise(c, s, x, y, font, color, t0, t, o = {}) {
+  const w = textW(c, s, font); if (t < t0) return w;
+  const px = pxOf(font), e = ez.outExpo(span(t, t0, t0 + (o.dur || 0.5)));
+  c.save(); c.beginPath(); c.rect(x - 14, y - px * 1.02, w + 28, px * 1.36); c.clip();
+  c.globalAlpha *= Math.min(1, e * 1.6) * (o.alpha == null ? 1 : o.alpha); c.font = font; c.letterSpacing = '0px'; c.fillStyle = color; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillText(s, x, y + (1 - e) * px * 0.9); c.restore(); return w;
+}
+function pillBehind(c, box, font, p, color, pad = 16) {
+  if (p <= 0) return; const px = pxOf(font); c.save(); c.fillStyle = color; rr(c, box.x - pad, box.y - px * 0.9, (box.w + pad * 2) * ez.outExpo(p), px * 1.16, px * 0.28); c.fill(); c.restore();
+}
+// words: [[text, t0, color?]]; o.pill = { i0, i1, t0, color }
+function riseLine(c, words, x, y, font, color, t, o = {}) {
+  // a pill gets its own padding as extra room around its words, so it never touches the neighbours
+  const pp = o.pill ? (o.pill.pad || 16) : 0, gap = (i) => (o.pill && (i === o.pill.i0 || i === o.pill.i1 + 1) ? pp : 0);
+  const sp = textW(c, ' ', font), ws = words.map((w) => textW(c, w[0], font)), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1) + words.reduce((a, _, i) => a + (i ? gap(i) : 0), 0);
+  let cx = o.align === 'center' ? x - tot / 2 : x; const boxes = [];
+  words.forEach((w, i) => { if (i) cx += gap(i); boxes.push({ x: cx, w: ws[i], y }); cx += ws[i] + sp; });
+  let p = 0;
+  if (o.pill) { const P = o.pill; p = span(t, P.t0, P.t0 + 0.4); if (p > 0) { const b0 = boxes[P.i0], b1 = boxes[P.i1]; pillBehind(c, { x: b0.x, w: b1.x + b1.w - b0.x, y }, font, p, P.color || C.c, P.pad || 16); } }
+  words.forEach(([s, t0, col], i) => { let cc = col || color; if (o.pill && i >= o.pill.i0 && i <= o.pill.i1 && p > 0.5) cc = o.pill.ink || '#fff'; rise(c, s, boxes[i].x, y, font, cc, t0, t, { alpha: o.alpha }); });
+  return boxes;
+}
+const typed = (full, t, a, b) => full.slice(0, Math.floor(full.length * span(t, a, b)));
+function softCard(c, x, y, w, h, r, o = {}) {
+  c.save(); c.shadowColor = o.shadow || 'rgba(22,19,58,0.12)'; c.shadowBlur = o.blur == null ? 44 : o.blur; c.shadowOffsetY = o.offY == null ? 16 : o.offY;
+  c.fillStyle = o.fill || C.paper; rr(c, x, y, w, h, r); c.fill(); c.restore();
+  if (o.border !== false) { c.save(); c.strokeStyle = o.border || 'rgba(22,19,58,0.08)'; c.lineWidth = 1.5; rr(c, x, y, w, h, r); c.stroke(); c.restore(); }
+}
+function label(c, s, x, y, px, color, align = 'left', alpha = 1) {
+  if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; c.font = HEAD(px, 800); c.letterSpacing = Math.round(px * 0.16) + 'px'; c.fillStyle = color; c.textAlign = align; c.fillText(s.toUpperCase(), x, y); c.restore();
+}
+// the brand four-dot mark before an eyebrow label
+function eyebrow(c, text, x, y, px, color, alpha = 1, align = 'left') {
+  if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; c.font = HEAD(px, 800); c.letterSpacing = Math.round(px * 0.18) + 'px';
+  const s = text.toUpperCase(), tw = c.measureText(s).width, r = px * 0.3, gap = px * 0.82, dw = gap * 3 + r * 2, total = dw + px * 0.7 + tw;
+  const x0 = align === 'center' ? x - total / 2 : x;
+  BRAND4.forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(x0 + r + i * gap, y - px * 0.36, r, 0, 7); c.fill(); });
+  c.fillStyle = color; c.textAlign = 'left'; c.fillText(s, x0 + dw + px * 0.7, y); c.restore();
+}
+function checkMark(c, x, y, r, p, fill = C.ok) {
+  if (p <= 0) return; const s = ez.back(clamp(p), 2.2); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = fill; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.24; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-r * 0.42, 0.02 * r); c.lineTo(-r * 0.1, r * 0.32); c.lineTo(r * 0.45, -r * 0.3); c.stroke(); c.restore();
+}
+function cursorArrow(c, x, y, s = 1.4) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 6; c.shadowOffsetY = 2;
+  c.fillStyle = '#111'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 22); c.lineTo(5.5, 17); c.lineTo(9.5, 26); c.lineTo(13, 24.5); c.lineTo(9, 15.5); c.lineTo(16, 15.5); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.stroke(); c.restore();
+}
+function chip(c, s, x, y, px, bg, fg, padX = 16, h = px * 2) {
+  const w = textW(c, s, HEAD(px, 800)) + padX * 2; c.save(); c.fillStyle = bg; rr(c, x, y, w, h, h / 2); c.fill(); c.font = HEAD(px, 800); c.fillStyle = fg; c.textBaseline = 'middle'; c.fillText(s, x + padX, y + h / 2 + px * 0.04); c.restore(); return w;
+}
+function avatar(c, x, y, r, ini, bg, fg, ring = '#fff') {
+  c.save(); c.fillStyle = bg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.lineWidth = Math.max(2, r * 0.1); c.strokeStyle = ring; c.stroke();
+  c.fillStyle = fg; c.font = HEAD(Math.round(r * 0.68), 800); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ini, x, y + r * 0.05); c.restore();
+}
+const AVP = [['JM', C.violet, '#fff'], ['AR', C.cyan, C.ink], ['KL', C.amber, C.ink], ['SP', C.red, '#fff'], ['DN', C.green, C.ink], ['TV', C.c, '#fff']];
+function personIcon(c, cx, cy, s, col) {
+  c.fillStyle = col; c.beginPath(); c.arc(cx, cy - s * 0.2, s * 0.17, 0, 7); c.fill();
+  rr(c, cx - s * 0.27, cy + s * 0.02, s * 0.54, s * 0.4, [s * 0.2, s * 0.2, s * 0.05, s * 0.05]); c.fill();
+}
+// drawn portrait placeholder (the build may swap in a stock photo)
+function drawPerson(c, x, y, r) {
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#E4DCFF'; c.fill(); c.clip();
+  c.fillStyle = C.c; c.beginPath(); c.ellipse(x, y + r * 0.98, r * 0.74, r * 0.55, 0, 0, 7); c.fill();
+  c.fillStyle = '#7A4A2E'; rr(c, x - r * 0.12, y + r * 0.1, r * 0.24, r * 0.32, r * 0.08); c.fill();
+  c.beginPath(); c.ellipse(x, y - r * 0.1, r * 0.3, r * 0.36, 0, 0, 7); c.fill();
+  c.fillStyle = '#24160F'; c.beginPath(); c.ellipse(x, y - r * 0.3, r * 0.36, r * 0.26, 0, Math.PI, 0); c.fill();
+  [[-0.3, -0.18], [0.3, -0.18], [-0.18, -0.5], [0.12, -0.52]].forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx * r, y + dy * r, r * 0.13, 0, 7); c.fill(); });
+  c.fillStyle = '#fff'; rr(c, x - r * 0.16, y + r * 0.44, r * 0.32, r * 0.1, r * 0.05); c.fill();
+  c.restore(); c.save(); c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.restore();
+}
+// the "Your slides" thumbnail from the page's dashboard mockup
+function drawSlide(c, x, y, w, h, o = {}) {
+  c.save(); rr(c, x, y, w, h, o.r || 16); c.clip();
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#2A1F6E'); g.addColorStop(1, C.c); c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.globalAlpha = 0.22; c.fillStyle = C.cyan; c.beginPath(); c.arc(x + w * 0.9, y + h * 0.08, h * 0.5, 0, 7); c.fill();
+  c.fillStyle = C.pink; c.globalAlpha = 0.16; c.beginPath(); c.arc(x + w * 0.05, y + h * 1.05, h * 0.42, 0, 7); c.fill(); c.globalAlpha = 1;
+  if (o.tag) label(c, o.tag, x + w * 0.07, y + h * 0.24, Math.max(16, Math.round(h * 0.09)), 'rgba(255,255,255,0.85)');
+  const by = y + h * (o.tag ? 0.42 : 0.26);
+  c.fillStyle = 'rgba(255,255,255,0.9)'; rr(c, x + w * 0.07, by, w * 0.62, h * 0.07, h * 0.035); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.45)'; rr(c, x + w * 0.07, by + h * 0.13, w * 0.4, h * 0.07, h * 0.035); c.fill();
+  const px = Math.max(14, Math.round(h * 0.085)), lw = textW(c, 'Your logo', HEAD(px, 800)) + px * 1.2, lh = px * 1.7;
+  c.fillStyle = '#fff'; rr(c, x + w - lw - w * 0.04, y + h - lh - h * 0.07, lw, lh, 8); c.fill();
+  c.font = HEAD(px, 800); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText('Your logo', x + w - lw - w * 0.04 + px * 0.6, y + h - lh / 2 - h * 0.07 + 1);
+  c.restore();
+}
+const bez = (p0, p1, p2, p3, u) => { const v = 1 - u; return [v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0], v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]]; };
+function dashedPath(c, pts, p, t, col = 'rgba(54,127,40,0.5)') {
+  if (p <= 0) return; const m = Math.max(2, Math.ceil(pts.length * p));
+  c.save(); c.strokeStyle = col; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([2, 11]); c.lineDashOffset = -t * 40;
+  c.beginPath(); pts.slice(0, m).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();
+}
+function travelDot(c, [x, y], col = C.c) {
+  const g = c.createRadialGradient(x, y, 0, x, y, 30); g.addColorStop(0, 'rgba(148,200,61,0.45)'); g.addColorStop(1, 'rgba(148,200,61,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 30, 0, 7); c.fill();
+  c.fillStyle = col; c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill();
+}
+const gradH = (c, x0, x1, a, b) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+
+// ---------- backgrounds ----------
+function bgLight(c, t) {
+  c.fillStyle = C.mist; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(1090 + Math.sin(t * 0.3) * 60, 70, 0, 1090, 70, 760); g.addColorStop(0, 'rgba(148,200,61,0.17)'); g.addColorStop(1, 'rgba(148,200,61,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(150, 690, 0, 150, 690, 620); g2.addColorStop(0, 'rgba(91,46,224,0.07)'); g2.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(22,19,58,0.075)'; const off = (t * 6) % 32;
+  for (let y = 16; y < H; y += 32) for (let x = 16 - off; x < W; x += 32) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+}
+function bgNavy(c, t) {
+  c.fillStyle = C.navy; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(640 + Math.sin(t * 0.25) * 80, -40, 0, 640, -40, 900); g.addColorStop(0, 'rgba(91,46,224,0.55)'); g.addColorStop(1, 'rgba(91,46,224,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(1180, 720, 0, 1180, 720, 560); g2.addColorStop(0, 'rgba(148,200,61,0.16)'); g2.addColorStop(1, 'rgba(148,200,61,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  const g3 = c.createRadialGradient(60, 720, 0, 60, 720, 620); g3.addColorStop(0, 'rgba(148,200,61,0.24)'); g3.addColorStop(1, 'rgba(148,200,61,0)'); c.fillStyle = g3; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,255,0.055)'; const off = (t * 6) % 32;
+  for (let y = 16; y < H; y += 32) for (let x = 16 - off; x < W; x += 32) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+}
+function vignette(c, dark) {
+  const v = c.createRadialGradient(640, 360, 380, 640, 360, 820); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, dark ? 'rgba(0,0,0,0.28)' : 'rgba(22,19,58,0.07)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+// gentle push-in over the beat
+function cam(c, t, dur) { const z = 1 + 0.025 * ez.inout3(span(t, 0, dur)); c.translate(640, 360); c.scale(z, z); c.translate(-640, -360); }
+
+function track(K, t) {
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t <= b[0]) { const e = ez.inout3((t - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], e)); } }
+  return K[K.length - 1].slice(1);
+}
+// placeholder for a licensed stock clip in a rounded card (the build draws the footage frames here)
+function footage(c, x, y, w, h, o = {}) {
+  c.save(); rr(c, x, y, w, h, o.r || 18); c.clip();
+  const g = c.createLinearGradient(x, y, x, y + h); g.addColorStop(0, o.top || '#F3FAE8'); g.addColorStop(1, o.bot || '#DDEFBF'); c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.fillStyle = 'rgba(255,255,255,0.4)'; rr(c, x + w * 0.66, y + h * 0.1, w * 0.26, h * 0.48, 10); c.fill();
+  c.fillStyle = 'rgba(91,46,224,0.10)'; rr(c, x + w * 0.06, y + h * 0.16, w * 0.2, h * 0.3, 8); c.fill();
+  const cx = x + w * (o.px || 0.44), s = h * 0.92, by = y + h;
+  c.fillStyle = o.shirt || C.c; c.beginPath(); c.ellipse(cx, by + s * 0.05, s * 0.34, s * 0.3, 0, Math.PI, 0); c.fill();
+  c.fillStyle = o.skin || '#B07A55'; rr(c, cx - s * 0.06, by - s * 0.36, s * 0.12, s * 0.13, 6); c.fill();
+  c.beginPath(); c.ellipse(cx, by - s * 0.47, s * 0.13, s * 0.16, 0, 0, 7); c.fill();
+  c.fillStyle = o.hair || '#2A1A12'; c.beginPath(); c.ellipse(cx, by - s * 0.55, s * 0.145, s * 0.1, 0, Math.PI, 0); c.fill();
+  if (o.long) { rr(c, cx - s * 0.155, by - s * 0.57, s * 0.06, s * 0.3, 8); c.fill(); rr(c, cx + s * 0.095, by - s * 0.57, s * 0.06, s * 0.3, 8); c.fill(); }
+  if (o.bar !== false) { c.fillStyle = 'rgba(22,19,58,0.28)'; rr(c, x + 16, y + h - 20, w - 32, 6, 3); c.fill(); c.fillStyle = '#fff'; rr(c, x + 16, y + h - 20, Math.max(6, (w - 32) * (o.prog == null ? 0.35 : o.prog)), 6, 3); c.fill(); }
+  c.restore();
+}
+function targetIcon(c, x, y, r, p = 1) {
+  [[1, C.tint], [0.7, '#D6EDB2'], [0.42, C.lav], [0.16, C.c]].forEach(([k, col], i) => { const s = ez.out3(clamp(p * 1.6 - i * 0.2)); c.fillStyle = col; c.beginPath(); c.arc(x, y, r * k * s, 0, 7); c.fill(); });
+}
+function sparkle(c, x, y, r, p, col = '#fff') {
+  if (p <= 0) return; const s = ez.back(clamp(p), 2.4) * (1 - 0.25 * clamp(p - 1)); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col;
+  c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * 0.12, -r * 0.12, r, 0); c.quadraticCurveTo(r * 0.12, r * 0.12, 0, r); c.quadraticCurveTo(-r * 0.12, r * 0.12, -r, 0); c.quadraticCurveTo(-r * 0.12, -r * 0.12, 0, -r); c.fill(); c.restore();
+}
+const bars = (c, x, y, ws, col = '#D6EDB2', h = 12, gap = 20) => ws.forEach((w, i) => { c.fillStyle = i ? '#EEECF4' : col; rr(c, x, y + i * gap, w, h, h / 2); c.fill(); });
+const line = (n) => Array.from({ length: 30 }, (_, k) => n(k / 29));
+
+// ---------- helpers from Video 4 ----------
+const COOL = (c, x0, x1) => gradH(c, x0, x1, C.c, C.violet); // gradient word on light scenes
+const NAVYG = (c, x0, x1) => gradH(c, x0, x1, '#C5E88A', '#B9A4FF'); // gradient word on navy
+// estimated VO time of word i in a beat (about 2.7 words a second); the build swaps these for the real word times
+const wd = (i, s = 0.3) => s + i * 0.37;
+// cast for the clip placeholders: [skin, hair]
+const SK = { a: ['#8D5A3B', '#1E120C'], b: ['#E8C2A0', '#5A3B22'], c: ['#D9A878', '#141414'], d: ['#B98563', '#2A1A12'], e: ['#EAC7AA', '#B9B4AE'] };
+const SH = { navy: '#22305A', teal: '#0A7F8B', violet: '#5B2EE0', sand: '#C9B79A', wine: '#8A2E3B', sky: '#5E8FB8' };
+const pp = (x, k, sk, shirt, long = 0) => [x, k, SK[sk][0], SK[sk][1], shirt, long];
+// stock clip slot: o.ppl = placeholder figures; the build draws the licensed footage frames in this same rounded card
+function clip(c, x, y, w, h, o = {}) {
+  c.save(); rr(c, x, y, w, h, o.r || 18); c.clip();
+  const g = c.createLinearGradient(x, y, x, y + h); g.addColorStop(0, o.top || '#F3FAE8'); g.addColorStop(1, o.bot || '#DDEFBF'); c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.fillStyle = 'rgba(255,255,255,0.55)'; rr(c, x + w * 0.62, y + h * 0.08, w * 0.3, h * 0.46, 10); c.fill();
+  c.fillStyle = 'rgba(54,127,40,0.12)'; rr(c, x + w * 0.06, y + h * 0.14, w * 0.22, h * 0.28, 8); c.fill();
+  (o.ppl || [pp(0.5, 1, 'd', SH.teal)]).forEach(([px, k, skin, hair, shirt, long]) => {
+    const cx = x + w * px, s = h * 0.9 * k, by = y + h;
+    c.fillStyle = shirt; c.beginPath(); c.ellipse(cx, by + s * 0.05, s * 0.34, s * 0.3, 0, Math.PI, 0); c.fill();
+    c.fillStyle = skin; rr(c, cx - s * 0.06, by - s * 0.36, s * 0.12, s * 0.13, 6); c.fill();
+    c.beginPath(); c.ellipse(cx, by - s * 0.47, s * 0.13, s * 0.16, 0, 0, 7); c.fill();
+    c.fillStyle = hair; c.beginPath(); c.ellipse(cx, by - s * 0.55, s * 0.145, s * 0.1, 0, Math.PI, 0); c.fill();
+    if (long) { rr(c, cx - s * 0.155, by - s * 0.57, s * 0.06, s * 0.3, 8); c.fill(); rr(c, cx + s * 0.095, by - s * 0.57, s * 0.06, s * 0.3, 8); c.fill(); }
+  });
+  if (o.bar) { c.fillStyle = 'rgba(22,19,58,0.28)'; rr(c, x + 16, y + h - 20, w - 32, 6, 3); c.fill(); c.fillStyle = '#fff'; rr(c, x + 16, y + h - 20, (w - 32) * o.bar, 6, 3); c.fill(); }
+  c.restore();
+  // camera badge: marks a licensed stock clip slot (storyboard only)
+  if (o.badge !== false) { const bx = x + w - 46, by = y + 14; c.save(); c.fillStyle = 'rgba(22,19,58,0.72)'; rr(c, bx, by, 32, 24, 7); c.fill(); c.fillStyle = '#fff'; rr(c, bx + 6, by + 7, 13, 10, 2); c.fill(); c.beginPath(); c.moveTo(bx + 20, by + 12); c.lineTo(bx + 27, by + 7); c.lineTo(bx + 27, by + 17); c.closePath(); c.fill(); c.restore(); }
+}
+// a real cover or page as a sheet of paper centred at cx,cy, width w, rotated deg
+function paper(c, im, cx, cy, w, deg = 0, o = {}) {
+  const h = im ? (w * im.height) / im.width : w * 1.29;
+  c.save(); c.translate(cx, cy); c.rotate((deg * Math.PI) / 180); if (o.s != null) c.scale(o.s, o.s);
+  c.shadowColor = 'rgba(22,19,58,0.24)'; c.shadowBlur = o.blur || 34; c.shadowOffsetY = 14; c.fillStyle = '#fff'; c.fillRect(-w / 2, -h / 2, w, h); c.shadowColor = 'transparent';
+  if (im) c.drawImage(im, -w / 2, -h / 2, w, h); c.strokeStyle = 'rgba(22,19,58,0.10)'; c.lineWidth = 1; c.strokeRect(-w / 2, -h / 2, w, h);
+  c.restore(); return h;
+}
+function imgCover(c, im, x, y, w, h, r = 0, fy = 0.5) {
+  c.save(); if (r) { rr(c, x, y, w, h, r); c.clip(); }
+  if (im) { const s = Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s; c.drawImage(im, x + (w - iw) / 2, y + (h - ih) * fy, iw, ih); } else { c.fillStyle = '#E6E3EF'; c.fillRect(x, y, w, h); }
+  c.restore();
+}
+const HRLOGO = (c, L, cx, cy, h) => { if (L && L.logo) { const w = (h * 1560) / 680; c.drawImage(L.logo, 60, 110, 1560, 680, cx - w / 2, cy - h / 2, w, h); } };
+const RILOGO = (c, L, cx, cy, h) => { if (L && L.hrri) { const w = (h * L.hrri.width) / L.hrri.height; c.drawImage(L.hrri, cx - w / 2, cy - h / 2, w, h); } };
+// white tile with the HR.com and hr.research Institute logos (end card, Elevate beat)
+function logoPair(c, L, cx, cy, w = 460, h = 124) {
+  c.save(); c.fillStyle = '#fff'; rr(c, cx - w / 2, cy - h / 2, w, h, 20); c.fill();
+  HRLOGO(c, L, cx - w * 0.25, cy, h * 0.58); c.fillStyle = '#E6E5EE'; c.fillRect(cx - 1, cy - h * 0.3, 2, h * 0.6); RILOGO(c, L, cx + w * 0.25, cy, h * 0.74); c.restore();
+}
+function browser(c, x, y, w, h, im, o = {}) {
+  softCard(c, x, y, w, h, 18, { blur: 50, offY: 20 });
+  c.save(); rr(c, x, y, w, h, 18); c.clip();
+  c.fillStyle = '#F4F6F8'; c.fillRect(x, y, w, 38); [C.red, C.amber, C.green].forEach((cc, i) => { c.fillStyle = cc; c.beginPath(); c.arc(x + 22 + i * 18, y + 19, 5.5, 0, 7); c.fill(); });
+  c.fillStyle = '#fff'; rr(c, x + 90, y + 9, w * 0.5, 20, 10); c.fill();
+  if (im) { const s = w / im.width; c.drawImage(im, x, y + 38 - (o.scroll || 0), w, im.height * s); }
+  c.restore();
+}
+function meter(c, x, y, lvl, p = 1, on = C.c) { for (let i = 0; i < 4; i++) { const h = 10 + i * 7, lit = i < lvl * p - 0.01; c.fillStyle = lit ? on : '#E6E3EF'; rr(c, x + i * 13, y - h, 9, h, 3); c.fill(); } }
+function cylinder(c, x, y, w, h, col, top) {
+  c.save(); c.fillStyle = col; c.beginPath(); c.ellipse(x, y + h, w / 2, w * 0.16, 0, 0, Math.PI); c.lineTo(x - w / 2, y); c.ellipse(x, y, w / 2, w * 0.16, 0, Math.PI, 0, true); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 3; [0.33, 0.66].forEach((f) => { c.beginPath(); c.ellipse(x, y + h * f, w / 2, w * 0.16, 0, 0, Math.PI); c.stroke(); });
+  c.fillStyle = top; c.beginPath(); c.ellipse(x, y, w / 2, w * 0.16, 0, 0, 7); c.fill(); c.restore();
+}
+// scalloped teal seal with a check (credibility / validated)
+function seal(c, x, y, r, p, col = C.c) {
+  const s = ez.back(clamp(p), 2); if (s <= 0) return; c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-0.15 * (1 - clamp(p)));
+  c.fillStyle = col; c.beginPath(); for (let i = 0; i < 28; i++) { const A = (i / 28) * Math.PI * 2, R = i % 2 ? r * 0.88 : r; c.lineTo(Math.cos(A) * R, Math.sin(A) * R); } c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, r * 0.7, 0, 7); c.stroke();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.16; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-r * 0.32, 0); c.lineTo(-r * 0.08, r * 0.24); c.lineTo(r * 0.36, -r * 0.24); c.stroke(); c.restore();
+}
+// a numbered or labelled step card frame; returns entrance k (0..1) and leaves the context translated for the caller
+function stepCard(c, x, y, w, h, t0, t, n) {
+  const k = ez.outExpo(span(t, t0 - 0.2, t0 + 0.4)); if (k <= 0) return 0;
+  c.save(); c.globalAlpha = k; c.translate(0, (1 - k) * 40); softCard(c, x, y, w, h, 24);
+  if (n) { c.fillStyle = C.c; c.beginPath(); c.arc(x + 46, y + 48, 24, 0, 7); c.fill(); c.font = HEAD(22, 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n), x + 46, y + 49); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
+  return k;
+}
+function gradWord(c, s, x, y, font, fill) { c.save(); c.font = font; c.letterSpacing = '0px'; c.fillStyle = fill; c.fillText(s, x, y); c.restore(); }
+// sweep a gradient fill across words already set by riseLine (boxes), left to right over p
+function sweep(c, boxes, words, y, font, p, fillFn) {
+  if (p <= 0) return; const x0 = boxes[0].x, x1 = boxes[boxes.length - 1].x + boxes[boxes.length - 1].w, px = pxOf(font);
+  c.save(); c.beginPath(); c.rect(x0 - 10, y - px * 1.1, (x1 - x0 + 20) * p, px * 1.5); c.clip(); boxes.forEach((b, i) => gradWord(c, words[i], b.x, y, font, fillFn(c, x0, x1))); c.restore();
+}
+function heart(c, x, y, s, col = C.red) { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(-14, -4, -8, -16, 0, -8); c.bezierCurveTo(8, -16, 14, -4, 0, 6); c.fill(); c.restore(); }
+function leadRows(c, x, y, w, n, t, t0, o = {}) {
+  for (let i = 0; i < n; i++) { const yy = y + i * (o.gap || 54), k = ez.back(span(t, t0 + i * 0.12, t0 + 0.35 + i * 0.12), 1.8); if (k <= 0) continue; const A = AVP[(i + (o.off || 0)) % 6];
+    c.save(); c.globalAlpha *= Math.min(1, k); c.translate((1 - k) * 30, 0); avatar(c, x + 20, yy, 18, A[0], A[1], A[2]); bars(c, x + 50, yy - 10, [w * 0.42, w * 0.28], '#E6E3EF', 8, 13);
+    if (o.meter) meter(c, x + w - 58, yy + 14, [4, 3, 4, 3][i % 4], 1, C.c); if (o.check) checkMark(c, x + w - 14, yy, 11, span(t, o.check + i * 0.1, o.check + 0.3 + i * 0.1)); c.restore(); }
+}
+
+
+// ---------- Video 6 helpers ----------
+// "your message": the green ad card (logo block and two lines, no words, so it reads as any advertiser's ad)
+function adCard(c, x, y, w, h, o = {}) {
+  c.save();
+  if (o.glow) { c.shadowColor = 'rgba(148,200,61,0.6)'; c.shadowBlur = 40 * o.glow; c.shadowOffsetY = 12; }
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#C5E88A'); g.addColorStop(1, '#6FAE2E'); c.fillStyle = g; rr(c, x, y, w, h, o.r || Math.min(16, h * 0.2)); c.fill(); c.shadowColor = 'transparent';
+  const s = Math.min(w, h), lx = x + s * 0.24 + s * 0.5;
+  c.fillStyle = '#fff'; rr(c, x + s * 0.2, y + h / 2 - s * 0.25, s * 0.5, s * 0.5, s * 0.12); c.fill();
+  c.fillStyle = C.c; c.beginPath(); c.arc(x + s * 0.45, y + h / 2, s * 0.13, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.95)'; rr(c, lx, y + h / 2 - s * 0.2, Math.max(8, (x + w - lx) * 0.8), s * 0.14, s * 0.07); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.65)'; rr(c, lx, y + h / 2 + s * 0.06, Math.max(6, (x + w - lx) * 0.5), s * 0.11, s * 0.055); c.fill();
+  c.restore();
+}
+function popAd(c, x, y, w, h, p, o = {}) { const k = ez.back(clamp(p), 1.7); if (k <= 0) return; c.save(); c.translate(x + w / 2, y + h / 2); c.scale(k, k); adCard(c, -w / 2, -h / 2, w, h, o); c.restore(); }
+// a clip that pops in (scale from centre) with an optional green ring and check when selected
+function popClip(c, x, y, w, h, p, o = {}) {
+  const k = ez.back(clamp(p), 1.5); if (k <= 0) return;
+  c.save(); c.translate(x + w / 2, y + h / 2); c.scale(k, k); c.translate(-(x + w / 2), -(y + h / 2));
+  if (o.shadow !== false) { c.save(); c.shadowColor = 'rgba(22,19,58,0.18)'; c.shadowBlur = 30; c.shadowOffsetY = 12; c.fillStyle = '#fff'; rr(c, x, y, w, h, o.r || 18); c.fill(); c.restore(); }
+  clip(c, x, y, w, h, o);
+  if (o.sel > 0) { c.save(); c.globalAlpha *= clamp(o.sel); c.strokeStyle = C.cb; c.lineWidth = 6; rr(c, x - 5, y - 5, w + 10, h + 10, (o.r || 18) + 5); c.stroke(); c.restore(); if (o.check !== false) checkMark(c, x + w - 8, y + 8, Math.min(18, w * 0.18), o.sel, C.c); }
+  c.restore();
+}
+const HRTILE = (c, L, cx, cy, w = 300, h = 112) => { c.save(); c.shadowColor = 'rgba(0,0,0,0.25)'; c.shadowBlur = 30; c.shadowOffsetY = 10; c.fillStyle = '#fff'; rr(c, cx - w / 2, cy - h / 2, w, h, 20); c.fill(); c.restore(); HRLOGO(c, L, cx, cy, h * 0.6); };
+// numbered disc, as page 7's format list (.ard-disc)
+function disc(c, n, x, y, r, p = 1) { const k = ez.back(clamp(p), 2); if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = C.c; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.lineWidth = r * 0.22; c.strokeStyle = '#fff'; c.stroke(); c.font = HEAD(Math.round(r * 1.05), 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n), 0, r * 0.06); c.restore(); }
+// page 7's drawn newsletter issue (.ard-sheet): masthead, four-color rule, intro lines beside the Premium Ad slot (1),
+// the Featured Article band (2) and a section below. o.ad / o.art 0..1 fill the slots with your message; o.g1 / o.g2 glow them;
+// o.lines = colors for intro lines 1..6 (topics landing in the issue). Returns the slot rects for taps and callouts.
+function sheet(c, x, y, w, o = {}) {
+  const s = w / 340, pad = 18 * s;
+  const s1 = [x + w - pad - w * 0.42, y + 84 * s, w * 0.42, w * 0.42 * 250 / 300];
+  const by = y + 84 * s + Math.max(7 * 13 * s, s1[3]) + 16 * s, bh = 74 * s, sy = by + bh + 16 * s, h = sy + 104 * s - y;
+  c.save();
+  if (o.rot) { c.translate(x + w / 2, y + h / 2); c.rotate(o.rot); c.translate(-(x + w / 2), -(y + h / 2)); }
+  softCard(c, x, y, w, h, 14 * s, { blur: o.blur == null ? 44 : o.blur, offY: o.blur === 0 ? 0 : 18 });
+  c.save(); rr(c, x, y, w, h, 14 * s); c.clip();
+  if (o.L && o.L.logo) HRLOGO(c, o.L, x + w / 2, y + 30 * s, 30 * s); else { c.fillStyle = '#2C5E22'; rr(c, x + w * 0.19, y + 20 * s, w * 0.62, 9 * s, 4 * s); c.fill(); }
+  c.fillStyle = '#E9E7F1'; rr(c, x + w * 0.3, y + 52 * s, w * 0.4, 5 * s, 2.5 * s); c.fill();
+  BRAND4.forEach((col, i) => { c.fillStyle = col; c.fillRect(x + pad + (i * (w - pad * 2)) / 4, y + 66 * s, (w - pad * 2) / 4, 3 * s); });
+  const lw = s1[0] - 12 * s - (x + pad);
+  for (let i = 0; i < 7; i++) { c.fillStyle = i === 0 ? '#D5D1E3' : (o.lines && o.lines[i]) || '#E9E7F1'; rr(c, x + pad, y + 86 * s + i * 13 * s, lw * (i === 0 ? 0.7 : i === 3 || i === 6 ? 0.64 : 1), 6 * s, 3 * s); c.fill(); }
+  // Premium Ad slot
+  c.fillStyle = C.tint; rr(c, ...s1, 6 * s); c.fill();
+  c.save(); rr(c, ...s1, 6 * s); c.clip(); c.strokeStyle = '#E2F0CC'; c.lineWidth = 6 * s; for (let k = -s1[3]; k < s1[2]; k += 16 * s) { c.beginPath(); c.moveTo(s1[0] + k, s1[1] + s1[3]); c.lineTo(s1[0] + k + s1[3], s1[1]); c.stroke(); } c.restore();
+  c.strokeStyle = C.cb; c.lineWidth = 2 * s; rr(c, ...s1, 6 * s); c.stroke();
+  // Featured Article band
+  c.fillStyle = '#EAF5DA'; c.fillRect(x, by, w, bh); c.fillStyle = C.cb; c.fillRect(x, by, w, 2 * s); c.fillRect(x, by + bh - 2 * s, w, 2 * s);
+  c.fillStyle = '#fff'; rr(c, x + w / 2 - 27 * s, by + 7 * s, 54 * s, 9 * s, 4 * s); c.fill(); c.strokeStyle = C.cb; c.lineWidth = 1.5 * s; c.stroke();
+  const bw = w * 0.3, bx = x + pad, bby = by + bh / 2 - bw / 6 + 4 * s;
+  c.fillStyle = '#fff'; rr(c, bx, bby, bw, bw / 3, 4 * s); c.fill(); c.strokeStyle = '#C9D9B4'; c.lineWidth = 1.5 * s; c.stroke();
+  const tx = bx + bw + 12 * s, tw = x + w - pad - tx;
+  c.fillStyle = 'rgba(44,94,34,0.75)'; rr(c, tx, by + 24 * s, tw * 0.86, 8 * s, 4 * s); c.fill(); c.fillStyle = '#fff'; [0, 1, 2].forEach((i) => { rr(c, tx, by + 38 * s + i * 11 * s, tw * (i === 2 ? 0.58 : 1), 6 * s, 3 * s); c.fill(); });
+  // section below
+  c.fillStyle = '#DCD8EA'; rr(c, x + w * 0.28, sy, w * 0.44, 9 * s, 3 * s); c.fill();
+  const eg = c.createLinearGradient(x, sy, x + w, sy + 52 * s); eg.addColorStop(0, '#E9E7F1'); eg.addColorStop(1, '#F4F2FA'); c.fillStyle = eg; rr(c, x + pad, sy + 9 * s, w - pad * 2, 52 * s, 6 * s); c.fill();
+  c.fillStyle = '#E9E7F1'; rr(c, x + pad, sy + 70 * s, w - pad * 2, 6 * s, 3 * s); c.fill(); rr(c, x + pad, sy + 83 * s, (w - pad * 2) * 0.72, 6 * s, 3 * s); c.fill();
+  c.restore();
+  // your message in the slots
+  if (o.ad > 0) popAd(c, s1[0] + 4 * s, s1[1] + 4 * s, s1[2] - 8 * s, s1[3] - 8 * s, o.ad, { glow: o.g1 || 0 });
+  if (o.art > 0) { const k = ez.back(clamp(o.art), 1.7); c.save(); c.translate(bx + bw / 2, bby + bw / 6); c.scale(k, k); adCard(c, -bw / 2, -bw / 6, bw, bw / 3, { r: 4 * s, glow: o.g2 || 0 }); c.restore(); }
+  [[o.g1, s1], [o.g2, [x - 2, by, w + 4, bh]]].forEach(([g, r]) => { if (!(g > 0)) return; c.save(); c.globalAlpha *= clamp(g); c.strokeStyle = 'rgba(148,200,61,0.45)'; c.lineWidth = 7 * s; rr(c, r[0] - 4 * s, r[1] - 4 * s, r[2] + 8 * s, r[3] + 8 * s, 9 * s); c.stroke(); c.restore(); });
+  if (o.discs) { disc(c, 1, s1[0] + s1[2] + 4 * s, s1[1] - 4 * s, 14 * s, o.d1 == null ? 1 : o.d1); disc(c, 2, x + w - pad - 6 * s, by + 18 * s, 14 * s, o.d2 == null ? 1 : o.d2); }
+  c.restore();
+  return { h, s1, s2: [x, by, w, bh], line: (i) => [x + pad, y + 86 * s + i * 13 * s + 3 * s, lw] };
+}
+// one piece of competing noise in a crowded feed: 0 notification, 1 someone else's banner, 2 inbox rows, 3 social post
+const NOISE = ['#FFB3A8', '#FFD98A', '#A9E3EC', '#C9B8FF', '#F5B8D4', '#D8D4E6'];
+function noise(c, x, y, w, h, kind, p, seed, t) {
+  const k = ez.back(clamp(p), 1.6); if (k <= 0) return; const R = rng(seed), rot = (R() - 0.5) * 0.14, col = NOISE[Math.floor(R() * NOISE.length)], jx = Math.sin(t * 7 + R() * 6) * 1.6, jy = Math.cos(t * 6 + R() * 6) * 1.2;
+  c.save(); c.translate(x + w / 2 + jx, y + h / 2 + jy); c.rotate(rot); c.scale(k, k); c.translate(-w / 2, -h / 2);
+  c.save(); c.shadowColor = 'rgba(0,0,0,0.32)'; c.shadowBlur = 22; c.shadowOffsetY = 8; c.fillStyle = kind === 1 ? col : '#fff'; rr(c, 0, 0, w, h, 12); c.fill(); c.restore();
+  if (kind === 0) { c.fillStyle = col; c.beginPath(); c.arc(h * 0.5, h * 0.5, h * 0.26, 0, 7); c.fill(); bars(c, h * 0.95, h * 0.3, [w * 0.45, w * 0.3], '#D8D4E6', Math.max(6, h * 0.14), h * 0.26); c.fillStyle = C.red; c.beginPath(); c.arc(w - 10, 10, 7, 0, 7); c.fill(); }
+  else if (kind === 1) { c.fillStyle = 'rgba(255,255,255,0.85)'; rr(c, 14, h / 2 - 16, 32, 32, 8); c.fill(); c.fillStyle = 'rgba(255,255,255,0.9)'; rr(c, 56, h / 2 - 12, w * 0.45, 9, 4.5); c.fill(); c.fillStyle = 'rgba(255,255,255,0.6)'; rr(c, 56, h / 2 + 4, w * 0.3, 8, 4); c.fill(); }
+  else if (kind === 2) { for (let i = 0; i < 3; i++) { const yy = 14 + i * ((h - 20) / 3); c.fillStyle = i ? '#D8D4E6' : col; c.beginPath(); c.arc(16, yy + 5, 5, 0, 7); c.fill(); c.fillStyle = '#ECEAF3'; rr(c, 30, yy, w * (0.7 - i * 0.12), 9, 4.5); c.fill(); } }
+  else { const ig = c.createLinearGradient(0, 0, w, h); ig.addColorStop(0, col); ig.addColorStop(1, '#ECEAF3'); c.fillStyle = ig; rr(c, 8, 8, w - 16, h * 0.55, 8); c.fill(); bars(c, 10, h * 0.7, [w * 0.6, w * 0.4], '#D8D4E6', 7, 12); }
+  c.restore();
+}
+// envelope; open 0..1 flips the flap up and shows a letter
+function envelope(c, x, y, w, open = 0, o = {}) {
+  const h = w * 0.68, f = ez.out3(clamp(open));
+  c.save(); c.lineJoin = 'round';
+  if (f > 0) { c.fillStyle = '#fff'; c.strokeStyle = '#C9D9B4'; c.lineWidth = 1.5; rr(c, x + w * 0.12, y + h * 0.1 - h * 0.45 * f, w * 0.76, h * 0.7, 3); c.fill(); c.stroke(); c.fillStyle = C.cb; rr(c, x + w * 0.22, y + h * 0.2 - h * 0.45 * f, w * 0.4, 3, 1.5); c.fill(); }
+  c.fillStyle = o.fill || '#fff'; c.strokeStyle = o.line || '#B8CFA0'; c.lineWidth = 2; rr(c, x, y, w, h, 5); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(x, y + h); c.lineTo(x + w / 2, y + h * 0.5); c.lineTo(x + w, y + h); c.stroke();
+  const fy = lerp(y + h * 0.58, y - h * 0.5, f); c.fillStyle = f > 0.5 ? '#F3FAE8' : o.fill || '#fff'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w / 2, fy); c.lineTo(x + w, y); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+}
+// line icons on a 24-unit grid (paths after page 7's icons)
+const ICON = {
+  star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+  mega: 'M3 10v4h3l7 4.5v-13L6 10zM7 14l1.2 5.5h3L10 15.5M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11',
+  link: 'M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2',
+  target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM12 12h.01',
+  bars: 'M4 20v-5m5.3 5v-8m5.3 8v-6m5.4 6V8M3 21h18M4 10l5-4.5 4 3L20 3m0 0h-4m4 0v4',
+};
+function icon(c, k, x, y, s, col, lw = 2.2) { c.save(); c.translate(x - 12 * s, y - 12 * s); c.scale(s, s); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(new Path2D(ICON[k])); c.restore(); }
+function iconDisc(c, k, x, y, r, p = 1) { const s = ez.back(clamp(p), 1.8); if (s <= 0) return; c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = C.tint; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.strokeStyle = C.cb; c.lineWidth = 1.5; c.stroke(); icon(c, k, 0, 0, r / 18, C.c); c.restore(); }
+// a tap: expanding rings
+function tap(c, x, y, p, col = C.c) { if (p <= 0 || p >= 1) return; [0, 0.25].forEach((d) => { const u = clamp((p - d) / 0.75); if (u <= 0 || u >= 1) return; c.save(); c.strokeStyle = col; c.globalAlpha = 1 - u; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 8 + u * 36, 0, 7); c.stroke(); c.restore(); }); if (p < 0.5) { c.save(); c.fillStyle = 'rgba(54,127,40,0.35)'; c.beginPath(); c.arc(x, y, 12, 0, 7); c.fill(); c.restore(); } }
+// a reaction badge on a reader tile: heart or comment
+function react(c, kind, x, y, p) {
+  const k = ez.back(clamp(p), 2.2); if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k);
+  c.shadowColor = 'rgba(22,19,58,0.25)'; c.shadowBlur = 14; c.shadowOffsetY = 5; c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 24, 0, 7); c.fill(); c.shadowColor = 'transparent';
+  if (kind === 'heart') heart(c, 0, 2, 1.05, C.red); else { c.fillStyle = C.c; rr(c, -13, -10, 26, 18, 6); c.fill(); c.beginPath(); c.moveTo(-6, 7); c.lineTo(-9, 14); c.lineTo(1, 7); c.fill(); c.fillStyle = '#fff'; [-6, 0, 6].forEach((d) => { c.beginPath(); c.arc(d, -1, 2, 0, 7); c.fill(); }); }
+  c.restore();
+}
+// the six community clips, reused as round faces, the reader mosaic and the people who notice your brand
+const COMM = [pp(0.5, 1.05, 'a', SH.navy, 0), pp(0.5, 1.05, 'e', SH.sand, 1), pp(0.5, 1.05, 'c', SH.teal, 0), pp(0.5, 1.05, 'd', SH.violet, 1), pp(0.5, 1.05, 'b', SH.sky, 1), pp(0.5, 1.05, 'a', SH.wine, 1)];
+const face = (c, i, x, y, r, p, o = {}) => popClip(c, x - r, y - r, r * 2, r * 2, p, { r, badge: !!o.badge, ppl: [COMM[i % 6]], sel: o.sel || 0, check: o.check });
+
+// =====================================================================================================
+// SCENES (t = seconds from the beat's start; the VO starts at 2.5 s in beat 1, about 0.3 s into the others)
+// =====================================================================================================
+// 1 · Open (navy): is your brand competing for attention in an increasingly crowded digital landscape?
+const OPEN_NOISE = [[650, 96, 200, 70, 0], [1060, 86, 170, 120, 1], [680, 566, 230, 74, 2], [1000, 560, 220, 96, 3], [612, 300, 130, 110, 1], [1122, 250, 140, 80, 0], [880, 70, 160, 60, 0], [1150, 420, 110, 130, 1], [748, 240, 150, 64, 0], [1046, 330, 160, 74, 2], [640, 436, 140, 84, 3], [1090, 636, 150, 60, 0], [868, 520, 170, 66, 0], [1010, 168, 150, 90, 3], [790, 386, 150, 70, 1], [906, 446, 160, 72, 0]];
+function sceneOpen(c, t, L) {
+  cam(c, t, 8.0);
+  const v = (i) => wd(i, 2.5), F = HEAD(48);
+  eyebrow(c, 'Newsletters by HR.com', 90, 150, 19, C.onNavy, span(t, 0.1, 0.4));
+  riseLine(c, [['Is', 0.3], ['your', 0.4], ['brand', 0.5]], 90, 230, F, '#fff', t);
+  const b2 = riseLine(c, [['competing', 0.6], ['for', 0.7]], 90, 294, F, '#fff', t);
+  const b3 = riseLine(c, [['attention', 0.8], ['in', 0.9], ['an', 1.0]], 90, 358, F, '#fff', t);
+  const b4 = riseLine(c, [['increasingly', 1.1], ['crowded', 1.2]], 90, 422, F, '#fff', t);
+  const b5 = riseLine(c, [['digital', 1.3], ['landscape?', 1.4]], 90, 486, F, '#fff', t);
+  sweep(c, b2, ['competing', 'for'], 294, F, ez.inout3(span(t, v(3), v(4) + 0.2)), NAVYG); sweep(c, [b3[0]], ['attention'], 358, F, ez.inout3(span(t, v(5), v(5) + 0.4)), NAVYG);
+  sweep(c, [b4[1]], ['crowded'], 422, F, ez.inout3(span(t, v(9), v(9) + 0.4)), NAVYG); sweep(c, b5, ['digital', 'landscape?'], 486, F, ez.inout3(span(t, v(10), v(11) + 0.3)), NAVYG);
+  // a marketer at her laptop (stock clip); her brand's message sits in a feed that fills with competing noise
+  const e = ez.outExpo(span(t, 1.4, 2.0)); if (e > 0) {
+    c.save(); c.globalAlpha = e; c.translate((1 - e) * 80, 0);
+    c.save(); c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = '#fff'; rr(c, 730, 150, 470, 380, 24); c.fill(); c.restore();
+    clip(c, 730, 150, 470, 380, { r: 24, ppl: [pp(0.46, 1.02, 'c', SH.sky, 1)] });
+    c.restore();
+  }
+  const shake = span(t, v(8), v(11) + 0.4) * Math.sin(t * 22) * 3;
+  OPEN_NOISE.slice(0, 14).forEach(([x, y, w, h, k], i) => noise(c, x, y, w, h, k, span(t, v(3) + i * 0.26, v(3) + 0.35 + i * 0.26), 'n' + i, t));
+  c.save(); c.translate(shake, 0); popAd(c, 830, 412, 190, 84, span(t, 1.8, 2.3), { glow: 0.5 }); c.restore();
+  OPEN_NOISE.slice(14).forEach(([x, y, w, h, k], i) => noise(c, x, y, w, h, k, span(t, v(9) + i * 0.3, v(9) + 0.35 + i * 0.3), 'm' + i, t));
+}
+// 2 · What if you could put your message in front of 500,000+ engaged HR practitioners
+function sceneReach(c, t, L) {
+  cam(c, t, 6.9);
+  const v = (i) => wd(i);
+  riseLine(c, [['What', v(0)], ['if', v(1)], ['you', v(2)], ['could', v(3)], ['put', v(4)]], 90, 150, HEAD(44), C.ink, t);
+  riseLine(c, [['your', v(5)], ['message', v(6)], ['in', v(7)], ['front', v(8)], ['of', v(9)]], 90, 208, HEAD(44), C.ink, t, { pill: { i0: 0, i1: 1, t0: v(6) + 0.2, color: C.c } });
+  // the counter runs up while she says "five hundred thousand plus" (spoken words 10 to 13)
+  const n = span(t, v(10), v(13) + 0.2); if (t >= v(10) - 0.1) { const F = HEAD(100), s = Math.round(500000 * ez.out3(n)).toLocaleString('en-US') + '+', w = textW(c, s, F), e = ez.outExpo(span(t, v(10) - 0.1, v(10) + 0.3)); c.save(); c.globalAlpha = e; gradWord(c, s, 84, 350 + (1 - e) * 30, F, COOL(c, 84, 84 + w)); c.restore(); }
+  riseLine(c, [['engaged', v(14)], ['HR', v(15)], ['practitioners', v(16)]], 90, 420, HEAD(36, 700), C.mute, t);
+  // your message in front of the crowd: an isotype grid of HR practitioners lights up, six real faces among them
+  const gx = 650, gy = 224, cw = 56, ch = 66, FACES = { 12: 0, 27: 1, 35: 2, 18: 3, 44: 4, 51: 5 };
+  for (let i = 0; i < 60; i++) {
+    const col = i % 10, row = Math.floor(i / 10), x = gx + col * cw + cw / 2, y = gy + row * ch + ch / 2, d = (col + row) / 15;
+    if (FACES[i] != null) { face(c, FACES[i], x, y, 27, span(t, v(14) + FACES[i] * 0.1, v(14) + 0.4 + FACES[i] * 0.1), { badge: FACES[i] === 0 }); continue; }
+    const on = span(t, v(10) + d * 1.2, v(10) + d * 1.2 + 0.3), a = span(t, 0.05 + d * 0.6, 0.35 + d * 0.6); if (a <= 0) continue;
+    c.save(); c.globalAlpha = a; personIcon(c, x, y, 44, on > 0.5 ? (i % 7 === 3 ? C.violet : C.cb) : '#D8D4E6'); c.restore();
+  }
+  // dashed beams from your message down to the crowd
+  const bp = span(t, v(7), v(9) + 0.3); if (bp > 0) [0.15, 0.38, 0.62, 0.85].forEach((u) => dashedPath(c, line((k) => [lerp(930, gx + u * 560, k), lerp(176, gy + 40, k)]), bp, t, 'rgba(54,127,40,0.45)'));
+  popAd(c, 830, 96, 200, 84, span(t, v(5), v(6) + 0.2), { glow: 0.8 });
+}
+// 3 · every week, alongside content they already trust?
+function sceneWeekly(c, t, L) {
+  cam(c, t, 3.4);
+  const v = (i) => wd(i);
+  riseLine(c, [['every', v(0)], ['week,', v(1)]], 90, 200, HEAD(58), C.ink, t, { pill: { i0: 0, i1: 1, t0: v(1) + 0.15, color: C.c } });
+  riseLine(c, [['alongside', v(2)], ['content', v(3)]], 90, 290, HEAD(46), C.ink, t);
+  const b = riseLine(c, [['they', v(4)], ['already', v(5)], ['trust?', v(6)]], 90, 350, HEAD(46), C.ink, t);
+  sweep(c, [b[2]], ['trust?'], 350, HEAD(46), ez.inout3(span(t, v(6), v(6) + 0.4)), COOL);
+  // a row of weekly issues: each envelope lands and checks off
+  for (let i = 0; i < 6; i++) { const p = ez.back(span(t, 0.05 + i * 0.1, 0.4 + i * 0.1), 1.6); if (p <= 0) continue; c.save(); c.globalAlpha = Math.min(1, p); c.translate(90 + i * 92, 430 + (1 - p) * 20); envelope(c, 0, 0, 70, span(t, v(1) + i * 0.08, v(1) + 0.4 + i * 0.08)); c.restore(); checkMark(c, 90 + i * 92 + 66, 430, 11, span(t, v(1) + 0.2 + i * 0.08, v(1) + 0.5 + i * 0.08)); }
+  // the issue: your message beside the articles readers trust
+  const lit = span(t, v(3), v(3) + 0.5), cols = [null, C.cb, C.cb, C.cb, C.cb, C.cb, C.cb].map((x) => (x && lit > 0.5 ? '#CFE7A8' : null));
+  const S = sheet(c, 720, 70, 420, { L, ad: 1, g1: span(t, v(2), v(2) + 0.4), lines: cols, art: 0 });
+  seal(c, 1150, 70 + S.h * 0.62, 44, span(t, v(6), v(6) + 0.5));
+}
+// 4 · We can help you reach the right HR audience through the weekly General Ebulletin or targeted HR-themed newsletters
+const NL = ['CHRO Excellence', 'Employee Benefits & Wellness Excellence', 'Human Experience Excellence', 'Leadership & Employee Development Excellence', 'Payroll, HRIS & Workforce Management Excellence', 'Talent Acquisition Excellence', "HR.com's HR for Small Business Excellence"];
+const NLC = [C.c, C.red, C.amber, C.violet, C.cyan, C.green, C.navy];
+function sceneAudience(c, t, L) {
+  cam(c, t, 8.9);
+  const v = (i) => wd(i);
+  riseLine(c, [['We', v(0)], ['can', v(1)], ['help', v(2)], ['you', v(3)], ['reach', v(4)]], 90, 100, HEAD(44), C.ink, t);
+  riseLine(c, [['the', v(5)], ['right', v(6)], ['HR', v(7)], ['audience', v(8)]], 90, 158, HEAD(44), C.ink, t, { pill: { i0: 1, i1: 3, t0: v(8) + 0.2, color: C.c } });
+  // left: the weekly General Ebulletin goes out wide
+  const kL = ez.outExpo(span(t, v(9) - 0.3, v(9) + 0.2)); if (kL > 0) {
+    c.save(); c.globalAlpha = kL; c.translate(0, (1 - kL) * 30); softCard(c, 90, 214, 530, 456, 24);
+    riseLine(c, [['the', v(14)], ['weekly', v(15)], ['General', v(16)], ['Ebulletin', v(17)]], 122, 262, HEAD(26), C.c, t);
+    sheet(c, 122, 300, 190, { L, blur: 24 });
+    c.save(); rr(c, 90, 214, 530, 456, 24); c.clip(); const ring = span(t, v(11), v(13) + 0.6); [0, 1, 2].forEach((i) => { const u = (ring * 1.6 - i * 0.25); if (u <= 0 || u >= 1.4) return; c.save(); c.strokeStyle = `rgba(148,200,61,${0.55 * (1 - clamp(u - 0.4))})`; c.lineWidth = 3; c.beginPath(); c.arc(217, 416, 110 + u * 170, -0.9, 0.9); c.stroke(); c.restore(); }); c.restore();
+    for (let i = 0; i < 28; i++) { const col = i % 4, row = Math.floor(i / 4), x = 372 + col * 62, y = 312 + row * 50, d = Math.hypot(x - 217, y - 416) / 400; personIcon(c, x, y, 36, span(t, v(11) + d * 1.1, v(11) + d * 1.1 + 0.2) > 0.5 ? BRAND4[(col + row) % 4] : '#E2E0EA'); }
+    c.restore();
+  }
+  // right: the targeted HR-themed newsletters (page 7 names)
+  const kR = ez.outExpo(span(t, v(18) - 0.2, v(18) + 0.3)); if (kR > 0) {
+    c.save(); c.globalAlpha = kR; c.translate(0, (1 - kR) * 30); softCard(c, 660, 214, 530, 456, 24);
+    riseLine(c, [['targeted', v(19)], ['HR-themed', v(20)], ['newsletters.', v(21)]], 692, 262, HEAD(26), C.c, t);
+    NL.forEach((s, i) => {
+      const y = 294 + i * 52, p = ez.back(span(t, v(19) + i * 0.13, v(19) + 0.4 + i * 0.13), 1.6); if (p <= 0) return;
+      c.save(); c.globalAlpha *= Math.min(1, p); c.translate((1 - p) * 30, 0);
+      c.fillStyle = '#fff'; c.strokeStyle = C.line; c.lineWidth = 1.5; rr(c, 692, y, 30, 38, 4); c.fill(); c.stroke(); c.fillStyle = NLC[i]; rr(c, 692, y, 30, 9, [4, 4, 0, 0]); c.fill(); c.fillStyle = '#E6E3EF'; [0, 1, 2].forEach((k) => { rr(c, 697, y + 15 + k * 7, 20 - k * 4, 3, 1.5); c.fill(); });
+      const maxW = 1120 - 736; let px = 17; while (px > 12 && textW(c, s, HEAD(px, 700)) > maxW) px -= 0.5;
+      c.font = HEAD(px, 700); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText(s, 736, y + 20); c.restore();
+      targetIcon(c, 1152, y + 19, 15, span(t, v(21) + i * 0.08, v(21) + 0.4 + i * 0.08));
+    });
+    c.restore();
+  }
+}
+// 5 · For more than 25 years, HR.com has been a trusted source for the HR community
+function sceneYears(c, t, L) {
+  cam(c, t, 6.3);
+  const v = (i) => wd(i);
+  riseLine(c, [['For', v(0)], ['more', v(1)], ['than', v(2)]], 90, 150, HEAD(38, 700), C.mute, t);
+  const e = ez.outExpo(span(t, v(3) - 0.1, v(3) + 0.3)); if (e > 0) { const n = Math.round(25 * ez.out3(span(t, v(3) - 0.1, v(4) + 0.2))), F = HEAD(150), w = textW(c, '25', F); c.save(); c.globalAlpha = e; gradWord(c, String(n), 82, 300 + (1 - e) * 30, F, COOL(c, 82, 82 + w)); c.restore(); rise(c, 'years,', 82 + w + 18, 300, HEAD(56), C.ink, v(4), t); }
+  riseLine(c, [['HR.com', v(5)], ['has', v(6)], ['been', v(7)], ['a', v(8)]], 90, 400, HEAD(42), C.ink, t);
+  riseLine(c, [['trusted', v(9)], ['source', v(10)]], 90, 460, HEAD(42), C.ink, t, { pill: { i0: 0, i1: 1, t0: v(10) + 0.2, color: C.c } });
+  const b = riseLine(c, [['for', v(11)], ['the', v(12)], ['HR', v(13)], ['community,', v(14)]], 90, 520, HEAD(42), C.ink, t);
+  sweep(c, [b[2], b[3]], ['HR', 'community,'], 520, HEAD(42), ez.inout3(span(t, v(13), v(14) + 0.3)), COOL);
+  // an HR professional reading at her desk (stock clip); the HR.com tile and a trust seal land on it
+  popClip(c, 680, 110, 520, 400, span(t, 0.05, 0.5), { ppl: [pp(0.5, 1, 'e', SH.navy, 1)] });
+  const l = ez.back(span(t, v(5), v(5) + 0.4), 1.6); if (l > 0) { c.save(); c.globalAlpha = Math.min(1, l); c.translate(760, 540); c.scale(l, l); HRTILE(c, L, 0, 0, 230, 86); c.restore(); }
+  seal(c, 1190, 116, 46, span(t, v(9), v(9) + 0.5));
+}
+// 6 · delivering industry insights, workplace trends, expert perspectives, research, practical strategies, and thought leadership...
+const TOPICS = [['industry insights', 2, 'L', 0, C.red], ['workplace trends', 4, 'R', 0, C.amber], ['expert perspectives', 6, 'L', 1, C.violet], ['research', 7, 'R', 1, C.cyan], ['practical strategies', 9, 'L', 2, C.cb], ['thought leadership', 12, 'R', 2, C.c]];
+function sceneTopics(c, t, L) {
+  cam(c, t, 8.9);
+  const v = (i) => wd(i);
+  riseLine(c, [['delivering', v(0)]], 640, 74, HEAD(30), C.c, t, { align: 'center' });
+  const lines = [null, null, null, null, null, null, null];
+  TOPICS.forEach(([, k], i) => { if (span(t, v(k) + 0.35, v(k) + 0.7) > 0.5) lines[i + 1] = TOPICS[i][4]; });
+  const S = sheet(c, 495, 104, 290, { L, lines });
+  TOPICS.forEach(([s, k, side, row, col], i) => {
+    const p = ez.back(span(t, v(k) - 0.15, v(k) + 0.3), 1.6); if (p <= 0) return;
+    const y = 150 + row * 128, w = textW(c, s, HEAD(24, 800)) + 64, x = side === 'L' ? 440 - w : 840;
+    c.save(); c.globalAlpha = Math.min(1, p); c.translate(x + w / 2, y + 26); c.scale(p, p); c.translate(-(x + w / 2), -(y + 26));
+    softCard(c, x, y, w, 52, 26, { blur: 24, offY: 8 }); c.fillStyle = col; c.beginPath(); c.arc(x + 26, y + 26, 8, 0, 7); c.fill();
+    c.font = HEAD(24, 800); c.fillStyle = C.ink; c.textBaseline = 'middle'; c.fillText(s, x + 44, y + 27); c.restore();
+    // a dot carries the topic into the issue
+    const m = span(t, v(k) + 0.1, v(k) + 0.6); if (m > 0 && m < 1) { const [lx, ly, lw] = S.line(i + 1), sx = side === 'L' ? x + w : x, tx = lx + lw * 0.5; const u = ez.inout3(m); c.fillStyle = col; c.beginPath(); c.arc(lerp(sx, tx, u), lerp(y + 26, ly, u) - Math.sin(u * Math.PI) * 30, 7, 0, 7); c.fill(); }
+  });
+  riseLine(c, [['on', v(13)], ['the', v(14)], ['issues', v(15)], ['that', v(16)], ['matter', v(17)], ['most', v(18)]], 640, 580, HEAD(38), C.ink, t, { align: 'center' });
+  const b = riseLine(c, [['to', v(19)], ['HR', v(20)], ['professionals.', v(21)]], 640, 636, HEAD(38), C.ink, t, { align: 'center' });
+  sweep(c, [b[1], b[2]], ['HR', 'professionals.'], 636, HEAD(38), ez.inout3(span(t, v(20), v(21) + 0.4)), COOL);
+}
+// 7 · Our newsletters see strong open rates and active HR community engagement
+function sceneOpens(c, t, L) {
+  cam(c, t, 4.9);
+  const v = (i) => wd(i);
+  riseLine(c, [['Our', v(0)], ['newsletters', v(1)], ['see', v(2)]], 90, 120, HEAD(44), C.ink, t);
+  riseLine(c, [['strong', v(3)], ['open', v(4)], ['rates', v(5)]], 90, 180, HEAD(44), C.ink, t, { pill: { i0: 0, i1: 2, t0: v(5) + 0.15, color: C.c } });
+  riseLine(c, [['and', v(6)], ['active', v(7)], ['HR', v(8)], ['community', v(9)], ['engagement,', v(10)]], 90, 238, HEAD(28, 700), C.mute, t);
+  // the inbox: this week's issue opens on reader after reader
+  const k = ez.outExpo(span(t, 0.1, 0.6)); if (k > 0) {
+    c.save(); c.globalAlpha = k; c.translate(0, (1 - k) * 30); softCard(c, 90, 286, 520, 340, 22);
+    c.fillStyle = '#F4F6F2'; rr(c, 90, 286, 520, 52, [22, 22, 0, 0]); c.fill(); HRLOGO(c, L, 150, 312, 26); meter(c, 556, 326, 4, span(t, v(4), v(5) + 0.4), C.c);
+    for (let i = 0; i < 5; i++) { const y = 356 + i * 52, o = span(t, v(3) + i * 0.16, v(3) + 0.4 + i * 0.16); envelope(c, 116, y, 46, o); bars(c, 182, y + 6, [220 - (i % 3) * 30, 150], o > 0.5 ? '#CFE7A8' : '#E6E3EF', 9, 15); checkMark(c, 578, y + 16, 12, span(t, v(4) + i * 0.16, v(4) + 0.3 + i * 0.16)); }
+    c.restore();
+  }
+  // readers (community clips) react: hearts and comments on "engagement"
+  [[650, 110], [932, 110], [650, 376], [932, 376]].forEach(([x, y], i) => { popClip(c, x, y, 258, 246, span(t, 0.1 + i * 0.1, 0.5 + i * 0.1), { badge: i === 0, ppl: [COMM[[1, 2, 4, 0][i]]] }); react(c, i % 2 ? 'comment' : 'heart', x + 230, y + 216, span(t, v(9) + i * 0.12, v(9) + 0.4 + i * 0.12)); });
+  for (let i = 0; i < 5; i++) { const u = span(t, v(10) + i * 0.15, v(10) + 1.4 + i * 0.15); if (u <= 0 || u >= 1) continue; c.save(); c.globalAlpha = 1 - u; heart(c, 700 + i * 110, 600 - u * 160, 1.1, [C.red, C.cb, C.red, C.amber, C.red][i]); c.restore(); }
+}
+// 8 · with readers regularly engaging with the ads and insightful articles we share
+function sceneEngage(c, t, L) {
+  cam(c, t, 5.1);
+  const v = (i) => wd(i);
+  riseLine(c, [['with', v(0)], ['readers', v(1)]], 90, 140, HEAD(46), C.ink, t);
+  const b = riseLine(c, [['regularly', v(2)], ['engaging', v(3)]], 90, 200, HEAD(46), C.ink, t);
+  sweep(c, b, ['regularly', 'engaging'], 200, HEAD(46), ez.inout3(span(t, v(3), v(3) + 0.4)), COOL);
+  riseLine(c, [['with', v(4)], ['the', v(5)], ['ads', v(6)]], 90, 276, HEAD(36), C.ink, t, { pill: { i0: 2, i1: 2, t0: v(6) + 0.1, color: C.c, pad: 12 } });
+  riseLine(c, [['and', v(7)], ['insightful', v(8)], ['articles', v(9)]], 90, 330, HEAD(36), C.ink, t, { pill: { i0: 1, i1: 2, t0: v(9) + 0.1, color: C.violet, pad: 12 } });
+  riseLine(c, [['we', v(10)], ['share.', v(11)]], 90, 384, HEAD(36), C.ink, t);
+  // a reader with a tablet (stock clip)
+  popClip(c, 90, 420, 430, 252, span(t, 0.05, 0.5), { ppl: [pp(0.5, 1, 'd', SH.teal, 0)] });
+  // the tablet: the issue; she taps your ad, then the featured article
+  const k = ez.outExpo(span(t, 0.2, 0.7)); if (k > 0) {
+    c.save(); c.globalAlpha = k; c.translate((1 - k) * 60, 0);
+    c.save(); c.shadowColor = 'rgba(22,19,58,0.3)'; c.shadowBlur = 40; c.shadowOffsetY = 16; c.fillStyle = C.navy2; rr(c, 690, 48, 470, 624, 30); c.fill(); c.restore();
+    c.fillStyle = '#F4F2FA'; rr(c, 708, 66, 434, 588, 16); c.fill();
+    const S = sheet(c, 735, 80, 380, { L, blur: 0, ad: 1, g1: span(t, v(6), v(6) + 0.3), art: 1, g2: span(t, v(9), v(9) + 0.3) });
+    tap(c, S.s1[0] + S.s1[2] / 2, S.s1[1] + S.s1[3] / 2, span(t, v(6) - 0.1, v(6) + 0.7));
+    tap(c, 735 + 190, S.s2[1] + S.s2[3] / 2, span(t, v(9) - 0.1, v(9) + 0.7), C.violet);
+    heart(c, S.s1[0] + S.s1[2] - 6, S.s1[1] + 6 - 20 * span(t, v(6) + 0.2, v(6) + 0.8), 1.1 * ez.back(span(t, v(6) + 0.2, v(6) + 0.5), 2), C.red);
+    c.restore();
+  }
+}
+// 9 · Premium advertising opportunities and featured content placement give your brand the visibility
+function sceneFormats(c, t, L) {
+  cam(c, t, 5.1);
+  const v = (i) => wd(i);
+  riseLine(c, [['Premium', v(0), C.c], ['advertising', v(1)]], 90, 150, HEAD(46), C.ink, t);
+  riseLine(c, [['opportunities', v(2)]], 90, 208, HEAD(46), C.ink, t);
+  riseLine(c, [['and', v(3)], ['featured', v(4), C.c], ['content', v(5)]], 90, 282, HEAD(46), C.ink, t);
+  riseLine(c, [['placement', v(6)]], 90, 340, HEAD(46), C.ink, t);
+  riseLine(c, [['give', v(7)], ['your', v(8)], ['brand', v(9)]], 90, 430, HEAD(40), C.mute, t);
+  riseLine(c, [['the', v(10)], ['visibility', v(11)]], 90, 488, HEAD(40), C.ink, t, { pill: { i0: 1, i1: 1, t0: v(11) + 0.2, color: C.c } });
+  // a soft spotlight behind the issue on "visibility"
+  const g = span(t, v(10), v(11) + 0.4); if (g > 0) { const r = c.createRadialGradient(920, 320, 0, 920, 320, 420); r.addColorStop(0, `rgba(148,200,61,${0.35 * g})`); r.addColorStop(1, 'rgba(148,200,61,0)'); c.fillStyle = r; c.fillRect(480, 0, 800, 720); }
+  const S = sheet(c, 720, 62, 400, { L, ad: span(t, v(0), v(0) + 0.5), g1: span(t, v(1), v(1) + 0.3), art: span(t, v(4), v(4) + 0.5), g2: span(t, v(5), v(5) + 0.3), discs: true, d1: span(t, v(0), v(0) + 0.4), d2: span(t, v(4), v(4) + 0.4) });
+  // page 7's format labels
+  [['Premium Ad', 1, 720, v(0) + 0.3], ['Featured Article', 2, 930, v(4) + 0.3]].forEach(([s, n, x, t0]) => { const p = ez.back(span(t, t0, t0 + 0.4), 1.6); if (p <= 0) return; c.save(); c.globalAlpha = Math.min(1, p); c.translate(0, (1 - p) * 16); const w = chip(c, s, x + 30, 600, 20, '#fff', C.ink, 16, 46); disc(c, n, x + 22, 623, 20); c.restore(); });
+  [[1150, 110, 18, 0], [700, 560, 13, 0.15], [1140, 470, 12, 0.3]].forEach(([x, y, r, d]) => sparkle(c, x, y, r, span(t, v(11) + d, v(11) + 0.4 + d), C.cb));
+}
+// 10 · to showcase your expertise, promote your solutions, and connect with HR practitioners and decision-makers
+function sceneConnect(c, t, L) {
+  cam(c, t, 5.9);
+  const v = (i) => wd(i);
+  [[['to', 0], ['showcase', 1], ['your', 2], ['expertise,', 3]], [['promote', 4], ['your', 5], ['solutions,', 6]], [['and', 7], ['connect', 8], ['with', 9]]].forEach((ws, i) => {
+    const y = 100 + i * 160, k = stepCard(c, 90, y, 560, i === 2 ? 176 : 136, v(ws[0][1]), t, 0); if (k <= 0) return;
+    iconDisc(c, ['star', 'mega', 'link'][i], 148, y + 68, 34, k);
+    riseLine(c, ws.map(([s, j]) => [s, v(j)]), 204, y + (i === 2 ? 58 : 80), HEAD(28), C.ink, t);
+    if (i === 2) { riseLine(c, [['HR', v(10)], ['practitioners', v(11)]], 204, y + 98, HEAD(28), C.ink, t); riseLine(c, [['and', v(12)], ['decision-makers.', v(13)]], 204, y + 138, HEAD(28), C.ink, t); }
+    const end = [3, 6, 13][i]; checkMark(c, 614, y + 32, 17, span(t, v(end) + 0.15, v(end) + 0.45));
+    c.restore();
+  });
+  // HR decision-makers in a meeting (stock clip); your message links to the people (community faces)
+  popClip(c, 700, 90, 500, 330, span(t, 0.05, 0.5), { ppl: [pp(0.32, 0.92, 'b', SH.navy, 1), pp(0.68, 0.9, 'a', SH.sand, 0)] });
+  popAd(c, 875, 448, 150, 64, span(t, v(7), v(7) + 0.4), { glow: 0.6 });
+  const F = [[760, 610], [887, 632], [1013, 632], [1140, 610]];
+  F.forEach(([x, y], i) => { const lp = span(t, v(8) + i * 0.1, v(9) + 0.3 + i * 0.1); if (lp > 0) dashedPath(c, line((u) => bez([950, 512], [950, 560], [x, 540], [x, y - 40], u)), lp, t, 'rgba(54,127,40,0.55)'); });
+  F.forEach(([x, y], i) => face(c, [3, 5, 1, 2][i], x, y, 40, span(t, v(10) + i * 0.1, v(10) + 0.4 + i * 0.1), { sel: span(t, v(13) + i * 0.08, v(13) + 0.4 + i * 0.08), check: false }));
+}
+// 11 · Put your message in front of the right audience, strengthen your brand presence, and get noticed by the HR community
+function sceneNoticed(c, t, L) {
+  cam(c, t, 8.2);
+  const v = (i) => wd(i);
+  const STEPS = [[90, 470, 'target', [[['Put', 0], ['your', 1], ['message', 2]], [['in', 3], ['front', 4], ['of', 5], ['the', 6]], [['right', 7], ['audience,', 8]]]],
+    [470, 360, 'bars', [[['strengthen', 9], ['your', 10]], [['brand', 11], ['presence,', 12]]]],
+    [850, 250, 'mega', [[['and', 13], ['get', 14], ['noticed', 15]], [['by', 16], ['the', 17], ['HR', 18], ['community.', 19]]]]];
+  STEPS.forEach(([x, y, ic, rows], i) => {
+    const h = 720 - 40 - y, k = stepCard(c, x, y, 360, h, v(rows[0][0][1]) - 0.1, t, 0); if (k <= 0) return;
+    iconDisc(c, ic, x + 48, y + 50, 28, k);
+    rows.forEach((ws, r) => riseLine(c, ws.map(([s, j]) => [s, v(j)]), x + 30, y + 112 + r * 38, HEAD(27), C.ink, t));
+    if (i === 1) { const g = span(t, v(11), v(12) + 0.5); [0.4, 0.6, 0.85].forEach((hh, j) => { c.fillStyle = j === 2 ? C.cb : '#DDEFBF'; rr(c, x + 240 + j * 30, y + 82 - 60 * hh * g, 20, Math.max(2, 60 * hh * g), 5); c.fill(); }); }
+    c.restore();
+  });
+  // your message hops up the steps
+  const hop = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * Math.PI) * 80];
+  const P = [[380, 440], [760, 330], [1140, 220]], u1 = ez.inout3(span(t, v(9) - 0.1, v(9) + 0.4)), u2 = ez.inout3(span(t, v(14) - 0.1, v(14) + 0.4));
+  const [ax, ay] = u2 > 0 ? hop(P[1], P[2], u2) : hop(P[0], P[1], u1), sc = 1 + 0.18 * u1 + 0.22 * u2;
+  if (t > v(1)) { c.save(); c.translate(ax, ay); c.scale(sc, sc); popAd(c, -60, -26, 120, 52, span(t, v(1), v(2) + 0.2), { glow: 0.4 + u2 * 0.6 }); c.restore(); }
+  // the HR community (community clips) notices: attention lines run from each face to your message
+  for (let i = 0; i < 6; i++) { const lp = span(t, v(15) + i * 0.08, v(16) + 0.3 + i * 0.08); if (lp > 0) dashedPath(c, line((u) => bez([136 + i * 96, 192], [136 + i * 96, 250 + i * 14], [ax - 220, ay + 10 + i * 10], [ax - 64, ay - 14 + i * 6], u)), lp, t, 'rgba(54,127,40,0.4)'); }
+  for (let i = 0; i < 6; i++) { const x = 136 + i * 96, y = 150; face(c, i, x, y, 40, span(t, 0.1 + i * 0.08, 0.5 + i * 0.08), { badge: i === 0, sel: span(t, v(15) + i * 0.1, v(15) + 0.4 + i * 0.1), check: false }); sparkle(c, x + 34, y - 34, 10, span(t, v(15) + 0.2 + i * 0.1, v(15) + 0.6 + i * 0.1), C.cb); }
+}
+// 12 · CTA (navy), the end card shared with Videos 1 to 5
+function sceneCTA(c, t, L) {
+  cam(c, t, 10.6);
+  const v = (i) => wd(i);
+  eyebrow(c, 'Newsletters by HR.com', 640, 112, 20, C.onNavy, span(t, 0.2, 0.6), 'center');
+  const F = HEAD(60);
+  const b1 = riseLine(c, [['Interested', v(0)], ['in', v(1)], ['newsletter', v(2)]], 640, 206, F, '#fff', t, { align: 'center' });
+  const b2 = riseLine(c, [['advertising', v(3)], ['opportunities?', v(4)]], 640, 280, F, '#fff', t, { align: 'center' });
+  sweep(c, [b1[2]], ['newsletter'], 206, F, ez.inout3(span(t, v(2), v(2) + 0.4)), NAVYG); sweep(c, b2, ['advertising', 'opportunities?'], 280, F, ez.inout3(span(t, v(3), v(4) + 0.5)), NAVYG);
+  riseLine(c, [['Contact', v(5)], ['our', v(6)], ['Sales', v(7)], ['team', v(8)], ['at', v(9)]], 640, 372, HEAD(32, 700), C.onNavy, t, { align: 'center' });
+  const k = ez.back(span(t, v(10) - 0.1, v(10) + 0.35), 1.8); if (k > 0) {
+    const s = 'sales@hr.com', tw = textW(c, s, HEAD(50, 800)), w = tw + 150; c.save(); c.translate(640, 456); c.scale(k, k);
+    c.shadowColor = 'rgba(229,16,105,0.6)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = gradH(c, -w / 2, w / 2, C.pink, C.red); rr(c, -w / 2, -48, w, 96, 48); c.fill(); c.shadowColor = 'transparent';
+    const ix = -w / 2 + 62; c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineJoin = 'round'; rr(c, ix - 20, -14, 40, 28, 5); c.stroke(); c.beginPath(); c.moveTo(ix - 17, -10); c.lineTo(ix, 3); c.lineTo(ix + 17, -10); c.stroke();
+    c.font = HEAD(50, 800); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 104, 3); c.restore();
+    [[640 + w / 2 + 20, 414, 16, 0], [640 - w / 2 - 24, 494, 12, 0.12]].forEach(([x, y, r, d]) => sparkle(c, x, y, r, span(t, v(10) + 0.3 + d, v(10) + 0.7 + d) + span(t, v(10) + 1.8, v(10) + 3), '#DDF2B8'));
+  }
+  riseLine(c, [['to', v(15)], ['get', v(16)], ['started.', v(17)]], 640, 556, HEAD(32, 700), '#fff', t, { align: 'center' });
+  const l = ez.out3(span(t, v(17) + 0.4, v(17) + 1.0)); if (l > 0) { c.save(); c.globalAlpha = l; c.translate(0, (1 - l) * 20); HRTILE(c, L, 640, 636, 260, 96); c.restore(); }
+}
+
+// =====================================================================================================
+// BEATS: times estimated at about 2.7 words a second plus pauses; retimed to the real VO in the build
+// =====================================================================================================
+const BEATS = [
+  { title: 'Open: competing for attention', a: 0, b: 8.0, snap: 7.7, dark: true, kind: 'navy', draw: sceneOpen,
+    vo: 'Is your brand competing for attention in an increasingly crowded digital landscape?',
+    screen: 'Newsletters by HR.com · Is your brand competing for attention in an increasingly crowded digital landscape?',
+    src: 'Script; the eyebrow is page 7’s H1',
+    cast: 'An advertiser’s marketer (woman, about 35) at her laptop in a bright office, scrolling, a little overwhelmed.',
+    motion: 'The eyebrow and the question rise in the 2.5 s before the VO. The clip card slides in from the right, and her green "your message" card sits on it. From "competing" the feed fills: notifications, other banners, inbox rows and posts pop in one after another and jitter. On "crowded" two more land on top of her card, which starts to shake. "competing for attention" and "crowded digital landscape?" fill with the green-to-lavender gradient.',
+    trans: 'Cold open on navy, like the page hero (same as Videos 1 to 5).',
+    sound: 'Soft pad fades in, glassy ticks as words rise, then a rising clutter of notification pings and pops.' },
+  { title: '500,000+ engaged HR practitioners', a: 8.0, b: 14.9, snap: 6.6, kind: 'people', draw: sceneReach,
+    vo: 'What if you could put your message in front of 500,000+ engaged HR practitioners',
+    screen: 'What if you could put your message in front of · 500,000+ · engaged HR practitioners',
+    cast: 'Six round face tiles of HR professionals (the six community clips, reused in beats 7, 10 and 11).',
+    motion: 'Wipe to light: the clutter is gone. Her green message card sits alone at the top, and the pill lands on "your message". Dashed beams drop from it on "in front of". On "five hundred thousand plus" the counter runs up to 500,000+, while a 60-person isotype grid lights up in a wave (green, with a few violet). Six real faces pop in among the icons on "engaged HR practitioners".',
+    trans: 'Wipe up: the navy lifts like a curtain onto the light scene.',
+    sound: 'A soft whoosh, a counter tick run that resolves on a bright chime, a ripple of pops for the faces.' },
+  { title: 'Every week, alongside content they trust', a: 14.9, b: 18.3, snap: 3.2, kind: 'proof', draw: sceneWeekly,
+    vo: 'every week, alongside content they already trust?',
+    screen: 'every week, · alongside content they already trust?',
+    motion: 'Six envelopes land in a row and open one by one with checks on "every week" (the pill lands). Right: page 7’s drawn issue with the HR.com masthead and your message in the Premium Ad slot. It glows on "alongside", the article lines beside it light up on "content", and a green trust seal pops on "trust?".',
+    trans: 'Continuous: a quick push (same sentence as beat 2).',
+    sound: 'Six soft paper flicks, a light glow tone, a stamp on the seal.' },
+  { title: 'The right HR audience: Ebulletin or targeted newsletters', a: 18.3, b: 27.2, snap: 8.7, kind: 'proof', draw: sceneAudience,
+    vo: 'We can help you reach the right HR audience through the wide distribution of the weekly General Ebulletin or targeted HR-themed newsletters.',
+    screen: 'We can help you reach the right HR audience · the weekly General Ebulletin · targeted HR-themed newsletters. · the seven newsletter names',
+    src: 'Script; the seven names are page 7’s newsletters (CHRO Excellence, Employee Benefits & Wellness Excellence, Human Experience Excellence, Leadership & Employee Development Excellence, Payroll, HRIS & Workforce Management Excellence, Talent Acquisition Excellence, HR.com’s HR for Small Business Excellence)',
+    motion: 'The pill lands on "right HR audience". Two cards rise. Left: a small Ebulletin issue sends out wide rings on "wide distribution", and a grid of 28 people lights up from near to far. The label "the weekly General Ebulletin" rises as she says it. Right: on "targeted HR-themed newsletters" the seven page 7 newsletters pop in as a list, each with its own masthead color, and a small target lands beside each one.',
+    trans: 'Clean horizontal push.',
+    sound: 'Soft sonar rings, a ripple of light ticks, seven quick pops and a tiny target tick on each.' },
+  { title: 'More than 25 years, a trusted source', a: 27.2, b: 33.5, snap: 6.0, kind: 'people', draw: sceneYears,
+    vo: 'For more than 25 years, HR.com has been a trusted source for the HR community,',
+    screen: 'For more than 25 years, · HR.com has been a trusted source for the HR community,',
+    cast: 'An HR professional (woman, about 55) reading at her desk in a bright office.',
+    motion: 'The clip pops in on the right. "25" counts up in a big gradient numeral as she says it, and "years," rises beside it. On "HR.com" the logo tile lands on the clip’s corner. The pill lands on "trusted source" and a green seal pops on the clip. "HR community," fills with the gradient.',
+    trans: 'Clean horizontal push.',
+    sound: 'A short counter run, a soft thud for the tile, a stamp for the seal.' },
+  { title: 'Insights, trends, perspectives, research, strategies, thought leadership', a: 33.5, b: 42.4, snap: 8.6, kind: 'proof', draw: sceneTopics,
+    vo: 'delivering industry insights, workplace trends, expert perspectives, research, practical strategies, and thought leadership on the issues that matter most to HR professionals.',
+    screen: 'delivering · industry insights · workplace trends · expert perspectives · research · practical strategies · thought leadership · on the issues that matter most to HR professionals.',
+    motion: 'The issue sits in the middle. Each topic pops as a chip on its word, alternating left and right, each in its own brand color, and a dot carries it into the issue, where one of its lines lights up in that color. The closing line rises at the bottom, and "HR professionals." fills with the gradient.',
+    trans: 'Continuous: a quick push (same sentence as beat 5).',
+    sound: 'Six pops, each a step higher in pitch, and a soft swoosh as each dot flies in.' },
+  { title: 'Strong open rates and active HR community engagement', a: 42.4, b: 47.3, snap: 4.7, kind: 'people', draw: sceneOpens,
+    vo: 'Our newsletters see strong open rates and active HR community engagement,',
+    screen: 'Our newsletters see strong open rates · and active HR community engagement,',
+    cast: 'Four of the six community clips: HR professionals reading on a laptop, tablet or phone.',
+    motion: 'Left: an HR.com inbox. Five envelopes open one after another and check off on "open rates" as the pill lands, and a signal meter fills (no numbers). Right: four reader clips. On "community engagement" a heart or comment badge pops on each, and hearts float up.',
+    trans: 'Clean horizontal push.',
+    sound: 'Five paper flicks, a rising meter blip, soft pops and a warm chime for the reactions.' },
+  { title: 'Readers engage with the ads and articles', a: 47.3, b: 52.4, snap: 4.9, kind: 'people', draw: sceneEngage,
+    vo: 'with readers regularly engaging with the ads and insightful articles we share.',
+    screen: 'with readers regularly engaging · with the ads · and insightful articles we share.',
+    cast: 'A reader (man, about 40) with a tablet in a bright office or lounge.',
+    motion: 'A tablet shows the issue with your message in both slots. On "ads" a tap ripples on the Premium Ad, a heart pops and the pill lands on "ads". On "articles" a second tap ripples on the Featured Article band, and a violet pill lands on "insightful articles". The reader clip sits bottom-left.',
+    trans: 'Continuous: a quick push (same sentence as beat 7).',
+    sound: 'Two soft taps with ripples, a heart pop, two bells for the pills.' },
+  { title: 'Premium Ad and Featured Article: visibility', a: 52.4, b: 57.5, snap: 4.9, kind: 'proof', draw: sceneFormats,
+    vo: 'Premium advertising opportunities and featured content placement give your brand the visibility',
+    screen: 'Premium advertising opportunities and featured content placement give your brand the visibility · 1 Premium Ad · 2 Featured Article',
+    src: 'Script; "Premium Ad" and "Featured Article" with their numbers are page 7’s format labels',
+    motion: 'Page 7’s format drawing, larger. On "Premium" your message drops into slot 1, its number pops, the "1 Premium Ad" label lands and the slot glows. On "featured" your logo drops into the band, with the "2 Featured Article" label. On "visibility" a soft green spotlight opens behind the issue, sparkles pop and the pill lands.',
+    trans: 'Clean horizontal push.',
+    sound: 'Two satisfying snaps as the slots fill, a warm swell and sparkle on "visibility".' },
+  { title: 'Showcase, promote, connect', a: 57.5, b: 63.4, snap: 5.7, kind: 'people', draw: sceneConnect,
+    vo: 'to showcase your expertise, promote your solutions, and connect with HR practitioners and decision-makers.',
+    screen: 'to showcase your expertise, · promote your solutions, · and connect with HR practitioners and decision-makers.',
+    cast: 'HR decision-makers in a meeting (two people, mixed); plus four of the community faces.',
+    motion: 'Three cards rise on the left as she says each phrase (star, megaphone and network icons from page 7’s icon style), and each checks off at the end of its phrase. Right: the meeting clip. Your message pops under it on "and", and on "connect" dashed lines run from it to four round faces, which get green rings on "decision-makers".',
+    trans: 'Continuous: a quick push (same sentence as beat 9).',
+    sound: 'Three card slides and three chimes, a soft link tone as the lines draw.' },
+  { title: 'Put your message in front of the right audience', a: 63.4, b: 71.6, snap: 7.9, kind: 'people', draw: sceneNoticed,
+    vo: 'Put your message in front of the right audience, strengthen your brand presence, and get noticed by the HR community.',
+    screen: 'Put your message in front of the right audience, · strengthen your brand presence, · and get noticed by the HR community.',
+    cast: 'The six community clips again, as a row of round faces.',
+    motion: 'Three steps rise like a staircase, one per phrase (target, rising bars, megaphone). Your green message card hops up from step to step and grows a little each time. The bars in step 2 grow on "brand presence". On "get noticed" the six faces at the top-left get green rings and sparkles, one after another.',
+    trans: 'Clean horizontal push.',
+    sound: 'Three rising hop tones, a bar swell, a sparkle run for the faces.' },
+  { title: 'Interested? Contact our Sales team; end card', a: 71.6, b: 82.2, snap: 9.4, dark: true, kind: 'navy', draw: sceneCTA,
+    vo: 'Interested in newsletter advertising opportunities? Contact our Sales team at sales@hr.com to get started.',
+    screen: 'Newsletters by HR.com · Interested in newsletter advertising opportunities? · Contact our Sales team at · sales@hr.com · to get started. · HR.com logo',
+    src: 'Script; the eyebrow is page 7’s H1',
+    motion: 'The question rises and fills green-to-lavender. "Contact our Sales team at" rises in soft lavender, and the pink sales@hr.com pill pops when it’s said, with sparkles. Then "to get started." and the HR.com logo tile fades up. Same end card family as Videos 1 to 5, with a hold of about 4 s.',
+    trans: 'Wipe up from the light scene to navy.',
+    sound: 'A bright chime on the pill, shimmer, and the music lifts and resolves on the hold.' },
+];
+
+const TOTAL = BEATS[BEATS.length - 1].b;
+const KIND = { navy: '#17153B', people: '#5B2EE0', proof: '#367F28' };
+
+const fmt = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+const fmt0 = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// ---------- page ----------
+const bar = document.getElementById('tlbar'), grid = document.getElementById('beats');
+document.getElementById('tlend').textContent = fmt0(TOTAL); document.getElementById('len').textContent = 'about ' + fmt0(TOTAL);
+BEATS.forEach((B, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  const seg = document.createElement('a'); seg.className = 'tl__seg'; seg.href = '#beat-' + n; seg.style.flex = String(B.b - B.a); seg.style.background = KIND[B.kind];
+  seg.textContent = i + 1; seg.title = `${n} ${B.title} · ${fmt(B.a)}–${fmt(B.b)}`; seg.setAttribute('aria-label', seg.title); bar.appendChild(seg);
+  const art = document.createElement('article'); art.className = 'beat'; art.id = 'beat-' + n;
+  art.innerHTML = `
+    <figure class="still"><canvas width="${W}" height="${H}" role="img" aria-label="Storyboard still for beat ${n}: ${esc(B.title)}, shown at ${fmt(B.a + B.snap)}"></canvas></figure>
+    <div class="meta">
+      <div class="meta__head"><span class="num">${n}</span><h2>${esc(B.title)}</h2><span class="time">${fmt(B.a)}–${fmt(B.b)} · ${(B.b - B.a).toFixed(1)} s</span></div>
+      <dl>
+        <div><dt>Still shows</dt><dd>${fmt(B.a + B.snap)}</dd></div>
+        <div><dt>Voiceover</dt><dd class="vo"><q>${esc(B.vo)}</q></dd></div>
+        <div><dt>On screen</dt><dd>${esc(B.screen)}${B.flag ? ` <span class="flag">${esc(B.flag)}</span>` : ''}</dd></div>
+        <div><dt>Words from</dt><dd>${esc(B.src || 'Script')}</dd></div>
+        ${B.cast ? `<div><dt>Clip</dt><dd class="cast">${esc(B.cast)}</dd></div>` : ''}
+        <div><dt>Motion</dt><dd>${esc(B.motion)}</dd></div>
+        <div><dt>Gets here by</dt><dd>${esc(B.trans)}</dd></div>
+        <div><dt>Sound</dt><dd>${esc(B.sound)}</dd></div>
+      </dl>
+    </div>`;
+  grid.appendChild(art); B.canvas = art.querySelector('canvas');
+});
+
+function renderStill(B, L) {
+  const c = B.canvas.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+  (B.dark ? bgNavy : bgLight)(c, B.a + B.snap);
+  c.save(); B.draw(c, B.snap, L); c.restore();
+  vignette(c, B.dark);
+}
+const loadImg = async (src) => { const img = new Image(); img.src = src; try { await img.decode(); return img; } catch (e) { return null; } };
+(async () => {
+  try {
+    await Promise.all(['500', '600', '700', '800'].map((w) => document.fonts.load(`${w} 40px "Plus Jakarta Sans"`, 'AaZz09')).concat([document.fonts.load('italic 800 40px "Plus Jakarta Sans"'), document.fonts.load('italic 700 40px "Plus Jakarta Sans"')]));
+    await document.fonts.ready;
+  } catch (e) {}
+  const F = { logo: 'hrcom-logo.png' };
+  const keys = Object.keys(F), imgs = await Promise.all(keys.map((k) => loadImg('img/' + F[k])));
+  const L = {}; keys.forEach((k, i) => (L[k] = imgs[i]));
+  BEATS.forEach((B) => renderStill(B, L));
+  window.__ready = true;
+})();
+</script>

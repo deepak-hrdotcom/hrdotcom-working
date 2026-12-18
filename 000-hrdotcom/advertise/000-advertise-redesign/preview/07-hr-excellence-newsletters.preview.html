@@ -141,7 +141,7 @@
       <li><a class="ard-subnav__link" data-tab="buyer-activation" href="/en/about_us/advertise/managed-campaign-services_joes42zo.html">Buyer Activation</a></li>
       <li><a class="ard-subnav__link" data-tab="research" href="/en/about_us/advertise/custom-research_joermj8f.html">Research</a></li>
       <li><a class="ard-subnav__link" data-tab="display-ads" href="/en/about_us/advertise/online-advertising_joer9swu.html">Display Ads</a></li>
-      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/epublications_joerjbm9.html">Newsletters</a></li>
+      <li><a class="ard-subnav__link" data-tab="newsletters" href="/en/about_us/advertise/advertising-in-hrcom-hr-newsletters_joerjbm9.html">Newsletters</a></li>
       <li><a class="ard-subnav__link" data-tab="directory" href="/en/about_us/advertise/hr-directory_lwsu60sp.html">HR Directory</a></li>
     </ul>
   </div>
@@ -180,15 +180,17 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: newsletters. Text tone 367F28 is safe on white (AA), bright tone 94C83D is decor only.
-  New images: upload images/adv-newsletters-hero.jpg, adv-newsletters-chro.jpg, adv-newsletters-hx.jpg,
+  New images: upload images/newsletters-video-v1.page-poster-hero.jpg (hero video poster), adv-newsletters-chro.jpg, adv-newsletters-hx.jpg,
   adv-newsletters-payroll.jpg and adv-newsletters-smallbiz.jpg (graded stock photos) to https://media-cdn.hr.com/2026/ first.
   All copy is taken word for word from the backup. Content notes for sales:
   1. The Premium Ad and Featured Article text appears twice, once under each newsletter section, as on the live page.
   2. The seven old newsletter cover images are no longer used. Four newsletters get a new stock photo, three
      (Benefits and Wellness, Leadership and Development, Talent Acquisition) are shown as color tiles with a line icon.
   3. The readers testimonials have no photos, the initials are shown as on the live page.
-  4. The small drawing over the hero photo is a decorative newsletter outline with no text.
+  4. The hero photo is replaced by Video 6 (YouTube Fqg2Suwwi-w), adv-newsletters-hero.jpg is no longer used.
+     The small decorative newsletter outline (no text) sits over the video poster's bottom-left corner.
   5. The old script that marked the 7th tab active and started Owl is not needed, the template does both.
+  Play buttons open the YouTube player in a centered modal (native dialog) over a dark see-through overlay.
 -->
 <!-- PART B START page body desc_long -->
 <div class="ard-page" data-ard-tab="newsletters">
@@ -347,12 +349,37 @@
   .ard-page .ard-hero__sub { margin-top: 14px !important; max-width: 30em; color: #DCD8F2 !important; }
   .ard-page .ard-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-  .ard-page .ard-ph { position: relative; margin: 24px 0 0; }
-  .ard-page .ard-ph::before { content: ""; position: absolute; right: -12px; top: -18px; width: 58%; height: 62%; border: 2px dashed rgba(148, 200, 61, .7); border-radius: 24px; pointer-events: none; }
-  .ard-page .ard-ph__img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 24px; background: var(--navy); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .8); }
-  .ard-page .ard-ph__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
-  .ard-page .ard-ph:hover .ard-ph__img img { transform: scale(1.03); }
-  .ard-page .ard-mini { position: absolute; z-index: 2; left: -10px; bottom: -28px; width: 34%; max-width: 210px; padding: 0 0 14px; overflow: hidden; border-radius: 14px; background: #FFFFFF; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .65); }
+  .ard-page .ard-vid { position: relative; margin: 24px 0 0; }
+  .ard-page .ard-vid::before { content: ""; position: absolute; right: -12px; top: -18px; width: 58%; height: 62%; border: 2px dashed rgba(148, 200, 61, .7); border-radius: 24px; pointer-events: none; }
+  .ard-page .ard-vid__frame {
+    position: relative; z-index: 1; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 24px; background: var(--navy);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .8);
+    transition: aspect-ratio .5s var(--ease);
+  }
+  .ard-page .ard-vid__frame > img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
+  .ard-page .ard-vid__frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(23, 21, 59, 0) 62%, rgba(23, 21, 59, .55) 100%);
+  }
+  .ard-page .ard-vid__frame iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vid.is-playing .ard-vid__frame { aspect-ratio: 16 / 9; }
+  .ard-page .is-playing .ard-vid__frame::after { opacity: 0; }
+  .ard-page .ard-yt { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; padding: 0; }
+  .ard-page .ard-vid__cap { position: absolute; right: 18px; bottom: 18px; display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; }
+  .ard-page .ard-vid__play {
+    position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+    background: var(--grad); color: var(--navy); box-shadow: 0 14px 28px -10px rgba(0, 0, 0, .6); transition: transform .3s var(--ease);
+  }
+  .ard-page .ard-vid__play::before {
+    content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgba(148, 200, 61, .55);
+    animation: ard-ring 2.4s var(--ease) infinite;
+  }
+  .ard-page .ard-vid__label { padding: 7px 14px; border-radius: 999px; background: rgba(23, 21, 59, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF !important; font-size: 14px !important; line-height: 18px !important; font-weight: 700 !important; }
+  .ard-page .ard-yt:hover .ard-vid__play { transform: scale(1.08); }
+  .ard-page .ard-vid:hover .ard-vid__frame > img { transform: scale(1.03); }
+  @keyframes ard-ring { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+  /* The newsletter drawing sits over the video corner (bottom-left of the poster is kept empty for it). Clicks pass through to the play button */
+  .ard-page .ard-mini { position: absolute; z-index: 2; left: -10px; bottom: -28px; pointer-events: none; width: 34%; max-width: 210px; padding: 0 0 14px; overflow: hidden; border-radius: 14px; background: #FFFFFF; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .65); }
   .ard-page .ard-mini__top { display: flex; align-items: center; gap: 8px; padding: 11px 13px; background: var(--navy); }
   .ard-page .ard-mini__top b { display: block; width: 56%; height: 7px; border-radius: 7px; background: rgba(255, 255, 255, .3); }
   .ard-page .ard-mini__top .ard-dots i { width: 7px; height: 7px; }
@@ -365,6 +392,27 @@
   .ard-page .ard-mini > i { margin: 10px 13px 0; }
   .ard-page .ard-mini > i:last-child { width: 58%; }
 
+  /* Video modal. Native dialog sits above the CMS header; the player takes the largest 16:9 box the screen allows */
+  .ard-page .ard-vm { width: 100vw; max-width: none; height: 100vh; max-height: none; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+  .ard-page .ard-vm[open] { display: grid; place-items: center; }
+  .ard-page .ard-vm::backdrop { background: rgba(12, 10, 32, .8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .ard-page .ard-vm__box {
+    position: relative; width: min(calc(100vw - 32px), calc((100vh - 112px) * 16 / 9)); aspect-ratio: 16 / 9;
+    border-radius: 18px; overflow: hidden; background: #000000; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
+  }
+  .ard-page .ard-vm__box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vm__x {
+    position: fixed; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255, 255, 255, .14); color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); transition: background-color .2s ease, transform .2s var(--ease);
+  }
+  .ard-page .ard-vm__x:hover { background: rgba(255, 255, 255, .28); transform: rotate(90deg); }
+  .ard-page .ard-vm[open] .ard-vm__box { animation: ard-vm-in .35s var(--ease); }
+  @keyframes ard-vm-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @media (min-width: 768px) {
+    .ard-page .ard-vm__box { width: min(calc(100vw - 96px), calc((100vh - 128px) * 16 / 9)); }
+    .ard-page .ard-vm__x { top: 24px; right: 24px; }
+  }
+
   /* Hero entrance, only when JS is running */
   .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
   .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -372,7 +420,7 @@
   .ard-page.ard-js.is-ready .ard-rise:nth-child(3) { transition-delay: .12s; }
   .ard-page.ard-js.is-ready .ard-rise:nth-child(4) { transition-delay: .18s; }
   .ard-page.ard-js.is-ready .ard-rise:nth-child(5) { transition-delay: .24s; }
-  .ard-page.ard-js.is-ready .ard-ph.ard-rise { transition-delay: .2s; }
+  .ard-page.ard-js.is-ready .ard-vid.ard-rise { transition-delay: .2s; }
 
   /* Read more, long text is clamped only when JS is running so nothing is lost without it */
   .ard-page.ard-js .ard-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 4); overflow: hidden; }
@@ -538,6 +586,8 @@
   }
   @media (min-width: 768px) {
     .ard-page .ard-hero { padding: 56px 0 136px; }
+    .ard-page .ard-vid__cap { right: 22px; bottom: 22px; }
+    .ard-page .ard-vid__play { width: 64px; height: 64px; }
     .ard-page .ard-intro { padding-bottom: 96px; }
     .ard-page .ard-intro__copy { padding: 36px 36px 34px; }
     .ard-page .ard-nl, .ard-page .ard-why, .ard-page .ard-say { padding: 88px 0 96px; }
@@ -561,8 +611,8 @@
     .ard-page .ard-hero { padding: 72px 0 152px; }
     .ard-page .ard-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; }
     .ard-page .ard-hero__lead { font-size: 24px !important; line-height: 31px !important; }
-    .ard-page .ard-ph { margin: 30px 30px 40px 50px; }
-    .ard-page .ard-ph::before { right: -26px; top: -26px; }
+    .ard-page .ard-vid { margin: 30px 30px 40px 50px; }
+    .ard-page .ard-vid::before { right: -26px; top: -26px; }
     .ard-page .ard-mini { left: -50px; bottom: -40px; }
     .ard-page .ard-intro { padding-bottom: 104px; }
     .ard-page .ard-intro__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); margin-top: -88px; }
@@ -603,9 +653,9 @@
   }
 </style>
 
-<!-- Hero, copy left and the reader photo right with a small newsletter outline over its corner -->
+<!-- Hero, copy left and the video right with a small newsletter outline over its corner -->
 <section class="ard-hero" aria-labelledby="ard-hero-title">
-  <div class="ard-hero__bg" aria-hidden="true"><img src="../images/adv-newsletters-hero-bg.jpg" alt="" width="1600" height="800" /></div>
+  <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-newsletters-hero-bg.jpg" alt="" width="1600" height="800" /></div>
   <div class="ard-wrap ard-hero__grid">
     <div class="ard-hero__copy">
       <nav class="ard-crumb ard-t-small ard-rise" aria-label="Breadcrumb">
@@ -624,8 +674,13 @@
         </button>
       </div>
     </div>
-    <div class="ard-ph ard-rise">
-      <div class="ard-ph__img"><img src="../images/adv-newsletters-hero.jpg" alt="" width="1120" height="700" /></div>
+    <div class="ard-vid ard-rise">
+      <div class="ard-vid__frame">
+        <img src="https://media-cdn.hr.com/2026/newsletters-video-v1.page-poster-hero.jpg" alt="" width="1120" height="700" />
+        <button class="ard-yt" type="button" data-yt="Fqg2Suwwi-w" aria-label="Play video: Newsletters by HR.com">
+          <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
+        </button>
+      </div>
       <div class="ard-mini" aria-hidden="true">
         <div class="ard-mini__top"><span class="ard-dots"><i></i><i></i><i></i><i></i></span><b></b></div>
         <div class="ard-mini__ad"></div>
@@ -640,7 +695,7 @@
 <section class="ard-intro" aria-labelledby="ard-eb-title">
   <div class="ard-wrap">
     <div class="ard-intro__card">
-      <div class="ard-intro__img"><img src="../images/ebulletin-newsletter-graphic-v3.webp" alt="HR.com Weekly General Ebulletin graphic" width="600" height="600" loading="lazy" /></div>
+      <div class="ard-intro__img"><img src="https://media-cdn.hr.com/2026/ebulletin-newsletter-graphic-v4.webp" alt="HR.com Weekly General Ebulletin graphic" width="600" height="600" loading="lazy" /></div>
       <div class="ard-intro__copy">
         <span class="ard-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <h2 id="ard-eb-title" class="ard-h2 ard-t-h2">HR.com Weekly General Ebulletin</h2>
@@ -663,40 +718,40 @@
     <h2 id="ard-nl-title" class="ard-h2 ard-t-h2">HR.com Weekly Community Newsletters</h2>
     <ul class="ard-mos">
       <li class="ard-tile ard-tile--wide ard-tile--lead">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-chro.jpg" alt="" width="960" height="780" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-chro.jpg" alt="" width="960" height="780" loading="lazy" /></div>
         <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M10.5 12.5v2h3v-2"/></svg></span><h3 class="ard-tile__title ard-t-h3">CHRO Excellence</h3><p class="ard-tile__text ard-t-body">The voice of HR leadership. Delivering strategy and future-of-work insights for CHROs and senior executives shaping boardroom decisions.</p></div>
       </li>
       <li class="ard-tile ard-tile--color ard-tile--green">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-benefits.jpg" alt="" width="800" height="500" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-benefits.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t">
           <span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.4-9.6C1.3 7.4 3.4 4 6.9 4c2 0 3.7 1.1 5.1 3 1.4-1.9 3.1-3 5.1-3 3.5 0 5.6 3.4 4.3 6.9-1.9 5-9.4 9.6-9.4 9.6z"/><path d="M3.5 12.5h4.2l1.6-3 2.6 6 1.6-3h6.8"/></svg></span>
           <div><h3 class="ard-tile__title ard-t-h3">Employee Benefits &amp; Wellness Excellence</h3><p class="ard-tile__text ard-t-body">Covering the programs, policies, and trends that help organizations support employee health, financial security, and overall well-being.</p></div>
         </div>
       </li>
       <li class="ard-tile">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-hx.jpg" alt="" width="800" height="500" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-hx.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6.2 4.5 2.2 4.5 5"/></svg></span><h3 class="ard-tile__title ard-t-h3">Human Experience Excellence</h3><p class="ard-tile__text ard-t-body">Featuring actionable insights, strategies, and trends that shape human-centered workplace experiences and foster engagement, recognition, talent growth, and belonging.</p></div>
       </li>
       <li class="ard-tile ard-tile--color ard-tile--navy">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-leadership.jpg" alt="" width="800" height="500" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-leadership.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t">
           <span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.6 9 2.6 12 0v-5"/><path d="M22 9v6"/></svg></span>
           <div><h3 class="ard-tile__title ard-t-h3">Leadership &amp; Employee Development Excellence</h3><p class="ard-tile__text ard-t-body">Where learning meets business impact&mdash;covering reskilling, coaching, and workforce readiness for L&amp;D leaders and corporate trainers.</p></div>
         </div>
       </li>
       <li class="ard-tile">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-payroll.jpg" alt="" width="800" height="500" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-payroll.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v6M18 9v6"/></svg></span><h3 class="ard-tile__title ard-t-h3">Payroll, HRIS &amp; Workforce Management Excellence</h3><p class="ard-tile__text ard-t-body">More than numbers&mdash;tech, compliance, and experience strategies redefining how organizations pay, manage, and support their workforce.</p></div>
       </li>
       <li class="ard-tile ard-tile--color ard-tile--white">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-ta.jpg" alt="" width="800" height="500" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-ta.jpg" alt="" width="800" height="500" loading="lazy" /></div>
         <div class="ard-tile__t">
           <span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5"/><circle cx="10.5" cy="8.8" r="2.2"/><path d="M6.8 14.2a4.4 4.4 0 0 1 7.4 0"/></svg></span>
           <div><h3 class="ard-tile__title ard-t-h3">Talent Acquisition Excellence</h3><p class="ard-tile__text ard-t-body">Your front-row seat to hiring evolution&mdash;from employer branding to AI-driven recruiting&mdash;keeping TA leaders competitive.</p></div>
         </div>
       </li>
       <li class="ard-tile ard-tile--wide ard-tile--rev">
-        <div class="ard-tile__img"><img src="../images/adv-newsletters-smallbiz.jpg" alt="" width="960" height="780" loading="lazy" /></div>
+        <div class="ard-tile__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-smallbiz.jpg" alt="" width="960" height="780" loading="lazy" /></div>
         <div class="ard-tile__t"><span class="ard-disc ard-tile__ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v9h16v-9"/><path d="M3 10l1.5-6h15L21 10"/><path d="M3 10c0 1.4 1.3 2.5 3 2.5S9 11.4 9 10c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5"/><path d="M10 20v-5h4v5"/></svg></span><h3 class="ard-tile__title ard-t-h3">HR.com&#39;s HR for Small Business Excellence</h3><p class="ard-tile__text ard-t-body">Practical HR guidance for small businesses to build effective practices, support employees, and make informed people decisions.</p></div>
       </li>
     </ul>
@@ -798,6 +853,8 @@
   </div>
 </section>
 
+<!-- Video modal is built by the script below. The CMS editor strips <dialog> tags, so it is not in the markup -->
+
 <script>
   (function () {
     var page = document.querySelector('.ard-page[data-ard-tab="newsletters"]');
@@ -807,6 +864,49 @@
     /* Hero entrance */
     page.classList.add('ard-js');
     requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
+
+    /* YouTube facade, the player loads in a centered modal on click and is removed on close so playback stops */
+    /* Built here, not in the markup, because the CMS editor strips <dialog> tags on save */
+    var vm = page.querySelector('dialog.ard-vm');
+    if (!vm) {
+      vm = document.createElement('dialog');
+      vm.className = 'ard-vm';
+      vm.setAttribute('aria-label', 'Video');
+      vm.innerHTML = '<button class="ard-vm__x" type="button" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11m0-11l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="ard-vm__box"></div>';
+      page.appendChild(vm);
+    }
+    var vmBox = vm.querySelector('.ard-vm__box');
+    var vmFrom = null;
+    var yts = page.querySelectorAll('.ard-yt');
+    function closeVideo() { if (vm.open) vm.close(); }
+    if (vm && typeof vm.showModal === 'function') {
+      vm.addEventListener('close', function () {
+        vmBox.innerHTML = '';
+        document.documentElement.style.overflow = '';
+        if (vmFrom) vmFrom.focus();
+      });
+      vm.querySelector('.ard-vm__x').addEventListener('click', closeVideo);
+      /* A click on the dark overlay (outside the player) closes the modal */
+      vm.addEventListener('click', function (e) { if (e.target === vm) closeVideo(); });
+    }
+    for (var y = 0; y < yts.length; y++) {
+      yts[y].addEventListener('click', function () {
+        var url = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+        var name = this.getAttribute('aria-label').replace('Play video: ', '');
+        if (!vm || typeof vm.showModal !== 'function') { window.open(url, '_blank', 'noopener'); return; }
+        var frame = document.createElement('iframe');
+        frame.src = url;
+        frame.title = name;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        vmBox.appendChild(frame);
+        vm.setAttribute('aria-label', name);
+        vmFrom = this;
+        document.documentElement.style.overflow = 'hidden';
+        vm.showModal();
+      });
+    }
 
     /* Read more. The button hides itself when the text already fits */
     var mores = page.querySelectorAll('.ard-more');
@@ -889,6 +989,23 @@
       },
       "mainEntity": {
         "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#service"
+      },
+      "video": {
+        "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#video-Fqg2Suwwi-w"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#video-Fqg2Suwwi-w",
+      "name": "HR.com Newsletters: Put Your Message in Front of the Right Audience",
+      "description": "Is your brand competing for attention in an increasingly crowded digital landscape?",
+      "uploadDate": "2026-12-18",
+      "duration": "PT1M20S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Fqg2Suwwi-w/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Fqg2Suwwi-w",
+      "contentUrl": "https://www.youtube.com/watch?v=Fqg2Suwwi-w",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
       }
     },
     {

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display Ads thumbnail</title>
+<!-- YouTube thumbnail (1280x720) and the two page 6 posters for Video 5, Display & Retargeting Advertising:
+     #hero 1120x700 (hero video frame, 16:10) and #off 1120x630 (Off-Site button.ard-vbig, 16:9). Both posters have NO text
+     (the page has copy beside both frames).
+     Same family as Videos 1-4 (navy, dot grid, Plus Jakarta Sans, a white card with the person breaking out of its top), its own look:
+     a browser window with ad slots (the video's pink ad cards), a thought bubble holding an ad, the 24/7 ring of the video's open,
+     a magenta glow; the Off-Site poster adds the same ad on laptop, tablet and phone (the video's follow beat).
+     Words: only the video's own words: eyebrow "Display & Retargeting Advertising" (the open) and "Keeping your brand top of mind"
+     (the top of mind beat), plus "24/7" in the ring.
+     Page 6 safe zones: hero, the play button + "Watch the video" sit bottom-right (x > 800, y > 590); Off-Site, the play button is
+     centred (about 470-650, 250-380 at desktop scale) and the label sits bottom-left (x < 260, y > 560).
+     Photo: Freepik 422703568 (licensed stock, real photo, not AI), background removed with Magnific.
+     Render: SPDIR=<folder with puppeteer-core> node render-thumb.mjs out -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=block">
+<style>
+  :root {
+    --ink: #16133A; --navy: #17153B; --navy2: #221A4A; --onNavy: #C9C6E4;
+    --c: #D10F60; --cb: #F0448C; --violet: #8A63FF; --red: #EF4A3D; --amber: #FDB414; --green: #94C83D; --cyan: #4AC4D6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0a1f; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 24px; display: grid; gap: 24px; justify-content: start; }
+  .art { position: relative; overflow: hidden; background:
+      radial-gradient(52% 78% at 78% 34%, rgba(240, 68, 140, .38), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(209, 15, 96, .28), transparent 70%),
+      radial-gradient(40% 50% at 30% 0%, rgba(138, 99, 255, .30), transparent 70%),
+      linear-gradient(160deg, #2A1F5C 0%, var(--navy) 50%, #0F0D2C 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .16;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+  #thumb { width: 1280px; height: 720px; }
+  #hero { width: 1120px; height: 700px; }
+  #off { width: 1120px; height: 630px; }
+
+  .eyebrow { position: absolute; display: flex; align-items: center; gap: 14px; color: var(--onNavy); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .dots { display: flex; gap: 6px; } .dots i { border-radius: 50%; display: block; }
+  .head { position: absolute; color: #fff; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; }
+  .grad { background: linear-gradient(90deg, #FF9BC6, #B9A4FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card { position: absolute; background: #fff; border-radius: 26px; box-shadow: 0 40px 80px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); }
+  .screen { position: absolute; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(80% 95% at 50% 20%, #FFFFFF 0%, #FDE8F1 45%, #FFC4DD 100%); }
+  .screen::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(209,15,96,.18) 1.3px, transparent 1.5px); background-size: 22px 22px; }
+  .person { position: absolute; }
+  /* the video's ad card: pink gradient, white image tile with a magenta dot, two white text bars */
+  .ad { position: absolute; border-radius: 14px; background: linear-gradient(135deg, #FF9CC6, #F0448C); overflow: hidden; }
+  .ad i, .ad b, .ad u { position: absolute; display: block; }
+  .ad i { background: #fff; } .ad i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52%; height: 52%; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c); }
+  .ad b { background: rgba(255,255,255,.95); } .ad u { background: rgba(255,255,255,.6); }
+  .slot { position: absolute; border: 2px dashed rgba(240, 68, 140, .75); border-radius: 14px; }
+  .bubble { position: absolute; background: #fff; box-shadow: 0 22px 40px -14px rgba(0,0,0,.55); }
+  .ring { position: absolute; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--c); font-weight: 800; letter-spacing: -0.03em;
+    box-shadow: 0 22px 40px -14px rgba(0,0,0,.6); }
+  .dev { position: absolute; background: #fff; box-shadow: 0 26px 44px -18px rgba(0,0,0,.65); }
+  .bar { position: absolute; border-radius: 6px; background: #ECEAF3; }
+</style>
+</head>
+<body>
+<div id="thumb" class="art"></div>
+<div id="hero" class="art"></div>
+<div id="off" class="art"></div>
+<script>
+const IMG = 'presenter-cutout-2000.webp', IW = 2000, IH = 3192;
+// points in the 2000px cutout: top of the hair, centre of the face, head band (breaks out above the card, glasses arm included)
+const HEAD_TOP = 40, FACE_X = 1200, HEADX = [800, 1580];
+const BRAND4 = ['--red', '--amber', '--green', '--cyan'];
+const el = (p, tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? v + 'px' : v]));
+
+function eyebrow(root, x, y, fs) {
+  const e = el(root, 'div', 'eyebrow', px({ left: x, top: y, fontSize: fs }));
+  const d = el(e, 'span', 'dots'); BRAND4.forEach((c) => el(d, 'i', '', px({ background: `var(${c})`, width: fs * 0.55, height: fs * 0.55 })));
+  el(e, 'span', '', {}, 'Display &amp; Retargeting Advertising');
+}
+function headline(root, x, y, fs) {
+  el(root, 'div', 'head', px({ left: x, top: y, fontSize: fs }), 'Keeping your brand<br><span class="grad">top of mind</span>');
+}
+// pink ad card (the video's adCard), w x h at x, y
+function ad(root, x, y, w, h, o = {}) {
+  const s = Math.min(w, h), a = el(root, 'div', 'ad', px({ left: x, top: y, width: w, height: h, borderRadius: o.r || Math.min(16, h * 0.2) }));
+  if (o.glow) a.style.boxShadow = '0 14px 34px -6px rgba(240,68,140,.65)';
+  const lx = s * 0.24 + s * 0.5;
+  if (h >= w * 1.6) { // tall skyscraper: tile on top, bars under it
+    el(a, 'i', '', px({ left: w * 0.2, top: w * 0.2, width: w * 0.6, height: w * 0.6, borderRadius: w * 0.14 }));
+    [0.92, 0.6, 0.78, 0.5].forEach((f, k) => el(a, k % 2 ? 'u' : 'b', '', px({ left: w * 0.2, top: w * 1.02 + k * w * 0.26, width: w * 0.6 * f, height: w * 0.12, borderRadius: w * 0.06 })));
+    return a;
+  }
+  el(a, 'i', '', px({ left: s * 0.2, top: h / 2 - s * 0.25, width: s * 0.5, height: s * 0.5, borderRadius: s * 0.12 }));
+  el(a, 'b', '', px({ left: lx, top: h / 2 - s * 0.2, width: Math.max(8, (w - lx) * 0.8), height: s * 0.14, borderRadius: s * 0.07 }));
+  el(a, 'u', '', px({ left: lx, top: h / 2 + s * 0.06, width: Math.max(6, (w - lx) * 0.5), height: s * 0.11, borderRadius: s * 0.055 }));
+  return a;
+}
+// thought bubble holding an ad, with two dots trailing towards (tx, ty)
+function bubble(root, x, y, w, h, tx, ty) {
+  [[0.55, 7], [0.8, 11]].forEach(([u, r]) => el(root, 'div', 'bubble', px({ left: tx + (x - tx) * u - r, top: ty + (y + h - ty) * u - r, width: r * 2, height: r * 2, borderRadius: '50%' })));
+  el(root, 'div', 'bubble', px({ left: x, top: y, width: w, height: h, borderRadius: h / 2 }));
+  ad(root, x + h * 0.2, y + h * 0.2, w - h * 0.4, h * 0.6);
+}
+// the open's 24/7 ring: white disc, magenta arc, label
+function ring(root, cx, cy, r) {
+  const e = el(root, 'div', 'ring', px({ left: cx - r, top: cy - r, width: r * 2, height: r * 2, fontSize: r * 0.56 }), '24/7');
+  el(e, 'div', '', px({ position: 'absolute', inset: r * 0.09, borderRadius: '50%', background: `conic-gradient(#F0448C 0 82%, #FDE8F1 82% 100%)`,
+    WebkitMask: `radial-gradient(circle, transparent ${r * 0.76}px, #000 ${r * 0.78}px)`, mask: `radial-gradient(circle, transparent ${r * 0.76}px, #000 ${r * 0.78}px)` }));
+}
+// Browser card: 3 dots + address pill, a pink skyscraper ad and grey page lines in the screen, the person standing in it
+// with his head above the card.
+function browser(root, { L, T, W, H, pad, strip, headTop, scale, cx, sky = 'right' }) {
+  el(root, 'div', 'card', px({ left: L, top: T, width: W, height: H }));
+  const d = el(root, 'div', 'dots', px({ position: 'absolute', left: L + 24, top: T + strip / 2 - 6 }));
+  ['#EF4A3D', '#FDB414', '#94C83D'].forEach((c) => el(d, 'i', '', px({ background: c, width: 12, height: 12 })));
+  el(root, 'div', '', px({ position: 'absolute', left: L + 100, top: T + strip / 2 - 7, width: W * 0.42, height: 14, borderRadius: 7, background: '#ECEAF3' }));
+  const sL = L + pad, sT = T + strip, sW = W - 2 * pad, sB = T + H - pad;
+  const scr = el(root, 'div', 'screen', px({ left: sL, top: sT, width: sW, height: sB - sT }));
+  // the page behind him: a leaderboard ad, grey content lines, a skyscraper ad on one side
+  ad(scr, sW * 0.06, 16, sW * 0.88, Math.max(34, sW * 0.1), { r: 10 });
+  const skyW = sW * 0.17, skyX = sky === 'right' ? sW - skyW - sW * 0.05 : sW * 0.05;
+  ad(scr, skyX, sW * 0.1 + 34, skyW, (sB - sT) * 0.6, { r: 12, glow: true });
+  const lx = sky === 'right' ? sW * 0.06 : sW * 0.3;
+  [0.5, 0.36, 0.44, 0.3].forEach((f, k) => el(scr, 'span', 'bar', px({ left: lx, top: sW * 0.1 + 48 + k * 26, width: sW * f, height: 12 })));
+  const s = scale, w = IW * s, h = IH * s, x = cx - FACE_X * s, y = headTop - HEAD_TOP * s;
+  const img = el(root, 'img', 'person', px({ left: x, top: y, width: w, height: h })); img.src = IMG;
+  const sR = sL + sW, hz0 = x + HEADX[0] * s, hz1 = x + HEADX[1] * s;
+  const pts = [[hz0, -2000], [hz1, -2000], [hz1, T], [sR, T], [sR, sB], [sL, sB], [sL, T], [hz0, T]];
+  img.style.clipPath = 'polygon(' + pts.map(([X, Y]) => (X - x) + 'px ' + (Y - y) + 'px').join(',') + ')';
+}
+// a device (laptop screen, tablet or phone) showing a page with the same ad
+function device(root, x, y, w, h, kind) {
+  const r = kind === 'phone' ? 18 : 14, b = kind === 'laptop' ? 10 : 8;
+  el(root, 'div', 'dev', px({ left: x - b, top: y - b, width: w + 2 * b, height: h + 2 * b, borderRadius: r + 4, background: '#221A4A' }));
+  el(root, 'div', 'dev', px({ left: x, top: y, width: w, height: h, borderRadius: r - 4, boxShadow: 'none' }));
+  if (kind === 'laptop') el(root, 'div', 'dev', px({ left: x - w * 0.1, top: y + h + b, width: w * 1.2, height: 14, borderRadius: '0 0 14px 14px', background: '#C9C6E4' }));
+  const p = w * 0.1;
+  [0.7, 0.5].forEach((f, k) => el(root, 'span', 'bar', px({ left: x + p, top: y + p + k * 18, width: (w - 2 * p) * f, height: 9 })));
+  ad(root, x + p, y + p + 44, w - 2 * p, Math.min(h * 0.36, (w - 2 * p) * 0.5), { glow: true });
+  const adB = y + p + 44 + Math.min(h * 0.36, (w - 2 * p) * 0.5) + 14;
+  [0.8, 0.6].forEach((f, k) => { const t = adB + k * 18; if (t + 9 <= y + h - p * 0.6) el(root, 'span', 'bar', px({ left: x + p, top: t, width: (w - 2 * p) * f, height: 9 })); });
+}
+
+// ---------- YouTube thumbnail 1280x720 ----------
+{
+  const R = document.getElementById('thumb');
+  eyebrow(R, 74, 250, 19);
+  headline(R, 70, 300, 70);
+  browser(R, { L: 760, T: 220, W: 460, H: 450, pad: 14, strip: 50, headTop: 96, scale: 0.205, cx: 920 });
+  bubble(R, 1030, 118, 210, 76, 1010, 210);
+  ring(R, 762, 604, 62);
+}
+// ---------- Page 6 hero poster 1120x700 (16:10), no text; play + label bottom-right ----------
+{
+  const R = document.getElementById('hero');
+  browser(R, { L: 330, T: 200, W: 480, H: 470, pad: 14, strip: 52, headTop: 70, scale: 0.215, cx: 500, sky: 'right' });
+  bubble(R, 640, 76, 230, 84, 620, 180);
+  ring(R, 300, 410, 64);
+}
+// ---------- Page 6 Off-Site poster 1120x630 (16:9), no text; play centred, label bottom-left ----------
+{
+  const R = document.getElementById('off');
+  // left: the same ad on laptop, tablet and phone (across any web browser or device), joined by a dotted trail
+  device(R, 44, 250, 236, 165, 'laptop');
+  device(R, 316, 262, 112, 160, 'tablet');
+  device(R, 210, 92, 84, 150, 'phone');
+  el(R, 'div', '', px({ position: 'absolute', left: 396, top: 170, width: 244, height: 100, borderTop: '3px dashed rgba(240,68,140,.8)', borderRadius: '50% 50% 0 0' }));
+  browser(R, { L: 640, T: 190, W: 420, H: 420, pad: 14, strip: 48, headTop: 70, scale: 0.19, cx: 800, sky: 'right' });
+  bubble(R, 930, 60, 170, 64, 912, 150);
+}
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

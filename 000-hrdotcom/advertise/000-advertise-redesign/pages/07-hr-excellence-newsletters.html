@@ -3,15 +3,17 @@
   Paste this whole file into the page story ($desc_long). Navigation, customers and contact live in
   template/000-template-Advertise_2026.html.
   Channel color: newsletters. Text tone 367F28 is safe on white (AA), bright tone 94C83D is decor only.
-  New images: upload images/adv-newsletters-hero.jpg, adv-newsletters-chro.jpg, adv-newsletters-hx.jpg,
+  New images: upload images/newsletters-video-v1.page-poster-hero.jpg (hero video poster), adv-newsletters-chro.jpg, adv-newsletters-hx.jpg,
   adv-newsletters-payroll.jpg and adv-newsletters-smallbiz.jpg (graded stock photos) to https://media-cdn.hr.com/2026/ first.
   All copy is taken word for word from the backup. Content notes for sales:
   1. The Premium Ad and Featured Article text appears twice, once under each newsletter section, as on the live page.
   2. The seven old newsletter cover images are no longer used. Four newsletters get a new stock photo, three
      (Benefits and Wellness, Leadership and Development, Talent Acquisition) are shown as color tiles with a line icon.
   3. The readers testimonials have no photos, the initials are shown as on the live page.
-  4. The small drawing over the hero photo is a decorative newsletter outline with no text.
+  4. The hero photo is replaced by Video 6 (YouTube Fqg2Suwwi-w), adv-newsletters-hero.jpg is no longer used.
+     The small decorative newsletter outline (no text) sits over the video poster's bottom-left corner.
   5. The old script that marked the 7th tab active and started Owl is not needed, the template does both.
+  Play buttons open the YouTube player in a centered modal (native dialog) over a dark see-through overlay.
 -->
 <!-- PART B START page body desc_long -->
 <div class="ard-page" data-ard-tab="newsletters">
@@ -170,12 +172,37 @@
   .ard-page .ard-hero__sub { margin-top: 14px !important; max-width: 30em; color: #DCD8F2 !important; }
   .ard-page .ard-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-  .ard-page .ard-ph { position: relative; margin: 24px 0 0; }
-  .ard-page .ard-ph::before { content: ""; position: absolute; right: -12px; top: -18px; width: 58%; height: 62%; border: 2px dashed rgba(148, 200, 61, .7); border-radius: 24px; pointer-events: none; }
-  .ard-page .ard-ph__img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 24px; background: var(--navy); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .8); }
-  .ard-page .ard-ph__img img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
-  .ard-page .ard-ph:hover .ard-ph__img img { transform: scale(1.03); }
-  .ard-page .ard-mini { position: absolute; z-index: 2; left: -10px; bottom: -28px; width: 34%; max-width: 210px; padding: 0 0 14px; overflow: hidden; border-radius: 14px; background: #FFFFFF; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .65); }
+  .ard-page .ard-vid { position: relative; margin: 24px 0 0; }
+  .ard-page .ard-vid::before { content: ""; position: absolute; right: -12px; top: -18px; width: 58%; height: 62%; border: 2px dashed rgba(148, 200, 61, .7); border-radius: 24px; pointer-events: none; }
+  .ard-page .ard-vid__frame {
+    position: relative; z-index: 1; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 24px; background: var(--navy);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .8);
+    transition: aspect-ratio .5s var(--ease);
+  }
+  .ard-page .ard-vid__frame > img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .8s var(--ease); }
+  .ard-page .ard-vid__frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(23, 21, 59, 0) 62%, rgba(23, 21, 59, .55) 100%);
+  }
+  .ard-page .ard-vid__frame iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vid.is-playing .ard-vid__frame { aspect-ratio: 16 / 9; }
+  .ard-page .is-playing .ard-vid__frame::after { opacity: 0; }
+  .ard-page .ard-yt { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; padding: 0; }
+  .ard-page .ard-vid__cap { position: absolute; right: 18px; bottom: 18px; display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; }
+  .ard-page .ard-vid__play {
+    position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+    background: var(--grad); color: var(--navy); box-shadow: 0 14px 28px -10px rgba(0, 0, 0, .6); transition: transform .3s var(--ease);
+  }
+  .ard-page .ard-vid__play::before {
+    content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgba(148, 200, 61, .55);
+    animation: ard-ring 2.4s var(--ease) infinite;
+  }
+  .ard-page .ard-vid__label { padding: 7px 14px; border-radius: 999px; background: rgba(23, 21, 59, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF !important; font-size: 14px !important; line-height: 18px !important; font-weight: 700 !important; }
+  .ard-page .ard-yt:hover .ard-vid__play { transform: scale(1.08); }
+  .ard-page .ard-vid:hover .ard-vid__frame > img { transform: scale(1.03); }
+  @keyframes ard-ring { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+  /* The newsletter drawing sits over the video corner (bottom-left of the poster is kept empty for it). Clicks pass through to the play button */
+  .ard-page .ard-mini { position: absolute; z-index: 2; left: -10px; bottom: -28px; pointer-events: none; width: 34%; max-width: 210px; padding: 0 0 14px; overflow: hidden; border-radius: 14px; background: #FFFFFF; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .65); }
   .ard-page .ard-mini__top { display: flex; align-items: center; gap: 8px; padding: 11px 13px; background: var(--navy); }
   .ard-page .ard-mini__top b { display: block; width: 56%; height: 7px; border-radius: 7px; background: rgba(255, 255, 255, .3); }
   .ard-page .ard-mini__top .ard-dots i { width: 7px; height: 7px; }
@@ -188,6 +215,27 @@
   .ard-page .ard-mini > i { margin: 10px 13px 0; }
   .ard-page .ard-mini > i:last-child { width: 58%; }
 
+  /* Video modal. Native dialog sits above the CMS header; the player takes the largest 16:9 box the screen allows */
+  .ard-page .ard-vm { width: 100vw; max-width: none; height: 100vh; max-height: none; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+  .ard-page .ard-vm[open] { display: grid; place-items: center; }
+  .ard-page .ard-vm::backdrop { background: rgba(12, 10, 32, .8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .ard-page .ard-vm__box {
+    position: relative; width: min(calc(100vw - 32px), calc((100vh - 112px) * 16 / 9)); aspect-ratio: 16 / 9;
+    border-radius: 18px; overflow: hidden; background: #000000; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
+  }
+  .ard-page .ard-vm__box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ard-page .ard-vm__x {
+    position: fixed; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255, 255, 255, .14); color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); transition: background-color .2s ease, transform .2s var(--ease);
+  }
+  .ard-page .ard-vm__x:hover { background: rgba(255, 255, 255, .28); transform: rotate(90deg); }
+  .ard-page .ard-vm[open] .ard-vm__box { animation: ard-vm-in .35s var(--ease); }
+  @keyframes ard-vm-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @media (min-width: 768px) {
+    .ard-page .ard-vm__box { width: min(calc(100vw - 96px), calc((100vh - 128px) * 16 / 9)); }
+    .ard-page .ard-vm__x { top: 24px; right: 24px; }
+  }
+
   /* Hero entrance, only when JS is running */
   .ard-page.ard-js .ard-rise { opacity: 0; transform: translateY(18px); }
   .ard-page.ard-js.is-ready .ard-rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -195,7 +243,7 @@
   .ard-page.ard-js.is-ready .ard-rise:nth-child(3) { transition-delay: .12s; }
   .ard-page.ard-js.is-ready .ard-rise:nth-child(4) { transition-delay: .18s; }
   .ard-page.ard-js.is-ready .ard-rise:nth-child(5) { transition-delay: .24s; }
-  .ard-page.ard-js.is-ready .ard-ph.ard-rise { transition-delay: .2s; }
+  .ard-page.ard-js.is-ready .ard-vid.ard-rise { transition-delay: .2s; }
 
   /* Read more, long text is clamped only when JS is running so nothing is lost without it */
   .ard-page.ard-js .ard-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 4); overflow: hidden; }
@@ -361,6 +409,8 @@
   }
   @media (min-width: 768px) {
     .ard-page .ard-hero { padding: 56px 0 136px; }
+    .ard-page .ard-vid__cap { right: 22px; bottom: 22px; }
+    .ard-page .ard-vid__play { width: 64px; height: 64px; }
     .ard-page .ard-intro { padding-bottom: 96px; }
     .ard-page .ard-intro__copy { padding: 36px 36px 34px; }
     .ard-page .ard-nl, .ard-page .ard-why, .ard-page .ard-say { padding: 88px 0 96px; }
@@ -384,8 +434,8 @@
     .ard-page .ard-hero { padding: 72px 0 152px; }
     .ard-page .ard-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; }
     .ard-page .ard-hero__lead { font-size: 24px !important; line-height: 31px !important; }
-    .ard-page .ard-ph { margin: 30px 30px 40px 50px; }
-    .ard-page .ard-ph::before { right: -26px; top: -26px; }
+    .ard-page .ard-vid { margin: 30px 30px 40px 50px; }
+    .ard-page .ard-vid::before { right: -26px; top: -26px; }
     .ard-page .ard-mini { left: -50px; bottom: -40px; }
     .ard-page .ard-intro { padding-bottom: 104px; }
     .ard-page .ard-intro__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); margin-top: -88px; }
@@ -426,7 +476,7 @@
   }
 </style>
 
-<!-- Hero, copy left and the reader photo right with a small newsletter outline over its corner -->
+<!-- Hero, copy left and the video right with a small newsletter outline over its corner -->
 <section class="ard-hero" aria-labelledby="ard-hero-title">
   <div class="ard-hero__bg" aria-hidden="true"><img src="https://media-cdn.hr.com/2026/adv-newsletters-hero-bg.jpg" alt="" width="1600" height="800" /></div>
   <div class="ard-wrap ard-hero__grid">
@@ -447,8 +497,13 @@
         </button>
       </div>
     </div>
-    <div class="ard-ph ard-rise">
-      <div class="ard-ph__img"><img src="https://media-cdn.hr.com/2026/adv-newsletters-hero.jpg" alt="" width="1120" height="700" /></div>
+    <div class="ard-vid ard-rise">
+      <div class="ard-vid__frame">
+        <img src="https://media-cdn.hr.com/2026/newsletters-video-v1.page-poster-hero.jpg" alt="" width="1120" height="700" />
+        <button class="ard-yt" type="button" data-yt="Fqg2Suwwi-w" aria-label="Play video: Newsletters by HR.com">
+          <span class="ard-vid__cap" aria-hidden="true"><span class="ard-vid__play"><svg width="20" height="22" viewBox="0 0 22 24"><path d="M3 2.5v19L20 12z" fill="currentColor"/></svg></span><span class="ard-vid__label">Watch the video</span></span>
+        </button>
+      </div>
       <div class="ard-mini" aria-hidden="true">
         <div class="ard-mini__top"><span class="ard-dots"><i></i><i></i><i></i><i></i></span><b></b></div>
         <div class="ard-mini__ad"></div>
@@ -621,6 +676,8 @@
   </div>
 </section>
 
+<!-- Video modal is built by the script below. The CMS editor strips <dialog> tags, so it is not in the markup -->
+
 <script>
   (function () {
     var page = document.querySelector('.ard-page[data-ard-tab="newsletters"]');
@@ -630,6 +687,49 @@
     /* Hero entrance */
     page.classList.add('ard-js');
     requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('is-ready'); }); });
+
+    /* YouTube facade, the player loads in a centered modal on click and is removed on close so playback stops */
+    /* Built here, not in the markup, because the CMS editor strips <dialog> tags on save */
+    var vm = page.querySelector('dialog.ard-vm');
+    if (!vm) {
+      vm = document.createElement('dialog');
+      vm.className = 'ard-vm';
+      vm.setAttribute('aria-label', 'Video');
+      vm.innerHTML = '<button class="ard-vm__x" type="button" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11m0-11l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="ard-vm__box"></div>';
+      page.appendChild(vm);
+    }
+    var vmBox = vm.querySelector('.ard-vm__box');
+    var vmFrom = null;
+    var yts = page.querySelectorAll('.ard-yt');
+    function closeVideo() { if (vm.open) vm.close(); }
+    if (vm && typeof vm.showModal === 'function') {
+      vm.addEventListener('close', function () {
+        vmBox.innerHTML = '';
+        document.documentElement.style.overflow = '';
+        if (vmFrom) vmFrom.focus();
+      });
+      vm.querySelector('.ard-vm__x').addEventListener('click', closeVideo);
+      /* A click on the dark overlay (outside the player) closes the modal */
+      vm.addEventListener('click', function (e) { if (e.target === vm) closeVideo(); });
+    }
+    for (var y = 0; y < yts.length; y++) {
+      yts[y].addEventListener('click', function () {
+        var url = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+        var name = this.getAttribute('aria-label').replace('Play video: ', '');
+        if (!vm || typeof vm.showModal !== 'function') { window.open(url, '_blank', 'noopener'); return; }
+        var frame = document.createElement('iframe');
+        frame.src = url;
+        frame.title = name;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        vmBox.appendChild(frame);
+        vm.setAttribute('aria-label', name);
+        vmFrom = this;
+        document.documentElement.style.overflow = 'hidden';
+        vm.showModal();
+      });
+    }
 
     /* Read more. The button hides itself when the text already fits */
     var mores = page.querySelectorAll('.ard-more');
@@ -712,6 +812,23 @@
       },
       "mainEntity": {
         "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#service"
+      },
+      "video": {
+        "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#video-Fqg2Suwwi-w"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.hr.com/en/about_us/advertise/epublications_joerjbm9.html#video-Fqg2Suwwi-w",
+      "name": "HR.com Newsletters: Put Your Message in Front of the Right Audience",
+      "description": "Is your brand competing for attention in an increasingly crowded digital landscape?",
+      "uploadDate": "2026-12-18",
+      "duration": "PT1M20S",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Fqg2Suwwi-w/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Fqg2Suwwi-w",
+      "contentUrl": "https://www.youtube.com/watch?v=Fqg2Suwwi-w",
+      "publisher": {
+        "@id": "https://www.hr.com/#organization"
       }
     },
     {

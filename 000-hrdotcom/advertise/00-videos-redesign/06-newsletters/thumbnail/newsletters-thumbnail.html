@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Newsletters thumbnail</title>
+<!-- YouTube thumbnail (1280x720) and the page 7 hero poster for Video 6, Newsletters by HR.com:
+     #hero 1120x700 (hero video frame, 16:10), NO text (the page has copy beside it).
+     Same family as Videos 1-5 (navy, dot grid, Plus Jakarta Sans, a white card with the person breaking out of its top), its own look:
+     the card is a newsletter issue (HR.com masthead + four-color rule) with the reader in it holding his tablet; beside it the video's
+     drawn issue (page 7 .ard-sheet) with "your message" glowing in the Premium Ad slot (1), envelopes with checks on a dotted trail
+     (every week), heart + comment badges (engagement), a green glow.
+     Words: only the video's own words: eyebrow "Newsletters by HR.com" (the open) and "Put your message in front of the right
+     audience" (the noticed beat).
+     Page 7 safe zones (hero): play button + "Watch the video" bottom-right (x > 800, y > 590); the page's small .ard-mini drawing
+     (if kept) covers the bottom-left (x < 400, y > 470).
+     Photo: Freepik 426144099 (licensed stock, real photo, not AI), background removed with Magnific.
+     Kit: the helpers between KIT START / KIT END are copied from build/newsletters-video.html.
+     Render: SPDIR=<folder with puppeteer-core> node render-thumb.mjs out -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=block">
+<style>
+  :root { --onNavy: #C9C6E4; --red: #EF4A3D; --amber: #FDB414; --green: #94C83D; --cyan: #4AC4D6; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0a1f; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 24px; display: grid; gap: 24px; justify-content: start; }
+  .art { position: relative; overflow: hidden; background:
+      radial-gradient(52% 78% at 76% 36%, rgba(148, 200, 61, .34), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(54, 127, 40, .30), transparent 70%),
+      radial-gradient(40% 50% at 30% 0%, rgba(138, 99, 255, .30), transparent 70%),
+      linear-gradient(160deg, #2A1F5C 0%, #17153B 50%, #0F0D2C 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .16;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px); background-size: 26px 26px; }
+  .art canvas { position: absolute; inset: 0; }
+  #thumb { width: 1280px; height: 720px; }
+  #hero { width: 1120px; height: 700px; }
+  .eyebrow { position: absolute; display: flex; align-items: center; gap: 14px; color: var(--onNavy); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .dots { display: flex; gap: 6px; } .dots i { border-radius: 50%; display: block; }
+  .head { position: absolute; color: #fff; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; }
+  .grad { background: linear-gradient(90deg, #C5E88A, #B9A4FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .person { position: absolute; }
+</style>
+</head>
+<body>
+<div id="thumb" class="art"></div>
+<div id="hero" class="art"></div>
+<script>
+// KIT START (copied from build/newsletters-video.html)
+const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, u) => a + (b - a) * u;
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const ez = {
+  in3: (u) => u * u * u,
+  out3: (u) => 1 - Math.pow(1 - u, 3),
+  inout3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  outExpo: (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
+  back: (u, s = 1.7) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2)),
+};
+const rng = (seed) => { let a = [...String(seed)].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0, 2166136261); return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+// Newsletters page tokens (000-advertise-redesign/pages/07-hr-excellence-newsletters.html): channel 367F28 (text) / 94C83D (decor), tint EEF7E1
+const C = {
+  mist: '#F4F2FA', paper: '#FFFFFF', ink: '#16133A', navy: '#17153B', navy2: '#221A4A', mute: '#4E4A66', faint: '#8F8AA8', line: '#E6E5EE',
+  c: '#367F28', cb: '#94C83D', lav: '#C5E88A', tint: '#EEF7E1', card: '#F8F6FB', onNavy: '#C9C6E4', violet: '#5B2EE0',
+  red: '#EF4A3D', amber: '#FDB414', green: '#94C83D', cyan: '#4AC4D6', ok: '#1F9D55', okSoft: '#E3F5EA', pink: '#E51069',
+};
+const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+const HEAD = (px, w = 800) => `${w} ${px}px ${FONT}`;
+const ITAL = (px, w = 800) => `italic ${w} ${px}px ${FONT}`;
+const BRAND4 = [C.red, C.amber, C.green, C.cyan];
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+function softCard(c, x, y, w, h, r, o = {}) {
+  c.save(); c.shadowColor = o.shadow || 'rgba(22,19,58,0.12)'; c.shadowBlur = o.blur == null ? 44 : o.blur; c.shadowOffsetY = o.offY == null ? 16 : o.offY;
+  c.fillStyle = o.fill || C.paper; rr(c, x, y, w, h, r); c.fill(); c.restore();
+  if (o.border !== false) { c.save(); c.strokeStyle = o.border || 'rgba(22,19,58,0.08)'; c.lineWidth = 1.5; rr(c, x, y, w, h, r); c.stroke(); c.restore(); }
+}
+function checkMark(c, x, y, r, p, fill = C.ok) {
+  if (p <= 0) return; const s = ez.back(clamp(p), 2.2); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = fill; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.24; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-r * 0.42, 0.02 * r); c.lineTo(-r * 0.1, r * 0.32); c.lineTo(r * 0.45, -r * 0.3); c.stroke(); c.restore();
+}
+const HRLOGO = (c, L, cx, cy, h) => { if (L && L.logo) { const w = (h * 1560) / 680; c.drawImage(L.logo, 60, 110, 1560, 680, cx - w / 2, cy - h / 2, w, h); } };
+function heart(c, x, y, s, col = C.red) { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(-14, -4, -8, -16, 0, -8); c.bezierCurveTo(8, -16, 14, -4, 0, 6); c.fill(); c.restore(); }
+function adCard(c, x, y, w, h, o = {}) {
+  c.save();
+  if (o.glow) { c.shadowColor = 'rgba(148,200,61,0.6)'; c.shadowBlur = 40 * o.glow; c.shadowOffsetY = 12; }
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#C5E88A'); g.addColorStop(1, '#6FAE2E'); c.fillStyle = g; rr(c, x, y, w, h, o.r || Math.min(16, h * 0.2)); c.fill(); c.shadowColor = 'transparent';
+  const s = Math.min(w, h), lx = x + s * 0.24 + s * 0.5;
+  c.fillStyle = '#fff'; rr(c, x + s * 0.2, y + h / 2 - s * 0.25, s * 0.5, s * 0.5, s * 0.12); c.fill();
+  c.fillStyle = C.c; c.beginPath(); c.arc(x + s * 0.45, y + h / 2, s * 0.13, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.95)'; rr(c, lx, y + h / 2 - s * 0.2, Math.max(8, (x + w - lx) * 0.8), s * 0.14, s * 0.07); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.65)'; rr(c, lx, y + h / 2 + s * 0.06, Math.max(6, (x + w - lx) * 0.5), s * 0.11, s * 0.055); c.fill();
+  c.restore();
+}
+function popAd(c, x, y, w, h, p, o = {}) { const k = ez.back(clamp(p), 1.7); if (k <= 0) return; c.save(); c.translate(x + w / 2, y + h / 2); c.scale(k, k); adCard(c, -w / 2, -h / 2, w, h, o); c.restore(); }
+function disc(c, n, x, y, r, p = 1) { const k = ez.back(clamp(p), 2); if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = C.c; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.lineWidth = r * 0.22; c.strokeStyle = '#fff'; c.stroke(); c.font = HEAD(Math.round(r * 1.05), 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n), 0, r * 0.06); c.restore(); }
+function sheet(c, x, y, w, o = {}) {
+  const s = w / 340, pad = 18 * s;
+  const s1 = [x + w - pad - w * 0.42, y + 84 * s, w * 0.42, w * 0.42 * 250 / 300];
+  const by = y + 84 * s + Math.max(7 * 13 * s, s1[3]) + 16 * s, bh = 74 * s, sy = by + bh + 16 * s, h = sy + 104 * s - y;
+  c.save();
+  if (o.rot) { c.translate(x + w / 2, y + h / 2); c.rotate(o.rot); c.translate(-(x + w / 2), -(y + h / 2)); }
+  softCard(c, x, y, w, h, 14 * s, { blur: o.blur == null ? 44 : o.blur, offY: o.blur === 0 ? 0 : 18 });
+  c.save(); rr(c, x, y, w, h, 14 * s); c.clip();
+  if (o.L && o.L.logo) HRLOGO(c, o.L, x + w / 2, y + 30 * s, 30 * s); else { c.fillStyle = '#2C5E22'; rr(c, x + w * 0.19, y + 20 * s, w * 0.62, 9 * s, 4 * s); c.fill(); }
+  c.fillStyle = '#E9E7F1'; rr(c, x + w * 0.3, y + 52 * s, w * 0.4, 5 * s, 2.5 * s); c.fill();
+  BRAND4.forEach((col, i) => { c.fillStyle = col; c.fillRect(x + pad + (i * (w - pad * 2)) / 4, y + 66 * s, (w - pad * 2) / 4, 3 * s); });
+  const lw = s1[0] - 12 * s - (x + pad);
+  for (let i = 0; i < 7; i++) { c.fillStyle = i === 0 ? '#D5D1E3' : (o.lines && o.lines[i]) || '#E9E7F1'; rr(c, x + pad, y + 86 * s + i * 13 * s, lw * (i === 0 ? 0.7 : i === 3 || i === 6 ? 0.64 : 1), 6 * s, 3 * s); c.fill(); }
+  // Premium Ad slot
+  c.fillStyle = C.tint; rr(c, ...s1, 6 * s); c.fill();
+  c.save(); rr(c, ...s1, 6 * s); c.clip(); c.strokeStyle = '#E2F0CC'; c.lineWidth = 6 * s; for (let k = -s1[3]; k < s1[2]; k += 16 * s) { c.beginPath(); c.moveTo(s1[0] + k, s1[1] + s1[3]); c.lineTo(s1[0] + k + s1[3], s1[1]); c.stroke(); } c.restore();
+  c.strokeStyle = C.cb; c.lineWidth = 2 * s; rr(c, ...s1, 6 * s); c.stroke();
+  // Featured Article band
+  c.fillStyle = '#EAF5DA'; c.fillRect(x, by, w, bh); c.fillStyle = C.cb; c.fillRect(x, by, w, 2 * s); c.fillRect(x, by + bh - 2 * s, w, 2 * s);
+  c.fillStyle = '#fff'; rr(c, x + w / 2 - 27 * s, by + 7 * s, 54 * s, 9 * s, 4 * s); c.fill(); c.strokeStyle = C.cb; c.lineWidth = 1.5 * s; c.stroke();
+  const bw = w * 0.3, bx = x + pad, bby = by + bh / 2 - bw / 6 + 4 * s;
+  c.fillStyle = '#fff'; rr(c, bx, bby, bw, bw / 3, 4 * s); c.fill(); c.strokeStyle = '#C9D9B4'; c.lineWidth = 1.5 * s; c.stroke();
+  const tx = bx + bw + 12 * s, tw = x + w - pad - tx;
+  c.fillStyle = 'rgba(44,94,34,0.75)'; rr(c, tx, by + 24 * s, tw * 0.86, 8 * s, 4 * s); c.fill(); c.fillStyle = '#fff'; [0, 1, 2].forEach((i) => { rr(c, tx, by + 38 * s + i * 11 * s, tw * (i === 2 ? 0.58 : 1), 6 * s, 3 * s); c.fill(); });
+  // section below
+  c.fillStyle = '#DCD8EA'; rr(c, x + w * 0.28, sy, w * 0.44, 9 * s, 3 * s); c.fill();
+  const eg = c.createLinearGradient(x, sy, x + w, sy + 52 * s); eg.addColorStop(0, '#E9E7F1'); eg.addColorStop(1, '#F4F2FA'); c.fillStyle = eg; rr(c, x + pad, sy + 9 * s, w - pad * 2, 52 * s, 6 * s); c.fill();
+  c.fillStyle = '#E9E7F1'; rr(c, x + pad, sy + 70 * s, w - pad * 2, 6 * s, 3 * s); c.fill(); rr(c, x + pad, sy + 83 * s, (w - pad * 2) * 0.72, 6 * s, 3 * s); c.fill();
+  c.restore();
+  // your message in the slots
+  if (o.ad > 0) popAd(c, s1[0] + 4 * s, s1[1] + 4 * s, s1[2] - 8 * s, s1[3] - 8 * s, o.ad, { glow: o.g1 || 0 });
+  if (o.art > 0) { const k = ez.back(clamp(o.art), 1.7); c.save(); c.translate(bx + bw / 2, bby + bw / 6); c.scale(k, k); adCard(c, -bw / 2, -bw / 6, bw, bw / 3, { r: 4 * s, glow: o.g2 || 0 }); c.restore(); }
+  [[o.g1, s1], [o.g2, [x - 2, by, w + 4, bh]]].forEach(([g, r]) => { if (!(g > 0)) return; c.save(); c.globalAlpha *= clamp(g); c.strokeStyle = 'rgba(148,200,61,0.45)'; c.lineWidth = 7 * s; rr(c, r[0] - 4 * s, r[1] - 4 * s, r[2] + 8 * s, r[3] + 8 * s, 9 * s); c.stroke(); c.restore(); });
+  if (o.discs) { disc(c, 1, s1[0] + s1[2] + 4 * s, s1[1] - 4 * s, 14 * s, o.d1 == null ? 1 : o.d1); disc(c, 2, x + w - pad - 6 * s, by + 18 * s, 14 * s, o.d2 == null ? 1 : o.d2); }
+  c.restore();
+  return { h, s1, s2: [x, by, w, bh], line: (i) => [x + pad, y + 86 * s + i * 13 * s + 3 * s, lw] };
+}
+function envelope(c, x, y, w, open = 0, o = {}) {
+  const h = w * 0.68, f = ez.out3(clamp(open));
+  c.save(); c.lineJoin = 'round';
+  if (f > 0) { c.fillStyle = '#fff'; c.strokeStyle = '#C9D9B4'; c.lineWidth = 1.5; rr(c, x + w * 0.12, y + h * 0.1 - h * 0.45 * f, w * 0.76, h * 0.7, 3); c.fill(); c.stroke(); c.fillStyle = C.cb; rr(c, x + w * 0.22, y + h * 0.2 - h * 0.45 * f, w * 0.4, 3, 1.5); c.fill(); }
+  c.fillStyle = o.fill || '#fff'; c.strokeStyle = o.line || '#B8CFA0'; c.lineWidth = 2; rr(c, x, y, w, h, 5); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(x, y + h); c.lineTo(x + w / 2, y + h * 0.5); c.lineTo(x + w, y + h); c.stroke();
+  const fy = lerp(y + h * 0.58, y - h * 0.5, f); c.fillStyle = f > 0.5 ? '#F3FAE8' : o.fill || '#fff'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w / 2, fy); c.lineTo(x + w, y); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+}
+function react(c, kind, x, y, p) {
+  const k = ez.back(clamp(p), 2.2); if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k);
+  c.shadowColor = 'rgba(22,19,58,0.25)'; c.shadowBlur = 14; c.shadowOffsetY = 5; c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 24, 0, 7); c.fill(); c.shadowColor = 'transparent';
+  if (kind === 'heart') heart(c, 0, 2, 1.05, C.red); else { c.fillStyle = C.c; rr(c, -13, -10, 26, 18, 6); c.fill(); c.beginPath(); c.moveTo(-6, 7); c.lineTo(-9, 14); c.lineTo(1, 7); c.fill(); c.fillStyle = '#fff'; [-6, 0, 6].forEach((d) => { c.beginPath(); c.arc(d, -1, 2, 0, 7); c.fill(); }); }
+  c.restore();
+}
+// KIT END
+const IMG = 'presenter-cutout-2000.webp', IW = 2000, IH = 2379;
+// points in the 2000px cutout: top of the head, centre of the face, head band (ears + beard), chin
+const HEAD_TOP = 14, FACE_X = 1022, HEADX = [690, 1360], CHIN = 890;
+const el = (p, tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? v + 'px' : v]));
+const L = {};
+function layer(root) { const cv = el(root, 'canvas'); cv.width = root.clientWidth * 2; cv.height = root.clientHeight * 2; cv.style.width = root.clientWidth + 'px'; cv.style.height = root.clientHeight + 'px'; const c = cv.getContext('2d'); c.scale(2, 2); return c; }
+
+function eyebrowEl(root, x, y, fs) {
+  const e = el(root, 'div', 'eyebrow', px({ left: x, top: y, fontSize: fs }));
+  const d = el(e, 'span', 'dots'); ['--red', '--amber', '--green', '--cyan'].forEach((c) => el(d, 'i', '', px({ background: `var(${c})`, width: fs * 0.55, height: fs * 0.55 })));
+  el(e, 'span', '', {}, 'Newsletters by HR.com');
+}
+function headline(root, x, y, fs) {
+  el(root, 'div', 'head', px({ left: x, top: y, fontSize: fs }), 'Put your message<br>in front of the<br><span class="grad">right audience</span>');
+}
+// The reader card: white frame with the issue's four-color rule on top, a light green screen; the reader stands in it,
+// his head above the card top.
+function issueCard(back, root, { L: x, T, W, H, strip, pad, headTop, scale, cx }) {
+  softCard(back, x, T, W, H, 26, { blur: 60, offY: 30, shadow: 'rgba(0,0,0,0.55)', border: 'rgba(255,255,255,0.4)' });
+  BRAND4.forEach((col, i) => { back.fillStyle = col; back.fillRect(x + pad + (i * (W - pad * 2)) / 4, T + 7, (W - pad * 2) / 4, 5); });
+  const sL = x + pad, sT = T + strip, sW = W - 2 * pad, sB = T + H - pad;
+  const g = back.createRadialGradient(sL + sW / 2, sT + (sB - sT) * 0.25, 10, sL + sW / 2, sT + (sB - sT) * 0.4, sW * 0.9);
+  g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.45, '#EEF7E1'); g.addColorStop(1, '#C9E79A');
+  back.fillStyle = g; rr(back, sL, sT, sW, sB - sT, 16); back.fill();
+  back.save(); rr(back, sL, sT, sW, sB - sT, 16); back.clip(); back.fillStyle = 'rgba(54,127,40,0.16)';
+  for (let yy = sT + 11; yy < sB; yy += 22) for (let xx = sL + 11; xx < sL + sW; xx += 22) { back.beginPath(); back.arc(xx, yy, 1.4, 0, 7); back.fill(); }
+  back.restore();
+  const s = scale, w = IW * s, h = IH * s, ix = cx - FACE_X * s, iy = headTop - HEAD_TOP * s;
+  const img = el(root, 'img', 'person', px({ left: ix, top: iy, width: w, height: h })); img.src = IMG;
+  const sR = sL + sW, hz0 = ix + HEADX[0] * s, hz1 = ix + HEADX[1] * s;
+  const pts = [[hz0, -2000], [hz1, -2000], [hz1, sT], [sR, sT], [sR, sB], [sL, sB], [sL, sT], [hz0, sT]];
+  img.style.clipPath = 'polygon(' + pts.map(([X, Y]) => (X - ix) + 'px ' + (Y - iy) + 'px').join(',') + ')';
+  return { sL, sT, sW, sB };
+}
+// envelopes with checks on a dotted trail (every week)
+function trail(c, pts, w) {
+  c.save(); c.strokeStyle = 'rgba(197,232,138,0.75)'; c.lineWidth = 3; c.setLineDash([2, 10]); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; c.quadraticCurveTo((x0 + x1) / 2, Math.min(y0, y1) - 40, x1, y1); } c.stroke(); c.restore();
+  pts.forEach(([x, y], i) => { const ww = w * (0.8 + 0.1 * i); c.save(); c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 18; c.shadowOffsetY = 8; envelope(c, x - ww / 2, y - ww * 0.34, ww, 0, {}); c.restore(); envelope(c, x - ww / 2, y - ww * 0.34, ww, 0, {}); checkMark(c, x + ww / 2 - 4, y - ww * 0.34 + 2, ww * 0.17, 1, C.c); });
+}
+
+async function draw() {
+  L.logo = new Image(); L.logo.src = 'hrcom-logo.png'; await L.logo.decode(); window.L = L;
+  // ---------- YouTube thumbnail 1280x720 ----------
+  {
+    const R = document.getElementById('thumb'), back = layer(R);
+    eyebrowEl(R, 74, 214, 19);
+    headline(R, 70, 262, 64);
+    trail(back, [[118, 560], [250, 600], [384, 566]], 62);
+    sheet(back, 1012, 150, 214, { L, ad: 1, g1: 1, discs: true, d2: 0, rot: 0.07, blur: 50 });
+    issueCard(back, R, { L: 716, T: 290, W: 372, H: 352, strip: 20, pad: 14, headTop: 74, scale: 0.235, cx: 902 });
+    const front = layer(R);
+    react(front, 'heart', 1104, 556, 1); react(front, 'comment', 1150, 616, 1);
+  }
+  // ---------- Page 7 hero poster 1120x700 (16:10), no text; play + label bottom-right ----------
+  {
+    const R = document.getElementById('hero'), back = layer(R);
+    trail(back, [[150, 214], [276, 170], [404, 206]], 60);
+    sheet(back, 808, 96, 210, { L, ad: 1, g1: 1, discs: true, d2: 0, rot: 0.07, blur: 50 });
+    issueCard(back, R, { L: 424, T: 286, W: 372, H: 352, strip: 20, pad: 14, headTop: 70, scale: 0.235, cx: 610 });
+    const front = layer(R);
+    react(front, 'heart', 822, 470, 1); react(front, 'comment', 866, 530, 1);
+  }
+  await Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]);
+  window.__ready = true;
+}
+document.fonts.load('800 20px "Plus Jakarta Sans"').then(draw);
+</script>
+</body>
+</html>
